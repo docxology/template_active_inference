@@ -185,11 +185,14 @@ def render_track_improvement_scope_table(project_root: Path) -> str:
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for row in (payload.get("improvement_roadmap") or [])[:12]:
+        negative_control = row.get("negative_control")
+        if isinstance(negative_control, str) and negative_control.isidentifier():
+            negative_control = f"`{negative_control}`"
         lines.append(
             "| "
             f"`{row.get('track_id')}` | {row.get('status')} | `{row.get('current_proof')}` | "
             f"`{row.get('next_proving_artifact')}` | `{row.get('gate_or_predicate')}` | "
-            f"{row.get('negative_control')} |"
+            f"{negative_control} |"
         )
     lines.extend(["", f"**Improvement rows:** {payload.get('improvement_row_count', 0)}.", ""])
     return "\n".join(lines)
@@ -205,20 +208,28 @@ def render_track_lane_matrix_table(project_root: Path) -> str:
         "<!-- sheaf-layers:track-lane-matrix -->",
         "## Track-lane matrix",
         "",
+        "Long claim lists continue on later rows for the same track.",
+        "",
         "| Pipeline track | Sheaf fragments | Producer | Primary artifact | Claims | Semantic | Gates | Negative |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
+    # Keep each Markdown table row short enough to fit on one PDF page.
+    claims_per_row = 6
     for row in payload.get("rows") or []:
         sheaf_tracks = ", ".join(f"`{track}`" for track in row.get("sheaf_tracks") or [])
-        claims = ", ".join(f"`{claim}`" for claim in row.get("claim_ids") or [])
+        claims = [f"`{claim}`" for claim in row.get("claim_ids") or []]
+        first_claims = ", ".join(claims[:claims_per_row])
         semantic = ", ".join(f"`{restriction}`" for restriction in row.get("semantic_restrictions") or [])
         gates = ", ".join(f"`{gate}`" for gate in row.get("validation_gates") or [])
         lines.append(
             "| "
             f"`{row.get('track_id')}` | {sheaf_tracks} | `{row.get('producer')}` | "
-            f"`{row.get('primary_artifact')}` | {claims} | {semantic} | {gates} | "
+            f"`{row.get('primary_artifact')}` | {first_claims} | {semantic} | {gates} | "
             f"`{row.get('negative_control')}` |"
         )
+        for start in range(claims_per_row, len(claims), claims_per_row):
+            continued = ", ".join(claims[start : start + claims_per_row])
+            lines.append(f"| `{row.get('track_id')}` | | | | {continued} | | | |")
     lines.extend(["", f"**Pipeline rows:** {payload.get('row_count', 0)}.", ""])
     return "\n".join(lines)
 

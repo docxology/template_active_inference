@@ -23,17 +23,18 @@ REFERENCE_DEFINITION_RE = re.compile(r"(?m)^[ \t]{0,3}\[([^\]\n]+)\]:[ \t]*(\S.*
 REFERENCE_USAGE_RE = re.compile(r"(?<!!)\[([^\]\n]+)\]\[([^\]\n]*)\]")
 HEADING_RE = re.compile(r"(?m)^(#{1,6})\s+(.+?)\s*$")
 EXPLICIT_ANCHOR_RE = re.compile(r"\{#([A-Za-z0-9_.:-]+)\}")
+FULL_SUITE_COMMAND = r"uv run(?: --extra dev)? pytest tests/ --cov=src --cov-fail-under=90"
 CURRENT_EVIDENCE_RE = re.compile(
-    r"uv run pytest tests/ --cov=src --cov-fail-under=90`\s+passed \d+ tests with\s+\d+(?:\.\d+)?% coverage",
+    rf"{FULL_SUITE_COMMAND}`\s+passed \d+ tests with\s+\d+(?:\.\d+)?% coverage",
     re.MULTILINE,
 )
-# Forward-only evidence form: the full-suite command plus an explicit deferral of
-# live counts to the generated COUNTS.md, sealed by the canonical "not pinned
-# here" phrase (no pinned numbers to go stale). Counts as the singular
-# current-evidence line when the paragraph is not marked historical/stale.
+# Keep the legacy forward-only wording and recognize the live-counts route
+# documented in the standalone README.
 FORWARD_EVIDENCE_COMMAND = "uv run pytest tests/ --cov=src --cov-fail-under=90"
 FORWARD_EVIDENCE_POINTER = "COUNTS.md"
 FORWARD_EVIDENCE_SEAL = "not pinned here"
+FORWARD_LIVE_POINTER = "`docs/_generated/COUNTS.md`"
+FORWARD_LIVE_READBACK_RE = re.compile(r"\bread live test counts, coverage,? and timings from (?:that|the) run\b")
 LEGACY_EVIDENCE_RE = re.compile(r"(153-test|92\.03%|348 tests|364 tests|90\.70%)")
 FORBIDDEN_COMMAND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
@@ -345,12 +346,20 @@ def check_historical_test_evidence(project_root: Path) -> list[DocumentationIssu
             else:
                 current_evidence.append(location)
         for paragraph in _paragraphs(text):
-            lower = paragraph.lower()
             normalized = " ".join(paragraph.split())
-            if (
+            lower = normalized.lower()
+            legacy_forward = (
                 FORWARD_EVIDENCE_COMMAND in normalized
                 and FORWARD_EVIDENCE_POINTER in normalized
-                and FORWARD_EVIDENCE_SEAL in " ".join(lower.split())
+                and FORWARD_EVIDENCE_SEAL in lower
+            )
+            live_forward = (
+                FORWARD_LIVE_POINTER in normalized
+                and re.search(rf"`{FULL_SUITE_COMMAND}`", normalized)
+                and FORWARD_LIVE_READBACK_RE.search(lower)
+            )
+            if (
+                (legacy_forward or live_forward)
                 and "historical" not in lower
                 and "stale" not in lower
                 and not CURRENT_EVIDENCE_RE.search(paragraph)
