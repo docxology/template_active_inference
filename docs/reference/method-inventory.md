@@ -111,27 +111,27 @@ Total documented definitions: 820
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 80 | `class` | `DocumentationIssue` | docstring | A documentation contract violation with a stable diagnostic code. |
-| 88 | `function` | `DocumentationIssue.format` | docstring | Return a compact CLI-friendly issue string. |
-| 94 | `function` | `_has_skip_part` | inventory fallback | Inventory fallback for function `_has_skip_part` defined at `src/gates/documentation_contract.py:94`. |
-| 102 | `function` | `_iter_files` | inventory fallback | Inventory fallback for function `_iter_files` defined at `src/gates/documentation_contract.py:102`. |
-| 111 | `function` | `_read_text_if_present` | docstring | Read text while tolerating concurrent generated-output refreshes. |
-| 119 | `function` | `_line_number` | inventory fallback | Inventory fallback for function `_line_number` defined at `src/gates/documentation_contract.py:119`. |
-| 123 | `function` | `_trim_link_target` | inventory fallback | Inventory fallback for function `_trim_link_target` defined at `src/gates/documentation_contract.py:123`. |
-| 133 | `function` | `_split_link_target` | inventory fallback | Inventory fallback for function `_split_link_target` defined at `src/gates/documentation_contract.py:133`. |
-| 141 | `function` | `_heading_anchor` | inventory fallback | Inventory fallback for function `_heading_anchor` defined at `src/gates/documentation_contract.py:141`. |
-| 150 | `function` | `_markdown_anchors` | inventory fallback | Inventory fallback for function `_markdown_anchors` defined at `src/gates/documentation_contract.py:150`. |
-| 167 | `function` | `_reference_label` | inventory fallback | Inventory fallback for function `_reference_label` defined at `src/gates/documentation_contract.py:167`. |
-| 171 | `function` | `_reference_definitions` | inventory fallback | Inventory fallback for function `_reference_definitions` defined at `src/gates/documentation_contract.py:171`. |
-| 175 | `function` | `_iter_markdown_targets` | docstring | Return inline and reference-style Markdown link targets. |
-| 182 | `function` | `check_markdown_links` | docstring | Validate relative Markdown links, including generated Markdown outputs. |
-| 241 | `function` | `check_hydrated_output_links` | docstring | Hydrated manuscript copies must link relative to output/manuscript/. |
-| 265 | `function` | `check_readme_agents_pairs` | docstring | Require README.md and AGENTS.md to appear as a pair in source docs. |
-| 286 | `function` | `check_project_local_commands` | docstring | Reject stale root-shaped commands in project-local documentation. |
-| 307 | `function` | `_paragraphs` | inventory fallback | Inventory fallback for function `_paragraphs` defined at `src/gates/documentation_contract.py:307`. |
-| 311 | `function` | `check_historical_test_evidence` | docstring | Keep stale suite-count evidence clearly archived and current evidence singular. |
-| 393 | `function` | `check_reference_signposts` | docstring | Require canonical verification and reference signposts in reader docs. |
-| 443 | `function` | `check_documentation_contract` | docstring | Run all documentation contract checks. |
+| 81 | `class` | `DocumentationIssue` | docstring | A documentation contract violation with a stable diagnostic code. |
+| 89 | `function` | `DocumentationIssue.format` | docstring | Return a compact CLI-friendly issue string. |
+| 95 | `function` | `_has_skip_part` | inventory fallback | Inventory fallback for function `_has_skip_part` defined at `src/gates/documentation_contract.py:95`. |
+| 103 | `function` | `_iter_files` | inventory fallback | Inventory fallback for function `_iter_files` defined at `src/gates/documentation_contract.py:103`. |
+| 112 | `function` | `_read_text_if_present` | docstring | Read text while tolerating concurrent generated-output refreshes. |
+| 120 | `function` | `_line_number` | inventory fallback | Inventory fallback for function `_line_number` defined at `src/gates/documentation_contract.py:120`. |
+| 124 | `function` | `_trim_link_target` | inventory fallback | Inventory fallback for function `_trim_link_target` defined at `src/gates/documentation_contract.py:124`. |
+| 134 | `function` | `_split_link_target` | inventory fallback | Inventory fallback for function `_split_link_target` defined at `src/gates/documentation_contract.py:134`. |
+| 142 | `function` | `_heading_anchor` | inventory fallback | Inventory fallback for function `_heading_anchor` defined at `src/gates/documentation_contract.py:142`. |
+| 151 | `function` | `_markdown_anchors` | inventory fallback | Inventory fallback for function `_markdown_anchors` defined at `src/gates/documentation_contract.py:151`. |
+| 168 | `function` | `_reference_label` | inventory fallback | Inventory fallback for function `_reference_label` defined at `src/gates/documentation_contract.py:168`. |
+| 172 | `function` | `_reference_definitions` | inventory fallback | Inventory fallback for function `_reference_definitions` defined at `src/gates/documentation_contract.py:172`. |
+| 176 | `function` | `_iter_markdown_targets` | docstring | Return inline and reference-style Markdown link targets. |
+| 183 | `function` | `check_markdown_links` | docstring | Validate relative Markdown links, including generated Markdown outputs. |
+| 242 | `function` | `check_hydrated_output_links` | docstring | Hydrated manuscript copies must link relative to output/manuscript/. |
+| 266 | `function` | `check_readme_agents_pairs` | docstring | Require README.md and AGENTS.md to appear as a pair in source docs. |
+| 287 | `function` | `check_project_local_commands` | docstring | Reject stale root-shaped commands in project-local documentation. |
+| 308 | `function` | `_paragraphs` | inventory fallback | Inventory fallback for function `_paragraphs` defined at `src/gates/documentation_contract.py:308`. |
+| 312 | `function` | `check_historical_test_evidence` | docstring | Keep stale suite-count evidence clearly archived and current evidence singular. |
+| 402 | `function` | `check_reference_signposts` | docstring | Require canonical verification and reference signposts in reader docs. |
+| 452 | `function` | `check_documentation_contract` | docstring | Run all documentation contract checks. |
 
 ## `src/gates/lean.py`
 
@@ -363,11 +363,11 @@ Total documented definitions: 820
 | 105 | `function` | `render_artifact_producer_table` | docstring | Render artifact producer table. |
 | 130 | `function` | `render_semantic_restrictions_table` | docstring | Render semantic restrictions table. |
 | 174 | `function` | `render_track_improvement_scope_table` | docstring | Render track improvement scope table. |
-| 198 | `function` | `render_track_lane_matrix_table` | docstring | Render track lane matrix table. |
-| 226 | `function` | `render_section_status_table` | docstring | Render section status table. |
-| 260 | `function` | `render_track_status_table` | docstring | Render track status table. |
-| 283 | `function` | `render_sheaf_render_log_table` | docstring | Render sheaf render log table. |
-| 305 | `function` | `render_sheaf_layers_markdown` | docstring | Render sheaf layers markdown. |
+| 201 | `function` | `render_track_lane_matrix_table` | docstring | Render track lane matrix table. |
+| 237 | `function` | `render_section_status_table` | docstring | Render section status table. |
+| 271 | `function` | `render_track_status_table` | docstring | Render track status table. |
+| 294 | `function` | `render_sheaf_render_log_table` | docstring | Render sheaf render log table. |
+| 316 | `function` | `render_sheaf_layers_markdown` | docstring | Render sheaf layers markdown. |
 
 ## `src/manuscript/sheaf/manifest.py`
 
