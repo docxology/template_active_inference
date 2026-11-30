@@ -109,3 +109,44 @@ def test_write_resolved_manuscript_retargets_output_links(tmp_path: Path) -> Non
 
     assert "](../figures/example.png)" in resolved
     assert "../output/figures" not in resolved
+
+
+def test_write_resolved_manuscript_preserves_status_navigation(tmp_path: Path) -> None:
+    from gates.documentation_contract import check_markdown_links
+
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    status = manuscript / "MANUSCRIPT_STATUS.md"
+    authored = (
+        "# Manuscript status\n\n"
+        "[Source](README.md)\n"
+        "[IMRAD fragments](sections/imrad/README.md)\n"
+        "[Sheaf bindings](sheaf/manifest.yaml)\n"
+        "[Render commands](../quickstart.md#render-and-validate-with-the-pinned-template)\n"
+    )
+    status.write_text(authored, encoding="utf-8")
+    for name, text in {
+        "manuscript/README.md": "# Manuscript\n",
+        "manuscript/sections/imrad/README.md": "# IMRAD fragments\n",
+        "manuscript/sheaf/manifest.yaml": "version: 1\n",
+        "quickstart.md": "## Render and validate with the pinned template\n",
+    }.items():
+        path = tmp_path / "docs" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    chapter = "[Status](MANUSCRIPT_STATUS.md)\n"
+    (manuscript / "00_abstract.md").write_text(chapter, encoding="utf-8")
+    out_dir = write_resolved_manuscript(tmp_path, {})
+    generated = (out_dir / status.name).read_text(encoding="utf-8")
+
+    assert re.findall(r"\]\(([^)]+)\)", generated) == [
+        "../../docs/manuscript/README.md",
+        "../../docs/manuscript/sections/imrad/README.md",
+        "../../docs/manuscript/sheaf/manifest.yaml",
+        "../../docs/quickstart.md#render-and-validate-with-the-pinned-template",
+    ]
+    assert check_markdown_links(tmp_path) == []
+    assert status.read_bytes() == authored.encode("utf-8")
+    assert (out_dir / "00_abstract.md").read_text(encoding="utf-8") == chapter
+    assert not (out_dir / "README.md").exists()
