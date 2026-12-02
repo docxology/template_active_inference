@@ -66,9 +66,10 @@ the checked-in evidence snapshot, run the local renderer.
 uv run python scripts/render_pdf.py
 ```
 
-The result is `output/pdf/template_active_inference_standalone.pdf`. For the
-full publication PDF with template bookends and the HTML bundle, use the
-pinned pipeline below.
+The result is `output/pdf/template_active_inference_standalone.pdf`. Long
+artifact paths and table entries can clip at the right page edge in this
+standalone preview. Use the pinned pipeline below for the publication PDF and
+HTML bundle.
 
 ## Render and validate with the pinned template
 
