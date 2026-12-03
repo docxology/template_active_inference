@@ -62,7 +62,9 @@ def main() -> int:
 
     # 4. preamble (font) + geometry (margins), both from project-owned sources.
     header_tex = out_pdf_dir / "_standalone_preamble.tex"
-    header_tex.write_text(extract_preamble(manuscript_dir / "preamble.md") + "\n", encoding="utf-8")
+    preamble = extract_preamble(manuscript_dir / "preamble.md")
+    native_preamble = (SRC / "manuscript" / "standalone_pdf.tex").read_text(encoding="utf-8")
+    header_tex.write_text(preamble + "\n" + native_preamble, encoding="utf-8")
 
     config = yaml.safe_load((manuscript_dir / "config.yaml").read_text(encoding="utf-8")) or {}
     title = str((config.get("paper") or {}).get("title") or "Manuscript")
@@ -75,6 +77,8 @@ def main() -> int:
         str(pdf_out),
         "--from=markdown+tex_math_dollars+raw_tex",
         "--pdf-engine=xelatex",
+        "--lua-filter",
+        str(SRC / "manuscript" / "standalone_pdf.lua"),
         "--standalone",
         "--number-sections",
         "-H",
