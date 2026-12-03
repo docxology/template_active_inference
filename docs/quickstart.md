@@ -95,8 +95,14 @@ git clone "$project_root" "$template_root/projects/working/template_active_infer
 The physical checkout under `projects/working/` lets the pinned runner perform
 supervised hydration. Stage 03 reads the [canonical manuscript](manuscript/README.md)
 and the local evidence in `output/`. Stage 04 validates the enabled formats,
-figure and evidence registries, and artifact structure. In the working project,
-inspect these outputs.
+figure and evidence registries, and artifact structure.
+
+Keep manuscript hydration enabled for a fresh publication build. The checked-in
+`output/manuscript/` files can predate formatting in the authored manuscript.
+Skipping hydration can reuse the older table layout, including clipped identifiers
+in the **Negative control** column.
+
+In the working project, inspect these outputs.
 
 - `output/pdf/template_active_inference_combined.pdf` for the publication PDF.
 - `output/web/index.html` for the combined HTML.
