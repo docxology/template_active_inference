@@ -6,9 +6,12 @@ import contextlib
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from yaml_io import load_yaml
+if TYPE_CHECKING:
+    from matplotlib.typing import RcKeyType
+
+from template_active_inference.yaml_io import load_yaml
 
 
 def _safe_float(value: Any) -> float | None:
@@ -88,7 +91,7 @@ class FigureStyleConfig:
         """Process layout value."""
         return float(self.layout.get(role, fallback))
 
-    def rc_params(self) -> dict[str, Any]:
+    def rc_params(self) -> dict[RcKeyType, Any]:
         """Process rc params."""
         base = 10.0 * float(self.font_scale)
         return {

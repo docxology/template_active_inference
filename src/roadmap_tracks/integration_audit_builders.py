@@ -14,10 +14,10 @@ from pathlib import Path
 from typing import Any
 
 
-from json_io import load_json as _load_json
-from json_io import write_json as _write_json  # noqa: F401  (re-exported for integration_audit)
+from template_active_inference.json_io import load_json as _load_json
+from template_active_inference.json_io import write_json as _write_json  # noqa: F401  (re-exported for integration_audit)
 from roadmap_tracks.row_aggregates import all_rows
-from yaml_io import load_yaml
+from template_active_inference.yaml_io import load_yaml
 
 TOKEN_RE = re.compile(r"\{\{([a-z][a-z0-9_]*)(?::\.[0-9]+f)?\}\}")
 TOKEN_MATCH_RE = re.compile(r"\{\{([a-z][a-z0-9_]*)(?::\.(\d+)f)?\}\}")
@@ -35,7 +35,7 @@ def _sha256(path: Path) -> str:
 
 
 def _analysis_scripts(root: Path) -> list[str]:
-    data = load_yaml(root / "docs" / "manuscript" / "config.yaml")
+    data = load_yaml(root / "manuscript" / "config.yaml")
     return [str(script) for script in ((data.get("analysis") or {}).get("scripts") or [])]
 
 
@@ -134,8 +134,8 @@ def build_cross_track_symbol_table(project_root: Path) -> dict[str, Any]:
 
     rows = []
     section_ontology_paths = {
-        "bernoulli_toy": root / "docs" / "manuscript" / "sections" / "imrad" / "methods_analytical" / "ontology.yaml",
-        "si_tmaze": root / "docs" / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml",
+        "bernoulli_toy": root / "manuscript" / "sections" / "imrad" / "methods_analytical" / "ontology.yaml",
+        "si_tmaze": root / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml",
     }
     for path in sorted((root / "gnn").glob("*.gnn.md")):
         model_id = path.stem.replace(".gnn", "")
@@ -273,7 +273,7 @@ def build_manuscript_token_provenance(project_root: Path) -> dict[str, Any]:
 
     variables = {**generate_variables(root, require_analysis_outputs=False), **variables}
     rows = []
-    paths = sorted((root / "docs" / "manuscript").glob("*.md")) + sorted((root / "docs" / "manuscript" / "sections").glob("**/*.md"))
+    paths = sorted((root / "manuscript").glob("*.md")) + sorted((root / "manuscript" / "sections").glob("**/*.md"))
     excluded = {"AGENTS.md", "README.md", "SYNTAX.md", "preamble.md"}
     resolved_dir = root / "output" / "manuscript"
     resolved_outputs = sorted(resolved_dir.glob("*.md")) if resolved_dir.is_dir() else []
@@ -281,7 +281,7 @@ def build_manuscript_token_provenance(project_root: Path) -> dict[str, Any]:
         if path.name in excluded:
             continue
         text = path.read_text(encoding="utf-8")
-        if root / "docs" / "manuscript" / "sections" in path.parents:
+        if root / "manuscript" / "sections" in path.parents:
             candidate_outputs = resolved_outputs
         else:
             preferred = resolved_dir / path.name
@@ -356,7 +356,7 @@ def build_manuscript_staleness_report(project_root: Path) -> dict[str, Any]:
     variables = generate_variables(root, require_analysis_outputs=False)
     rows: list[dict[str, Any]] = []
     output_dir = root / "output" / "manuscript"
-    for path in sorted((root / "docs" / "manuscript").glob("*.md")):
+    for path in sorted((root / "manuscript").glob("*.md")):
         if path.name in EXCLUDED_DOC_FILENAMES:
             continue
         resolved_path = output_dir / path.name
@@ -373,7 +373,13 @@ def build_manuscript_staleness_report(project_root: Path) -> dict[str, Any]:
                 }
             )
             continue
-        resolved_text = resolved_path.read_text(encoding="utf-8") if resolved_path.is_file() else ""
+        try:
+            resolved_text = resolved_path.read_text(encoding="utf-8") if resolved_path.is_file() else ""
+        except FileNotFoundError:
+            # Hydration phases legitimately unlink and rewrite these copies
+            # between the existence probe and the read; treat the transient
+            # window as "not yet hydrated" rather than crashing the audit.
+            resolved_text = ""
         seen: set[tuple[str, str | None]] = set()
         for match in TOKEN_MATCH_RE.finditer(source_text):
             token = match.group(1)
@@ -400,7 +406,13 @@ def build_manuscript_staleness_report(project_root: Path) -> dict[str, Any]:
         if row["token"] == "manuscript_staleness_row_count":
             row["expected"] = str(len(rows))
             resolved_path = root / str(row["resolved_path"])
-            resolved_text = resolved_path.read_text(encoding="utf-8") if resolved_path.is_file() else ""
+            try:
+                resolved_text = resolved_path.read_text(encoding="utf-8") if resolved_path.is_file() else ""
+            except FileNotFoundError:
+                # Hydration phases legitimately unlink and rewrite these copies
+                # between the existence probe and the read; treat the transient
+                # window as "not yet hydrated" rather than crashing the audit.
+                resolved_text = ""
             row["fresh"] = resolved_path.is_file() and row["expected"] in resolved_text
     return {
         "schema": "template_active_inference.manuscript_staleness_report.v1",
@@ -468,7 +480,7 @@ def build_validation_gate_index(project_root: Path) -> dict[str, Any]:
         ),
         gate(
             "validate_manuscript",
-            ["docs/manuscript/sheaf", "output/manuscript"],
+            ["manuscript/sheaf", "output/manuscript"],
             ["output/data/sheaf_gluing_certificate.json"],
             "stale_semantic_certificate",
             "uv run python scripts/compose_manuscript.py --validate-only --strict",

@@ -24,7 +24,7 @@ Project-scoped skill for the in-repo exemplar at
 
 ```bash
 # From this project root
-uv run --extra dev pytest tests --cov=src --cov-fail-under=90
+uv run pytest tests --cov=src --cov-fail-under=90
 
 # From the repository root
 uv run python scripts/pipeline/stage_02_analysis.py --project templates/template_active_inference
@@ -48,5 +48,5 @@ uv run python scripts/pipeline/stage_05_copy.py --project templates/template_act
 
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
-- TODO: [`TODO.md`](../../../docs/TODO.md)
-- Exemplar roster: [Upstream project roster](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/projects/AGENTS.md)
+- TODO: [`TODO.md`](../../../TODO.md)
+- Exemplar roster: [`projects/AGENTS.md`](https://github.com/docxology/template/blob/main/projects/AGENTS.md#permanent-canonical-exemplars)

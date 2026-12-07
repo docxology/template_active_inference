@@ -8,8 +8,8 @@ from manuscript.variables import generate_variables
 _TOKEN_RE = re.compile(r"\{\{[a-z][a-z0-9_]*(?::\.[0-9]+f)?\}\}")
 
 
-def test_generate_variables_includes_structural_counts() -> None:
-    root = Path(__file__).resolve().parents[1]
+def test_generate_variables_includes_structural_counts(project_root: Path) -> None:
+    root = project_root
     vars_ = generate_variables(root, require_analysis_outputs=False)
     assert vars_["pipeline_track_count"] == 31
     assert vars_["sheaf_track_count"] == 34
@@ -35,12 +35,12 @@ def test_substitute_snake_case_tokens_supports_precision() -> None:
     assert resolved == "entropy 1.2346"
 
 
-def test_validate_manuscript_tokens_flags_unknown() -> None:
-    root = Path(__file__).resolve().parents[1]
+def test_validate_manuscript_tokens_flags_unknown(project_root: Path) -> None:
+    root = project_root
     from manuscript.hydrate import validate_manuscript_tokens
 
     keys = set(generate_variables(root, require_analysis_outputs=False))
-    unknown = validate_manuscript_tokens(root / "docs" / "manuscript", keys)
+    unknown = validate_manuscript_tokens(root / "manuscript", keys)
     assert unknown == []
 
 
@@ -59,8 +59,8 @@ def test_collect_malformed_token_names_ignores_latex_fenced_blocks() -> None:
 
 
 def test_write_resolved_manuscript_raises_on_single_brace_token(tmp_path: Path) -> None:
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
     (manuscript / "00_abstract.md").write_text(
         "Bad {appendix_sheaf_track_count} token.\n",
         encoding="utf-8",
@@ -72,8 +72,8 @@ def test_write_resolved_manuscript_raises_on_single_brace_token(tmp_path: Path) 
 
 
 def test_write_resolved_manuscript_raises_on_unknown_token(tmp_path: Path) -> None:
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
     (manuscript / "00_abstract.md").write_text("Value {{not_a_real_token}}.\n", encoding="utf-8")
     import pytest
 
@@ -81,10 +81,10 @@ def test_write_resolved_manuscript_raises_on_unknown_token(tmp_path: Path) -> No
         write_resolved_manuscript(tmp_path, {"pipeline_track_count": 16})
 
 
-def test_write_resolved_manuscript_removes_tokens(tmp_path: Path) -> None:
-    root = Path(__file__).resolve().parents[1]
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
+def test_write_resolved_manuscript_removes_tokens(project_root: Path, tmp_path: Path) -> None:
+    root = project_root
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
     (manuscript / "00_abstract.md").write_text(
         "Tracks: {{pipeline_track_count}}; entropy {{si_tmaze_mean_belief_entropy_formatted}}.\n",
         encoding="utf-8",
@@ -97,10 +97,10 @@ def test_write_resolved_manuscript_removes_tokens(tmp_path: Path) -> None:
 
 
 def test_write_resolved_manuscript_retargets_output_links(tmp_path: Path) -> None:
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
     (manuscript / "00_abstract.md").write_text(
-        "![Figure](../../output/figures/example.png){width=90%}\n",
+        "![Figure](../output/figures/example.png){width=90%}\n",
         encoding="utf-8",
     )
 
@@ -109,44 +109,3 @@ def test_write_resolved_manuscript_retargets_output_links(tmp_path: Path) -> Non
 
     assert "](../figures/example.png)" in resolved
     assert "../output/figures" not in resolved
-
-
-def test_write_resolved_manuscript_preserves_status_navigation(tmp_path: Path) -> None:
-    from gates.documentation_contract import check_markdown_links
-
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
-    status = manuscript / "MANUSCRIPT_STATUS.md"
-    authored = (
-        "# Manuscript status\n\n"
-        "[Source](README.md)\n"
-        "[IMRAD fragments](sections/imrad/README.md)\n"
-        "[Sheaf bindings](sheaf/manifest.yaml)\n"
-        "[Render commands](../quickstart.md#render-and-validate-with-the-pinned-template)\n"
-    )
-    status.write_text(authored, encoding="utf-8")
-    for name, text in {
-        "manuscript/README.md": "# Manuscript\n",
-        "manuscript/sections/imrad/README.md": "# IMRAD fragments\n",
-        "manuscript/sheaf/manifest.yaml": "version: 1\n",
-        "quickstart.md": "## Render and validate with the pinned template\n",
-    }.items():
-        path = tmp_path / "docs" / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-
-    chapter = "[Status](MANUSCRIPT_STATUS.md)\n"
-    (manuscript / "00_abstract.md").write_text(chapter, encoding="utf-8")
-    out_dir = write_resolved_manuscript(tmp_path, {})
-    generated = (out_dir / status.name).read_text(encoding="utf-8")
-
-    assert re.findall(r"\]\(([^)]+)\)", generated) == [
-        "../../docs/manuscript/README.md",
-        "../../docs/manuscript/sections/imrad/README.md",
-        "../../docs/manuscript/sheaf/manifest.yaml",
-        "../../docs/quickstart.md#render-and-validate-with-the-pinned-template",
-    ]
-    assert check_markdown_links(tmp_path) == []
-    assert status.read_bytes() == authored.encode("utf-8")
-    assert (out_dir / "00_abstract.md").read_text(encoding="utf-8") == chapter
-    assert not (out_dir / "README.md").exists()

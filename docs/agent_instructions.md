@@ -15,9 +15,9 @@
 
 1. To add or modify a track's definition, edit the pipeline-gate entry in
    [`tracks.yaml`](../tracks.yaml) (id, paths, gate) and/or the sheaf
-   fragment entry in [`docs/manuscript/sheaf/tracks.yaml`](../docs/manuscript/sheaf/tracks.yaml)
+   fragment entry in [`manuscript/sheaf/tracks.yaml`](../manuscript/sheaf/tracks.yaml)
    (order, renderer, label); bind it to a manuscript section in
-   [`docs/manuscript/sheaf/manifest.yaml`](../docs/manuscript/sheaf/manifest.yaml).
+   [`manuscript/sheaf/manifest.yaml`](../manuscript/sheaf/manifest.yaml).
 2. Regenerate the roadmap-track evidence in this exact order (matches
    [`AGENTS.md`](../AGENTS.md#regeneration-order)):
    ```bash
@@ -36,9 +36,9 @@
    ```
 4. Run the full test suite with the coverage gate:
    ```bash
-   uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90
+   uv run pytest tests/ --cov=src --cov-fail-under=90
    ```
-   (For a fast inner loop instead: `uv run --extra dev pytest tests/ -k "not gate and not
+   (For a fast inner loop instead: `uv run pytest tests/ -k "not gate and not
    figure" --no-cov`, or the combined verification wrapper
    `uv run --extra dev python scripts/run_full_verification.py`.)
 

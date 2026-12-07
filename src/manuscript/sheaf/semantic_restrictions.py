@@ -10,9 +10,9 @@ from ontology.bindings import (
     load_section_ontology,
 )
 
-from json_io import load_json_strict as _load_json
+from template_active_inference.json_io import load_json_strict as _load_json
 from manuscript.sheaf.semantic_maps import SEMANTIC_RESTRICTION_LANES
-from yaml_io import load_yaml
+from template_active_inference.yaml_io import load_yaml
 
 
 def _rel(root: Path, path: Path) -> str:
@@ -20,39 +20,11 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _configured_analysis_scripts(root: Path) -> list[str]:
-    config_path = root / "docs" / "manuscript" / "config.yaml"
+    config_path = root / "manuscript" / "config.yaml"
     data = load_yaml(config_path)
     analysis = data.get("analysis") or {}
     scripts = analysis.get("scripts") or []
     return [str(script) for script in scripts]
-
-
-def _claim_records(root: Path) -> list[dict[str, Any]]:
-    path = root / "data" / "claim_ledger.yaml"
-    ledger = load_yaml(path)
-    records: list[dict[str, Any]] = []
-    for claim in ledger.get("claims") or []:
-        records.append(
-            {
-                "id": claim.get("id"),
-                "statement": claim.get("statement"),
-                "path": claim.get("path"),
-                "section": claim.get("section"),
-                "tracks": claim.get("tracks") or [],
-                "evidence": claim.get("evidence") or {},
-            }
-        )
-    return records
-
-
-def _claims_by_path(root: Path) -> dict[str, list[str]]:
-    claims: dict[str, list[str]] = {}
-    for claim in _claim_records(root):
-        path = claim.get("path")
-        claim_id = claim.get("id")
-        if path and claim_id:
-            claims.setdefault(str(path), []).append(str(claim_id))
-    return claims
 
 
 def _animation_frame_count(root: Path) -> int:

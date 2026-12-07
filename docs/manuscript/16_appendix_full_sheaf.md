@@ -205,35 +205,35 @@ counts are caught after composition, not only during source-file linting.
 
 <!-- sheaf-track:visualization -->
 
-![](../../output/figures/ising_mi_curve.png){width=90%}
+![](../output/figures/ising_mi_curve.png){width=90%}
 
 *Reproduced from [@fig:ising_mi_curve]. Closed-form $I(\lambda)$ and an independent exact recomputation via total correlation for the symmetric Bernoulli-Ising toy across {{param_sweep_grid_points}} grid points up to $\lambda_{\max}$ = {{lambda_max}}; grid maximum {{ising_mi_saturation}} nats. Both estimators are deterministic (no sampling), so the right panel is a cross-implementation agreement check (max residual {{sweep_max_residual}} nats), not a sampling residual.*
 
-![](../../output/figures/si_tmaze_actions.png){width=90%}
+![](../output/figures/si_tmaze_actions.png){width=90%}
 
 *Reproduced from [@fig:si_tmaze_actions]. Discrete action index over time for the pymdp T-maze rollout (policy length {{si_tmaze_policy_len}}).*
 
-![Theorem traceability graph generated from {{theorem_traceability_row_count}} linked theorem rows and {{proof_dependency_edge_count}} proof-dependency edges.](../../output/figures/theorem_traceability_graph.png){#fig:theorem_traceability_graph width=95% fig-alt="Three-column graph generated from theorem traceability and proof dependency JSON. Each row links a Lean theorem to its proof-dependency edge count and finite model witness count; all theorem rows have resolved dependency edges: {{proof_dependency_all_resolved}}."}
+![Theorem traceability graph generated from {{theorem_traceability_row_count}} linked theorem rows and {{proof_dependency_edge_count}} proof-dependency edges.](../output/figures/theorem_traceability_graph.png){#fig:theorem_traceability_graph width=95% fig-alt="Three-column graph generated from theorem traceability and proof dependency JSON. Each row links a Lean theorem to its proof-dependency edge count and finite model witness count; all theorem rows have resolved dependency edges: {{proof_dependency_all_resolved}}."}
 
-![Causal-ablation heatmap: {{ablation_sensitivity_row_count}} source-backed rows joined to sensitivity and uncertainty artifacts; all effects source-backed: {{ablation_sensitivity_source_backed}}.](../../output/figures/causal_ablation_heatmap.png){#fig:causal_ablation_heatmap width=92% fig-alt="Heatmap generated from the causal ablation and sensitivity reports. Rows are toy graph topologies, columns are perturbation types, and each cell shows the maximum absolute deterministic effect sourced from generated JSON rows."}
+![Causal-ablation heatmap: {{ablation_sensitivity_row_count}} source-backed rows joined to sensitivity and uncertainty artifacts; all effects source-backed: {{ablation_sensitivity_source_backed}}.](../output/figures/causal_ablation_heatmap.png){#fig:causal_ablation_heatmap width=92% fig-alt="Heatmap generated from the causal ablation and sensitivity reports. Rows are toy graph topologies, columns are perturbation types, and each cell shows the maximum absolute deterministic effect sourced from generated JSON rows."}
 
-![](../../output/figures/scholarship_source_map.png){width=95%}
+![](../output/figures/scholarship_source_map.png){width=95%}
 
 *Reproduced from [@fig:scholarship_source_map]. Scholarship source map: {{scholarship_source_count}} source rows across {{scholarship_method_role_count}} method roles and {{scholarship_source_family_count}} source families. Connected status: {{scholarship_sources_connected}}; row evidence rederived: {{scholarship_rows_rederived}}.*
 
-![](../../output/figures/track_lane_promotion_map.png){width=98%}
+![](../output/figures/track_lane_promotion_map.png){width=98%}
 
 *Reproduced from [@fig:track_lane_promotion_map]. Track-lane promotion map: {{track_lane_matrix_row_count}} pipeline-to-sheaf rows with complete promotion status {{track_lane_matrix_complete}}. Left: seven promotion-rule obligations; right: sheaf fragment bindings.*
 
-![](../../output/figures/artifact_contract_map.png){width=98%}
+![](../output/figures/artifact_contract_map.png){width=98%}
 
 *Reproduced from [@fig:artifact_contract_map]. Artifact contract map: {{artifact_contract_row_count}} generated artifact rows with complete contract status {{artifact_contract_complete}} and copied-output parity complete {{artifact_contract_copied_parity_complete}}. Cycle rows are explicit in `output/data/artifact_contract_index.json`.*
 
-![](../../output/figures/security_posture_map.png){width=96%}
+![](../output/figures/security_posture_map.png){width=96%}
 
 *Reproduced from [@fig:security_posture_map]. Security posture map: {{security_posture_control_count}} controls, {{security_posture_enforced_count}} enforced and {{security_posture_deferred_count}} scoped as deferred; secret findings: {{security_posture_secret_finding_count}}; high-risk gaps: {{security_posture_high_risk_gap_count}}.*
 
-![](../../output/figures/sheaf_coverage_heatmap.png){width=95%}
+![](../output/figures/sheaf_coverage_heatmap.png){width=95%}
 
 *Reproduced from [@fig:sheaf_coverage_heatmap]. Sheaf track coverage matrix: {{imrad_manifest_rows}} IMRAD rows × {{sheaf_track_count}} fragment columns. Black = present (P), white = absent (—), gray = missing (M). Counts: {{coverage_present}} present / {{coverage_bound}} bound / {{coverage_missing}} missing. Generated from `output/data/sheaf_coverage_matrix.json`.*
 
@@ -317,6 +317,10 @@ GNN declarations: `gnn/bernoulli_toy.gnn.md` and `gnn/si_tmaze.gnn.md` [@gnn2023
 
 <!-- sheaf-track:ontology -->
 
+```{=latex}
+\begin{samepage}
+```
+
 ### Ontology bindings
 
 - `belief_entropy` → **BeliefEntropy**
@@ -325,6 +329,10 @@ GNN declarations: `gnn/bernoulli_toy.gnn.md` and `gnn/si_tmaze.gnn.md` [@gnn2023
 - `observation` → **ObservationLikelihood**
 - `policy` → **PolicyPosterior**
 - `sheaf_track` → **SheafFragment**
+
+```{=latex}
+\end{samepage}
+```
 
 
 <!-- sheaf-track:animation -->

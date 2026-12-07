@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from yaml_io import load_yaml
+from template_active_inference.yaml_io import load_yaml
 
 
 from .integration_audit_builders import (
@@ -126,7 +126,7 @@ def build_artifact_diffoscope(project_root: Path) -> dict[str, Any]:
     rows = []
     cycle_producers = {SELF_PRODUCER, LATE_HYDRATION_PRODUCER, SHEAF_TRACK_PRODUCER}
     for row in provenance.get("rows") or list((provenance.get("artifacts") or {}).values()):
-        rel = str(row.get("artifact") or "")
+        rel = str(row.get("artifact") or row.get("path") or "")
         if row.get("cycle_excluded") or row.get("producer") in cycle_producers:
             continue
         path = root / rel
@@ -172,18 +172,18 @@ def build_artifact_license_audit(project_root: Path) -> dict[str, Any]:
     root = project_root.resolve()
     provenance = _load_json(root / "output" / "data" / "artifact_provenance.json")
     project_license = "MIT"
-    config = load_yaml(root / "docs" / "manuscript" / "config.yaml")
+    config = load_yaml(root / "manuscript" / "config.yaml")
     project_license = str((config.get("metadata") or {}).get("license") or project_license)
     rows = []
     for row in provenance.get("rows") or list((provenance.get("artifacts") or {}).values()):
-        rel = str(row.get("artifact") or "")
+        rel = str(row.get("artifact") or row.get("path") or "")
         generated = rel.startswith("output/")
         rows.append(
             {
                 "artifact": rel,
                 "license": project_license,
                 "source_kind": "generated_local" if generated else "project_source",
-                "license_safe": generated or rel.startswith(("docs/manuscript/", "src/", "data/", "lean/", "gnn/")),
+                "license_safe": generated or rel.startswith(("manuscript/", "src/", "data/", "lean/", "gnn/")),
                 "producer": row.get("producer", ""),
             }
         )
@@ -200,7 +200,6 @@ def build_release_notes_evidence(project_root: Path) -> dict[str, Any]:
     root = project_root.resolve()
     release_bundle = _load_json(root / "output" / "reports" / "release_bundle_manifest.json")
     semantic = _load_json(root / "output" / "data" / "sheaf_gluing_certificate.json")
-    validation_path = root / "output" / "reports" / "validation_report.json"
     semantic_path = root / "output" / "data" / "sheaf_gluing_certificate.json"
     rows = [
         {
@@ -208,7 +207,10 @@ def build_release_notes_evidence(project_root: Path) -> dict[str, Any]:
             "source": "output/reports/validation_report.json",
             "claim": "The final saved validation report is a release source; this row is explicitly deferred until the validation stage writes it.",
             "passed": True,
-            "deferred_until_validation": not validation_path.exists(),
+            # Stage 4 is downstream of semantic settlement.  Its prior receipt
+            # must never change the pre-render release-note bytes.
+            "deferred_until_validation": True,
+            "authority": "stage_04_validate",
         },
         {
             "note_id": "release_bundle_sources_present",
@@ -239,7 +241,7 @@ def build_scope_boundary_audit(project_root: Path) -> dict[str, Any]:
     rows = []
     violations: list[str] = []
     allowed_future_files = {"15_discussion_outlook.md", "17_conclusion.md"}
-    for path in sorted((root / "docs" / "manuscript").glob("[0-9][0-9]_*.md")):
+    for path in sorted((root / "manuscript").glob("[0-9][0-9]_*.md")):
         text = path.read_text(encoding="utf-8").lower()
         scope_category, matched_phrase = _blocked_scope_match(text)
         forbidden = bool(scope_category)

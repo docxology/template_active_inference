@@ -11,13 +11,15 @@ import hashlib
 import json
 import shutil
 import stat as stat_module
-import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
 
-from json_io import load_json_strict as _load_json
-from yaml_io import load_yaml
+from template_active_inference.json_io import load_json_strict as _load_json
+from roadmap_tracks.fixed_point import _source_input_sha256
+from roadmap_tracks.sheaf_tracks_registry import HASH_CYCLE_AUTHORITY, hash_cycle_excluded
+from roadmap_tracks.image_content_hash import image_content_sha256, is_image_artifact
+from template_active_inference.yaml_io import load_yaml
 
 CORE_ARTIFACT_PRODUCERS: dict[str, str] = {
     "output/data/parameter_sweep.csv": "run_analytical_sweep.py",
@@ -30,7 +32,7 @@ CORE_ARTIFACT_PRODUCERS: dict[str, str] = {
     "output/data/si_graph_world_trace.json": "simulate_si_graph_world.py",
     "output/data/analysis_statistics.json": "compute_statistics.py",
     "output/data/sheaf_coverage_matrix.json": "generate_figures.py",
-    "output/figures/figure_registry.json": "generate_figures.py",
+    "output/figures/figure_registry.json": "z_generate_manuscript_variables.py",
     "output/figures/semantic_gluing_graph.png": "generate_figures.py",
     "output/figures/si_belief_trajectory.gif": "render_animation.py",
     "output/reports/invariants.json": "run_analytical_sweep.py",
@@ -57,10 +59,10 @@ CORE_ARTIFACT_PRODUCERS: dict[str, str] = {
 }
 
 CONFIG_INPUTS: tuple[str, ...] = (
-    "docs/manuscript/config.yaml",
-    "docs/manuscript/sheaf/manifest.yaml",
-    "docs/manuscript/sheaf/tracks.yaml",
-    "docs/manuscript/sheaf/coverage.yaml",
+    "manuscript/config.yaml",
+    "manuscript/sheaf/manifest.yaml",
+    "manuscript/sheaf/tracks.yaml",
+    "manuscript/sheaf/coverage.yaml",
     "tracks.yaml",
     "figures.yaml",
     "pymdp.yaml",
@@ -93,7 +95,7 @@ def _file_fingerprint(path: Path) -> tuple[bool, int, str]:
 
 
 def _configured_analysis_scripts(root: Path) -> list[str]:
-    path = root / "docs" / "manuscript" / "config.yaml"
+    path = root / "manuscript" / "config.yaml"
     payload = load_yaml(path)
     return [str(script) for script in ((payload.get("analysis") or {}).get("scripts") or [])]
 
@@ -117,20 +119,6 @@ def _deterministic_seed(root: Path) -> int:
     return int(seed)
 
 
-def _source_commit(root: Path, *, process_runner=subprocess.run) -> str:
-    try:
-        result = process_runner(
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
-    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
-        return "unknown"
-    return result.stdout.strip() or "unknown"
-
-
 def _artifact_record(
     root: Path,
     rel: str,
@@ -138,20 +126,30 @@ def _artifact_record(
     *,
     config_digest: str,
     seed: int,
-    source_commit: str,
+    source_input_sha256: str,
 ) -> dict[str, Any]:
     path = root / rel
     exists, size_bytes, sha256 = _file_fingerprint(path)
+    cycle_excluded = hash_cycle_excluded(rel, producer)
+    content_sha256 = (
+        "" if cycle_excluded or not exists else image_content_sha256(path) if is_image_artifact(rel) else ""
+    )
     return {
         "path": rel,
         "producer": producer,
         "exists": exists,
-        "size_bytes": size_bytes,
-        "sha256": sha256,
+        "size_bytes": 0 if cycle_excluded else size_bytes,
+        "sha256": "" if cycle_excluded else sha256,
+        "cycle_excluded": cycle_excluded,
+        # Compression-invariant digest the diffoscope gates on for images; see
+        # roadmap_tracks.image_content_hash. Empty for non-images and cycle-
+        # excluded records, matching the canonical sheaf-track provenance rows.
+        "content_sha256": content_sha256,
+        "hash_authority": HASH_CYCLE_AUTHORITY if cycle_excluded else "this_record",
         "deterministic_seed": seed,
         "config_digest": config_digest,
         "config_inputs": list(CONFIG_INPUTS),
-        "source_commit": source_commit,
+        "source_input_sha256": source_input_sha256,
     }
 
 
@@ -165,16 +163,12 @@ def _config_record(root: Path, rel: str) -> dict[str, Any]:
     }
 
 
-def build_artifact_provenance(
-    project_root: Path,
-    *,
-    source_commit_resolver=_source_commit,
-) -> dict[str, Any]:
+def build_artifact_provenance(project_root: Path) -> dict[str, Any]:
     """Build deterministic artifact lineage and hash records."""
     root = project_root.resolve()
     config_digest = _config_digest(root)
     seed = _deterministic_seed(root)
-    source_commit = source_commit_resolver(root)
+    source_input_sha256 = _source_input_sha256(root)
     artifacts = {
         rel: _artifact_record(
             root,
@@ -182,23 +176,26 @@ def build_artifact_provenance(
             producer,
             config_digest=config_digest,
             seed=seed,
-            source_commit=source_commit,
+            source_input_sha256=source_input_sha256,
         )
         for rel, producer in sorted(CORE_ARTIFACT_PRODUCERS.items())
     }
     configured = _configured_analysis_scripts(root)
     producer_coverage = {producer: producer in configured for producer in sorted(set(CORE_ARTIFACT_PRODUCERS.values()))}
     return {
-        "schema": "template_active_inference.artifact_provenance.v1",
+        "schema": "template_active_inference.artifact_provenance.v2",
         "configured_analysis_scripts": configured,
         "producer_coverage": producer_coverage,
         "config_inputs": {rel: _config_record(root, rel) for rel in CONFIG_INPUTS},
         "artifacts": artifacts,
         "artifact_count": len(artifacts),
-        "all_hashed": all(record["exists"] and bool(record["sha256"]) for record in artifacts.values()),
+        "all_hashed": all(
+            record["exists"] and (bool(record["sha256"]) or record["cycle_excluded"]) for record in artifacts.values()
+        ),
         "all_seeded": all(isinstance(record.get("deterministic_seed"), int) for record in artifacts.values()),
         "all_config_digests": all(record.get("config_digest") == config_digest for record in artifacts.values()),
-        "all_source_commits": all(bool(record.get("source_commit")) for record in artifacts.values()),
+        "all_source_inputs_bound": bool(artifacts)
+        and all(record.get("source_input_sha256") == source_input_sha256 for record in artifacts.values()),
         "all_producers_configured": all(producer_coverage.values()),
     }
 
@@ -318,7 +315,9 @@ def build_counterexample_matrix(project_root: Path) -> dict[str, Any]:
             "gate": "validate_outputs.si_graph_world_schema",
             "mutation": "change summary step count without changing trace rows",
             "expected_failure": True,
-            "test": "tests/test_semantic_extensions.py::test_validate_outputs_rejects_graph_world_summary_trace_mismatch",
+            "test": (
+                "tests/test_semantic_extensions.py::test_validate_outputs_rejects_graph_world_summary_trace_mismatch"
+            ),
         },
         {
             "id": "claim_expected_value_mismatch",
@@ -353,7 +352,7 @@ def build_counterexample_matrix(project_root: Path) -> dict[str, Any]:
             "gate": "validate_outputs.pymdp_runtime_diagnostics_schema",
             "mutation": "emit an uncatalogued warning during pymdp Agent construction",
             "expected_failure": True,
-            "test": "tests/test_semantic_extensions.py::test_pymdp_runtime_diagnostics_captures_known_warning_and_rejects_unexpected",
+            "test": ("tests/test_semantic_extensions.py::test_pymdp_runtime_diagnostics_rejects_unexpected_warning"),
         },
         {
             "id": "unnormalized_policy_posterior",
@@ -430,7 +429,7 @@ def validate_artifact_provenance(project_root: Path) -> list[str]:
     saved = _load_json(path)
     live = build_artifact_provenance(root)
     issues: list[str] = []
-    if saved.get("schema") != "template_active_inference.artifact_provenance.v1":
+    if saved.get("schema") != "template_active_inference.artifact_provenance.v2":
         issues.append("artifact_provenance.json schema mismatch")
     # Re-derive each aggregate from the saved per-record ground truth exactly as
     # build_artifact_provenance computes it, so a record-only forgery (records
@@ -438,12 +437,16 @@ def validate_artifact_provenance(project_root: Path) -> list[str]:
     saved_records = [r for r in (saved.get("artifacts") or {}).values() if isinstance(r, dict)]
     live_records = [r for r in (live.get("artifacts") or {}).values() if isinstance(r, dict)]
     saved_config_digest = live_records[0].get("config_digest") if live_records else None
+    live_source_input_sha256 = live_records[0].get("source_input_sha256") if live_records else None
     derived = {
-        "all_hashed": bool(saved_records) and all(r.get("exists") and bool(r.get("sha256")) for r in saved_records),
+        "all_hashed": bool(saved_records)
+        and all(r.get("exists") and (bool(r.get("sha256")) or r.get("cycle_excluded") is True) for r in saved_records),
         "all_seeded": bool(saved_records) and all(isinstance(r.get("deterministic_seed"), int) for r in saved_records),
         "all_config_digests": bool(saved_records)
         and all(r.get("config_digest") == saved_config_digest for r in saved_records),
-        "all_source_commits": bool(saved_records) and all(bool(r.get("source_commit")) for r in saved_records),
+        "all_source_inputs_bound": bool(saved_records)
+        and bool(live_records)
+        and all(r.get("source_input_sha256") == live_source_input_sha256 for r in saved_records),
     }
     for flag, recomputed in derived.items():
         if saved.get(flag) is not True or saved.get(flag) != recomputed:
@@ -453,9 +456,14 @@ def validate_artifact_provenance(project_root: Path) -> list[str]:
         if not isinstance(saved_record, dict):
             issues.append(f"{rel}: missing provenance record")
             continue
-        if saved_record.get("sha256") != live_record.get("sha256"):
+        expected_excluded = hash_cycle_excluded(rel, str(live_record.get("producer") or ""))
+        if saved_record.get("cycle_excluded") is not expected_excluded:
+            issues.append(f"{rel}: hash eligibility mismatch")
+        if expected_excluded and (saved_record.get("sha256") or int(saved_record.get("size_bytes", 0) or 0) != 0):
+            issues.append(f"{rel}: excluded provenance row carries a live digest")
+        if not expected_excluded and saved_record.get("sha256") != live_record.get("sha256"):
             issues.append(f"{rel}: hash mismatch")
-        if saved_record.get("size_bytes") != live_record.get("size_bytes"):
+        if not expected_excluded and saved_record.get("size_bytes") != live_record.get("size_bytes"):
             issues.append(f"{rel}: size mismatch")
         if saved_record.get("producer") != live_record.get("producer"):
             issues.append(f"{rel}: producer mismatch")
@@ -463,8 +471,8 @@ def validate_artifact_provenance(project_root: Path) -> list[str]:
             issues.append(f"{rel}: deterministic seed mismatch")
         if saved_record.get("config_digest") != live_record.get("config_digest"):
             issues.append(f"{rel}: config digest mismatch")
-        if not saved_record.get("source_commit"):
-            issues.append(f"{rel}: missing source commit")
+        if saved_record.get("source_input_sha256") != live_record.get("source_input_sha256"):
+            issues.append(f"{rel}: source input digest mismatch")
     return issues
 
 

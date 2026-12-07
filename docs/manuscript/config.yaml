@@ -1,7 +1,7 @@
 paper:
   title: "Active Inference Multi-Track Exemplar"
   subtitle: "Sheaf-Composed Manuscript with pymdp Sophisticated Inference"
-  version: "0.3.2"
+  version: "0.4.0"
   date: "2026-06-26"
 
 authors:
@@ -12,6 +12,10 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "0.4.0"
+  platform_version: "5.2.0"
+  last_published_version: "0.3.2"
   doi: "10.5281/zenodo.20417021" # Concept DOI — stable citation
   version_doi: "10.5281/zenodo.20931870" # Latest Zenodo deposit
   version_record: "https://zenodo.org/records/20931870"
@@ -77,9 +81,9 @@ analysis:
     - z_generate_manuscript_variables.py
 
 sheaf:
-  manifest: docs/manuscript/sheaf/manifest.yaml
-  registry: docs/manuscript/sheaf/tracks.yaml
-  coverage_config: docs/manuscript/sheaf/coverage.yaml
+  manifest: manuscript/sheaf/manifest.yaml
+  registry: manuscript/sheaf/tracks.yaml
+  coverage_config: manuscript/sheaf/coverage.yaml
   composer: scripts/compose_manuscript.py
   figures_config: figures.yaml
   # Row/section counts are registry-backed (structural_counts); do not hard-code here.

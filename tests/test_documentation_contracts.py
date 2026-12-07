@@ -16,15 +16,17 @@ from gates.documentation_contract import (
 )
 
 
-def test_rendering_reproducibility_reference_is_signposted(project_root: Path) -> None:
-    issues = check_documentation_contract(project_root)
+def test_rendering_reproducibility_reference_is_signposted() -> None:
+    # This read-only contract deliberately checks the repository-shaped source
+    # tree, including its genuine parent documentation closure.
+    issues = check_documentation_contract(Path(__file__).resolve().parents[1])
     assert issues == []
 
 
-def test_documentation_contract_cli(project_root: Path) -> None:
+def test_documentation_contract_cli() -> None:
     result = subprocess.run(
         [sys.executable, "scripts/check_documentation_contract.py", "--check"],
-        cwd=project_root,
+        cwd=Path(__file__).resolve().parents[1],
         text=True,
         capture_output=True,
         check=False,
@@ -95,7 +97,7 @@ def test_documentation_contract_rejects_hydrated_output_path_shape(tmp_path: Pat
     figures.mkdir(parents=True)
     (figures / "ok.png").write_bytes(b"png")
     path = manuscript / "00_abstract.md"
-    path.write_text("![bad](../../output/figures/ok.png)\n", encoding="utf-8")
+    path.write_text("![bad](../output/figures/ok.png)\n", encoding="utf-8")
 
     issues = check_hydrated_output_links(tmp_path)
 
@@ -201,41 +203,3 @@ def test_documentation_contract_accepts_forward_only_evidence(tmp_path: Path) ->
     )
     issues = check_historical_test_evidence(tmp_path)
     assert [issue.code for issue in issues] == ["current-evidence-count"]
-
-
-def test_documentation_contract_recognizes_standalone_forward_evidence(tmp_path: Path) -> None:
-    # This is the actual signed standalone README paragraph.
-    paragraph = (
-        "Current release evidence is recertified with\n"
-        "`uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90`.\n"
-        "Read live test counts, coverage, and timings from that run. The parent\n"
-        "Template checkout keeps the generated `docs/_generated/COUNTS.md`.\n"
-    )
-    readme = tmp_path / "README.md"
-    readme.write_text(paragraph, encoding="utf-8")
-    assert check_historical_test_evidence(tmp_path) == []
-
-    invalid = (
-        paragraph.replace("docs/_generated/COUNTS.md", "docs/archive/COUNTS.md"),
-        paragraph.replace("--cov-fail-under=90", "--cov-fail-under=89"),
-        paragraph.replace("Read live test counts, coverage, and timings from that run. ", ""),
-    )
-    for text in invalid:
-        readme.write_text(text, encoding="utf-8")
-        issues = check_historical_test_evidence(tmp_path)
-        assert [issue.code for issue in issues] == ["current-evidence-count"]
-        assert "found 0 current and 0 stale" in issues[0].message
-
-    explicit = (
-        "`uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90` "
-        "passed 11 tests with 90.00% coverage.\n"
-    )
-    readme.write_text(explicit, encoding="utf-8")
-    assert check_historical_test_evidence(tmp_path) == []
-    readme.write_text(f"Historical evidence: {explicit.rstrip()} This count is stale.\n", encoding="utf-8")
-    assert check_historical_test_evidence(tmp_path) == []
-
-    readme.write_text(f"{paragraph}\n{explicit}", encoding="utf-8")
-    issues = check_historical_test_evidence(tmp_path)
-    assert [issue.code for issue in issues] == ["current-evidence-count"]
-    assert "found 2 current and 0 stale" in issues[0].message

@@ -1,19 +1,19 @@
 # Rendering and Reproducibility Contract
 
-Authored fragments and configuration produce deterministic data, figures,
-composed Markdown, and hydrated Markdown. Both the standalone PDF renderer
-and the pinned template pipeline consume that source and evidence. Do not hand-edit generated artifacts to make a
+This exemplar has one rendering paradigm: authored fragments and configuration
+produce deterministic data, figures, composed Markdown, hydrated Markdown, PDF,
+web, and copied root outputs. Do not hand-edit generated artifacts to make a
 claim pass; regenerate the producer that owns the artifact.
 
 ## Authored surfaces
 
-- `docs/manuscript/sections/imrad/**` contains editable section fragments.
-- `docs/manuscript/sheaf/tracks.yaml` declares fragment types, renderers, and order.
-- `docs/manuscript/sheaf/manifest.yaml` binds fragments to IMRAD rows.
+- `manuscript/sections/imrad/**` contains editable section fragments.
+- `manuscript/sheaf/tracks.yaml` declares fragment types, renderers, and order.
+- `manuscript/sheaf/manifest.yaml` binds fragments to IMRAD rows.
 - `tracks.yaml` declares pipeline tracks, gates, and extension artifacts.
 - `figures.yaml` is the source of truth for figure ids, captions, alt text,
   widths, and section bindings.
-- `docs/manuscript/refs/labels.yaml` is intentionally absent; it was a stale second
+- `manuscript/refs/labels.yaml` is intentionally absent; it was a stale second
   figure registry. Figure labels are declared only by `figures.yaml` and
   materialized in `output/figures/figure_registry.json`.
 - `pymdp.yaml`, `domain_profile.yaml`, and `data/claim_ledger.yaml` define
@@ -27,13 +27,15 @@ claim pass; regenerate the producer that owns the artifact.
   contract index. It binds generated artifacts to producers, configured scripts,
   pipeline/sheaf lanes, manuscript consumers, claim predicates, validators,
   negative controls, freshness fields, and copied-root parity.
-- The numbered IMRAD files under `docs/manuscript/` are composed from sheaf
-  fragments by `scripts/compose_manuscript.py`. The abstract, conclusion, and
-  references section are authored directly.
+- `manuscript/0*.md`, except hand-authored front/back matter, are composed from
+  sheaf fragments by `scripts/compose_manuscript.py`.
 - `output/manuscript/*.md` is hydrated from composed manuscript sections plus
   `output/data/manuscript_variables.json`.
-- `output/figures/*` comes from `scripts/generate_figures.py` and
-  `scripts/render_animation.py`.
+- Registered image bytes under `output/figures/` come from
+  `scripts/generate_figures.py`; animation bytes come from
+  `scripts/render_animation.py`. The exception is
+  `output/figures/figure_registry.json`, whose sole final producer is the
+  hydration boundary in `scripts/z_generate_manuscript_variables.py`.
 - `output/pdf/*` and `output/web/*` are render outputs, not sources of truth.
 - Root-level `output/templates/template_active_inference/**` is copied from the
   project-local `output/**` by the root pipeline.
@@ -44,7 +46,10 @@ The single hydration boundary is `scripts/z_generate_manuscript_variables.py`.
 Composition may emit `{{token}}` placeholders, but only hydration substitutes
 them. Unknown placeholders and single-brace token typos fail closed. Volatile
 counts, run facts, semantic restrictions, and figure captions must enter through
-`output/data/manuscript_variables.json`, never hard-coded prose.
+`output/data/manuscript_variables.json`, never hard-coded prose. After the
+staleness pass rewrites that canonical variables snapshot, hydration reloads it
+and atomically writes the fully resolved figure alt/caption registry. Figure
+generation never persists a competing raw-token registry.
 
 ## Producer order
 
@@ -79,9 +84,7 @@ and visualization quality artifacts.
 
 Every figure id must exist in `figures.yaml`, have a generator in
 `src/visualizations/figures.py`, write through `figure_io.save_figure_png`, and
-appear in `output/figures/figure_registry.json`. Strict hydration refreshes
-that registry from `figures.yaml` so the template HTML renderer receives the
-current accessibility descriptions as `alt_text`. Figure captions and alt text may
+appear in `output/figures/figure_registry.json`. Figure captions and alt text may
 use hydration tokens, but figure numbering belongs to pandoc-crossref. Reused
 figures must use unlabeled references rather than duplicate labels.
 The appendix theorem-traceability graph, causal-ablation heatmap, and
@@ -94,13 +97,20 @@ typography-token contract from `figures.yaml`, rejects raw numeric font-size
 literals in the figure source modules, and inventories visual files that are
 intentionally outside the numbered registry. Auxiliary outputs such as the
 deterministic GIF must be classified and nonblank; unknown visual files fail the
-audit instead of silently sharing the output directory. The report marks figures
+audit instead of silently sharing the output directory. Auxiliary rows retain
+`size_bytes` for diagnostics, but freshness compares the decoded
+`content_sha256`, dimensions, mode, nonblank status, classification, and producer
+instead of the compression-dependent byte length. The two transmission images
+are attributed to their actual `infrastructure.publishing` generators. Thus an
+identical PNG re-encoded by another Pillow/zlib build passes, while changed
+pixels, missing or blank files, altered metadata, and unclassified files fail.
+The report marks figures
 backed by generated statistical data or report artifacts and fails when those
 bridge sources are missing. `output/data/statistical_visualization_bridge.json`
 expands those marked rows into a sheaf/scholarship crosswalk with manuscript
 sections, registered tracks, statistical source links, and the manuscript
 sections that actually reference each statistically backed figure. Each
-referenced section is resolved back through `docs/manuscript/sheaf/manifest.yaml`,
+referenced section is resolved back through `manuscript/sheaf/manifest.yaml`,
 and validation requires the section to carry a `visualization` track binding.
 
 ### What "reproducible" means for a figure
@@ -152,24 +162,15 @@ The sheaf claim is finite and falsifiable:
 - the artifact-contract index must rederive row completeness and copied-output
   parity from rows, not aggregate booleans alone.
 
-## Publication rendering
-
-The [quick start](../quickstart.md#render-and-validate-with-the-pinned-template)
-shows how to register a committed standalone revision as a working project
-in the pinned template checkout. Stage 03 builds PDF and HTML from the
-hydrated sections. Stage 04 writes the validation report and provenance
-receipt inside that working project's `output/reports/`.
-
 ## Root output parity
 
-Project-local outputs are authoritative during generation. When running the
-exemplar in the upstream monorepo, verify copied output parity after the root
-pipeline. Run the first command from the upstream root and the second from the
-project root.
+Project-local outputs are authoritative during generation. After a root pipeline
+run, verify copied root output parity as well:
 
 ```bash
-./run.sh --project templates/template_active_inference --pipeline --core-only
-uv run python scripts/validate_outputs.py
+# From the template repository root
+./run.sh --project templates/template_active_inference --pipeline --mode core
+uv run python projects/templates/template_active_inference/scripts/validate_outputs.py
 ```
 
 The semantic and release-bundle reports allow render-deferred PDF/web rows before

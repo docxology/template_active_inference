@@ -4,31 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "template_active_inference"
-version = "0.3.2"
+version = "0.4.0"
 license = {text = "MIT"}
-description = "Multi-track Active Inference exemplar: analytical + pymdp + sheaf manuscript + Lean/GNN/ontology. Track/fragment counts are registry-backed (docs/manuscript/sheaf/tracks.yaml); not hard-coded here."
+description = "Multi-track Active Inference exemplar: analytical + pymdp + sheaf manuscript + Lean/GNN/ontology. Track/fragment counts are registry-backed (manuscript/sheaf/tracks.yaml); not hard-coded here."
 authors = [{ name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" }]
-requires-python = ">=3.11"
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dependencies = [
-    "numpy>=2.2.6",
-    "matplotlib>=3.10.9",
-    "pillow>=12.3.0",
-    "pyyaml>=6.0.3",
-    "scipy>=1.15.3",
-    # WHY: this release produced the tracked T-maze evidence and accepts the
-    # NumPy model factors used by the runner. PyMDP 1.x takes JAX factor lists.
-    "inferactively-pymdp==0.0.7.1",
-    # The NumPy-era PyMDP release no longer brings JAX in transitively.
-    # Keep the locked backend used by the tracked runtime diagnostics.
-    "jax==0.9.2",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
+    "pillow>=13.0.0",
+    "pyyaml>=6.0",
+    "scipy>=1.11.0",
+    "inferactively-pymdp==1.0.5",
+    # Python 3.15 needs compatible native wheels; jaxlib 0.11.0 lacks them.
+    "jaxlib>=0.11.1",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=9.1.1",
-    "pytest-cov>=7.1.0",
+    "research-project-template==5.2.0",
+    "defusedxml>=0.7.1",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
     "pytest-timeout>=2.4.0",
-    "pytest-xdist>=3.8.0",
+    "pytest-xdist>=3.6.0",
+    "coverage>=7.13.2",
 ]
 
 [tool.pytest.ini_options]
@@ -42,6 +48,14 @@ markers = [
     "slow: tests retained for release profiles but omitted from the quick inner loop",
     "requires_gate_artifacts: tests that consume the real-tree hydrated gate-artifact cache",
     "timeout(seconds): per-test timeout for artifact write/validate isolation checks",
+    "requires_ollama: requires a live Ollama server and model; excluded by default and explicitly opt in with -m requires_ollama. See docs/development/optional-dependencies.md",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
 ]
 
 [tool.coverage.run]
@@ -54,4 +68,17 @@ fail_under = 90
 show_missing = true
 precision = 2
 
+[tool.template]
+acceptance_test_groups = "orchestration.full_verification:_validated_coverage_test_groups"
+platform_version = "5.2.0"
+tested_python_versions = ["3.14", "3.15"]
+required_unpaid_capabilities = ["pymdp", "lean"]
+# Test prepared artifacts exactly once through isolated --cov-append groups.
+# Explicit full verification separately regenerates research and publication outputs.
+project_test_command = ["python", "scripts/run_full_verification.py", "--coverage-only"]
+project_test_profile_argument = "--profile"
+
 [tool.uv]
+
+[tool.uv.sources]
+research-project-template = { path = "../../..", editable = true }

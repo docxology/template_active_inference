@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, cast
 
+from template_active_inference.json_io import json_payloads_equal
 from manuscript.sheaf.semantic_certificate import build_semantic_gluing_certificate
 from manuscript.sheaf.semantic_evidence import build_evidence_crosswalk, build_validation_dependency_graph
 from manuscript.sheaf.semantic_issues import semantic_gluing_issues
@@ -16,6 +17,42 @@ from manuscript.sheaf.semantic_refresh import (
     _refresh_hydrated_manuscript,
 )
 from manuscript.sheaf.semantic_restrictions import _load_json, _restriction_lane_summaries
+
+
+def _write_semantic_gluing_snapshot(project_root: Path) -> dict[str, Path]:
+    """Write current semantic data within the fixed-point coordinator's pass.
+
+    The coordinator owns hydration, animation and contract refresh ordering;
+    its terminal live validators still authenticate the complete composition.
+    The standalone writer retains its existing settlement sequence.
+    """
+    root = project_root.resolve()
+    data_dir = root / "output" / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    crosswalk_path = data_dir / "sheaf_evidence_crosswalk.json"
+    dependency_path = data_dir / "validation_dependency_graph.json"
+    certificate_path = data_dir / "sheaf_gluing_certificate.json"
+    from manuscript.sheaf.status import write_sheaf_status_outputs
+
+    status_paths = write_sheaf_status_outputs(root)
+    crosswalk_path.write_text(
+        json.dumps(build_evidence_crosswalk(root), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    dependency_path.write_text(
+        json.dumps(build_validation_dependency_graph(root), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    certificate_path.write_text(
+        json.dumps(build_semantic_gluing_certificate(root), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "certificate": certificate_path,
+        "crosswalk": crosswalk_path,
+        "dependency_graph": dependency_path,
+        **status_paths,
+    }
 
 
 def write_semantic_gluing_outputs(project_root: Path, *, settle: bool = True) -> dict[str, Path]:
@@ -147,9 +184,16 @@ def validate_semantic_gluing(project_root: Path) -> list[str]:
     saved_issues.extend(_semantic_lane_summary_issues(saved))
     if saved.get("restrictions", {}).get("coverage_missing") != 0:
         saved_issues.append("saved sheaf_gluing_certificate.json records missing coverage")
-    issues: list[str] = semantic_gluing_issues(root)
-    issues.extend(saved_issues)
     live = build_semantic_gluing_certificate(root)
-    if _stable_certificate_fields(saved) != _stable_certificate_fields(live):
+    # The live certificate already evaluates every semantic predicate. Copy its
+    # issues so saved-artifact diagnostics cannot mutate the expected payload.
+    issues: list[str] = list(live["issues"])
+    issues.extend(saved_issues)
+    # The certificate is deliberately hash-cycle-excluded from the pre-render
+    # P/C/R/B records because it embeds their live release predicates.  Its
+    # standalone validator must therefore authenticate the complete serialized
+    # surface rather than a projection; Stage 4 can then bind these exact bytes
+    # in the terminal artifact manifest without blessing omitted-field forgery.
+    if not json_payloads_equal(saved, live):
         issues.append("saved sheaf_gluing_certificate.json is stale relative to live semantic fields")
     return issues

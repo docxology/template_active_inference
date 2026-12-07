@@ -15,7 +15,9 @@ from gates.validation import validate_outputs
 
 from gate_support import ensure_gate_artifacts, refresh_generated_gate_artifacts
 
-pytestmark = [pytest.mark.requires_gate_artifacts, pytest.mark.timeout(300)]
+# WHY timeout(600): whole-real-tree gate composition; 300s flaked on
+# high-latency storage (measured 272s single call).
+pytestmark = [pytest.mark.requires_gate_artifacts, pytest.mark.timeout(600)]
 
 
 @pytest.fixture
@@ -38,9 +40,6 @@ def test_log_check_passes_when_logging_is_not_expected(tmp_path: Path) -> None:
     add_log_check(tmp_path, checks)
     assert checks["si_log_present"] is True
 
-
-# Regenerates heavy sheaf/roadmap gate artifacts; ~57-59s locally and can exceed the
-# CI-wide --timeout=120 on slower runners. The per-module marker overrides the CLI value.
 
 EXPECTED_DERIVED_OUTPUT_CHECK_KEYS = {
     "ablation_sensitivity_report_schema",
@@ -127,9 +126,9 @@ SELF_REFERENTIAL_STABILITY_EXEMPT_OUTPUTS = {
 }
 
 
-def test_validate_outputs_after_analysis() -> None:
-    root = Path(__file__).resolve().parents[2]
-    from analysis import run_analysis
+def test_validate_outputs_after_analysis(project_root: Path) -> None:
+    root = project_root
+    from template_active_inference.analysis import run_analysis
 
     run_analysis(root)
     checks = validate_outputs(root)
@@ -156,6 +155,14 @@ def test_validate_outputs_key_surface_is_stable(
     assert set(checks) == set(REQUIRED_OUTPUTS) | EXPECTED_DERIVED_OUTPUT_CHECK_KEYS
 
 
+# This stability control intentionally forces semantic settlement through two
+# consecutive stable passes and then validates the complete output surface twice.
+# It measured 244.9s locally after registry-cache hardening, so retain the 300s
+# module bound for ordinary gate tests while giving only this control enough
+# bounded headroom for slower hosted runners.
+@pytest.mark.timeout(600)
+@pytest.mark.long_running
+@pytest.mark.slow
 def test_validate_outputs_no_regression_on_stable_artifact_tree(prepared_output_gate_artifacts: Path) -> None:
     refresh_generated_gate_artifacts(prepared_output_gate_artifacts)
     first_checks = validate_outputs(prepared_output_gate_artifacts)
@@ -220,7 +227,7 @@ def test_write_invariants_report_preserves_simulation_merge(project_root: Path) 
     inv_path = project_root / "output" / "reports" / "invariants.json"
     si_summary = project_root / "output" / "data" / "si_tmaze_summary.json"
     if not inv_path.is_file() or not si_summary.is_file():
-        from analysis import run_analysis
+        from template_active_inference.analysis import run_analysis
         from simulation.si_runner import pymdp_available, run_and_persist
 
         run_analysis(project_root)

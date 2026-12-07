@@ -5,10 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from manuscript.compilation_io import write_compiled_text
 
 
 from .models import CoverageMatrix, ImradBlock, SheafManifest
-from yaml_io import load_yaml
+from template_active_inference.yaml_io import load_yaml
 
 
 @dataclass(frozen=True)
@@ -39,7 +40,7 @@ class ReportConfig:
     show_imrad_headers: bool = True
     show_summary_stats: bool = True
     show_track_legend: bool = True
-    heatmap_figure_path: str = "../../output/figures/sheaf_coverage_heatmap.png"
+    heatmap_figure_path: str = "../output/figures/sheaf_coverage_heatmap.png"
 
 
 @dataclass(frozen=True)
@@ -80,7 +81,7 @@ def load_coverage_config(path: Path, *, project_root: Path | None = None) -> Cov
                 show_summary_stats=bool(report_raw.get("show_summary_stats", True)),
                 show_track_legend=bool(report_raw.get("show_track_legend", True)),
                 heatmap_figure_path=str(
-                    report_raw.get("heatmap_figure_path", "../../output/figures/sheaf_coverage_heatmap.png")
+                    report_raw.get("heatmap_figure_path", "../output/figures/sheaf_coverage_heatmap.png")
                 ),
             ),
             heatmap=HeatmapConfig(
@@ -114,7 +115,7 @@ def load_coverage_config(path: Path, *, project_root: Path | None = None) -> Cov
 
 def default_coverage_config_path(project_root: Path) -> Path:
     """Process default coverage config path."""
-    return project_root.resolve() / "docs" / "manuscript" / "sheaf" / "coverage.yaml"
+    return project_root.resolve() / "manuscript" / "sheaf" / "coverage.yaml"
 
 
 def build_coverage_report(
@@ -178,6 +179,8 @@ def render_report_markdown(report: CoverageReport, *, project_root: Path) -> str
         current_imrad: ImradBlock | None = None
         for section in report.manifest.sections:
             if section.imrad != current_imrad:
+                if current_imrad is not None:
+                    lines.append("")
                 current_imrad = section.imrad
                 lines.append(f"## {_imrad_heading(section.imrad)}")
                 lines.append("")
@@ -214,6 +217,6 @@ def write_coverage_page(project_root: Path) -> Path:
     ctx = load_sheaf_coverage_context(root)
     config = load_coverage_config(default_coverage_config_path(root), project_root=root)
     report = build_coverage_report(ctx.matrix, ctx.manifest, config)
-    out = root / "docs" / "manuscript" / "00_00_sheaf_coverage.md"
-    out.write_text(render_report_markdown(report, project_root=root), encoding="utf-8")
+    out = root / "manuscript" / "00_00_sheaf_coverage.md"
+    write_compiled_text(out, render_report_markdown(report, project_root=root))
     return out
