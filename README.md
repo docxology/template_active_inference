@@ -1,5 +1,7 @@
 # template_active_inference
 
+**Publication:** template_active_inference — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20417021](https://doi.org/10.5281/zenodo.20417021) · [Cite this work](CITATION.cff)
+
 Public exemplar: **sheaf-composed** Active Inference manuscript with configurable
 multi-track sections. The live surface is declared in [`tracks.yaml`](tracks.yaml),
 [`docs/manuscript/sheaf/tracks.yaml`](docs/manuscript/sheaf/tracks.yaml), and
