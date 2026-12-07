@@ -22,6 +22,6 @@ Both estimators are deterministic (no sampling, no RNG) and are evaluated on the
 
 <!-- sheaf-track:visualization -->
 
-![](../../output/figures/ising_mi_curve.png){width=90%}
+![](../output/figures/ising_mi_curve.png){width=90%}
 
 *Reproduced from [@fig:ising_mi_curve]. Closed-form $I(\lambda)$ and an independent exact recomputation via total correlation for the symmetric Bernoulli-Ising toy across {{param_sweep_grid_points}} grid points up to $\lambda_{\max}$ = {{lambda_max}}; grid maximum {{ising_mi_saturation}} nats. Both estimators are deterministic (no sampling), so the right panel is a cross-implementation agreement check (max residual {{sweep_max_residual}} nats), not a sampling residual.*

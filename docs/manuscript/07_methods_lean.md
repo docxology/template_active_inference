@@ -8,7 +8,7 @@ The theorem set links back to the finite analytical and pymdp toys. Horizon witn
 
 <!-- sheaf-track:visualization -->
 
-![Lean formalization boundary: module witnesses checked by lake build.](../../output/figures/lean_boundary_status.png){#fig:lean_boundary_status width=90% fig-alt="Table figure listing Lean modules, declaration kinds, names, and proved versus sorry status under lean/TemplateActiveInference/."}
+![Lean formalization boundary: module witnesses checked by lake build.](../output/figures/lean_boundary_status.png){#fig:lean_boundary_status width=90% fig-alt="Table figure listing Lean modules, declaration kinds, names, and proved versus sorry status under lean/TemplateActiveInference/."}
 
 <!-- sheaf-track:lean -->
 

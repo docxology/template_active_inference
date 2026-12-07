@@ -1,6 +1,6 @@
 # Manuscript Syntax Reference (template_active_inference)
 
-Composed sections come from `docs/manuscript/sections/imrad/` via `scripts/compose_manuscript.py`; edit fragments and [`docs/manuscript/sheaf/manifest.yaml`](sheaf/manifest.yaml), not numbered `02_*.md` … `16_*.md` outputs.
+Project overlay on [`docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md). Composed sections come from `manuscript/sections/imrad/` via `scripts/compose_manuscript.py`; edit fragments and [`manuscript/sheaf/manifest.yaml`](sheaf/manifest.yaml), not numbered `02_*.md` … `16_*.md` outputs.
 
 ## Equation labels
 
@@ -59,4 +59,4 @@ Section bindings live in `figures.yaml` → `section_figures` (e.g. `results_inv
 
 ## {{TOKEN}} substitution
 
-Run-derived counts (`{{coverage_*}}`, `{{invariants_*}}`, sweep and pymdp tokens) are hydrated from `output/data/manuscript_variables.json` via `scripts/z_generate_manuscript_variables.py`. See [`src/manuscript/AGENTS.md`](../../src/manuscript/AGENTS.md).
+Run-derived counts (`{{coverage_*}}`, `{{invariants_*}}`, sweep and pymdp tokens) are hydrated from `output/data/manuscript_variables.json` via `scripts/z_generate_manuscript_variables.py`. See [`src/manuscript/AGENTS.md`](../src/manuscript/AGENTS.md).

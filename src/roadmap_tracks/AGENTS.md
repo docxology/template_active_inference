@@ -11,7 +11,7 @@ private data, or nondeterministic research behavior.
 - Keep business logic in importable functions; project scripts should only
   orchestrate reads, writes, and CLI reporting.
 - Treat every new artifact as future-only until the promotion rule in
-  [the project backlog](../../docs/TODO.md) is satisfied; after promotion, keep the
+  [`../../TODO.md`](../../TODO.md) is satisfied; after promotion, keep the
   producer, manuscript binding, typed claim, semantic restriction, gate, and
   negative-control rows in sync.
 - Pair every promoted artifact with a validation function and a negative-control
@@ -37,7 +37,7 @@ private data, or nondeterministic research behavior.
   (`build_analytical_observable_sweep` through `build_causal_ablation_matrix`)
   for finite toy sweeps, uncertainty summaries, benchmark matrices, policy grids,
   graph-world topology sweeps/traces/invariants, state-space catalogs, and
-  causal-ablation matrices; reads JSON via `from json_io import load_json`.
+  causal-ablation matrices; reads JSON via `from template_active_inference.json_io import load_json`.
 - `formal_interop.py` - GNN, ontology, Lean, model-checking, and interop
   witness artifacts plus proof extraction.
 - `integration_audit.py` - validation dependency graph, producer completeness,
@@ -70,5 +70,10 @@ private data, or nondeterministic research behavior.
 Run focused project tests after touching this package:
 
 ```bash
-uv run --extra dev pytest tests/test_track_consolidation_surface.py tests/test_track_consolidation_negative.py tests/test_roadmap_promotion.py -q --no-cov
+uv run pytest tests/test_track_consolidation_surface.py tests/test_track_consolidation_negative.py tests/test_roadmap_promotion.py -q --no-cov
 ```
+
+Compiled manuscript candidates are derived DATA during fixed-point generation.
+Keep actual filesystem reads and all semantic/provenance validators intact;
+any changed final Source publication requires the ordinary final evidence
+refresh, and unchanged final text must preserve file identity and clocks.

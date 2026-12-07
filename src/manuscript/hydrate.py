@@ -93,13 +93,13 @@ def substitute_snake_case_tokens(
 
 def retarget_resolved_output_links(text: str) -> str:
     """Retarget output links for hydrated copies under output/manuscript/."""
-    return text.replace("](../../output/", "](../").replace("](<../../output/", "](<../")
+    return text.replace("](../output/", "](../").replace("](<../output/", "](<../")
 
 
 def write_resolved_manuscript(project_root: Path, variables: dict[str, Any]) -> Path:
     """Write token-substituted markdown copies to output/manuscript/."""
     root = project_root.resolve()
-    manuscript_dir = root / "docs" / "manuscript"
+    manuscript_dir = root / "manuscript"
     out_dir = root / "output" / "manuscript"
     out_dir.mkdir(parents=True, exist_ok=True)
     string_vars = format_variables(variables)
@@ -121,11 +121,6 @@ def write_resolved_manuscript(project_root: Path, variables: dict[str, Any]) -> 
             raise ValueError(f"malformed single-brace tokens in {md_file.name}: {', '.join(malformed)}")
         resolved, unresolved = substitute_snake_case_tokens(text, string_vars)
         resolved = retarget_resolved_output_links(resolved)
-        if md_file.name == "MANUSCRIPT_STATUS.md":
-            # The copied status page links back to the authored documentation.
-            for target in ("README.md", "sections/imrad/README.md", "sheaf/manifest.yaml"):
-                resolved = resolved.replace(f"]({target})", f"](../../docs/manuscript/{target})")
-            resolved = resolved.replace("](../quickstart.md#", "](../../docs/quickstart.md#")
         all_unresolved.extend(unresolved)
         out_dir.joinpath(md_file.name).write_text(resolved, encoding="utf-8")
 

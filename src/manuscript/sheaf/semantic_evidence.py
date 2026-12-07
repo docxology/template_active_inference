@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 
-from json_io import load_json as _load_json
+from template_active_inference.json_io import load_json as _load_json
 from ontology.bindings import (
     BERNOULLI_EXPECTED_TERMS,
     SI_EXPECTED_TERMS,
@@ -15,7 +15,7 @@ from ontology.bindings import (
 from manuscript.sheaf.coverage import load_sheaf_coverage_context
 from manuscript.sheaf.semantic_maps import ARTIFACT_GATES, ARTIFACT_PRODUCERS
 from manuscript.sheaf.semantic_restrictions import _configured_analysis_scripts, _gnn_symbols
-from yaml_io import load_yaml
+from template_active_inference.yaml_io import load_yaml
 
 
 def _section_records(project_root: Path) -> list[dict[str, Any]]:
@@ -65,8 +65,13 @@ def _claim_records(root: Path) -> list[dict[str, Any]]:
 def build_evidence_crosswalk(project_root: Path) -> dict[str, Any]:
     """Build a claim-to-artifact crosswalk from the typed claim ledger."""
     root = project_root.resolve()
+    return _crosswalk_from_claims(root, _claim_records(root))
+
+
+def _crosswalk_from_claims(root: Path, claim_records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Annotate an existing claim projection with its artifact observations."""
     claims = []
-    for claim in _claim_records(root):
+    for claim in claim_records:
         rel = str(claim.get("path") or "")
         artifact = root / rel
         claims.append(

@@ -14,9 +14,13 @@ Ontology-facing symbols are checked per model: the Bernoulli toy binds `pi1`, `p
 
 <!-- sheaf-track:visualization -->
 
-![Multi-track architecture: analytical, pymdp, and sheaf composition lanes mapped to {{pipeline_track_count}} pipeline gates and {{sheaf_track_count}} composable fragment types.](../../output/figures/multi_track_architecture.png){#fig:multi_track_architecture width=95% fig-alt="Process diagram linking three scientific tracks to {{pipeline_track_count}} pipeline gates and {{sheaf_track_count}} sheaf fragment types across {{imrad_manifest_rows}} manifest rows."}
+![Multi-track architecture: analytical, pymdp, and sheaf composition lanes mapped to {{pipeline_track_count}} pipeline gates and {{sheaf_track_count}} composable fragment types.](../output/figures/multi_track_architecture.png){#fig:multi_track_architecture width=95% fig-alt="Process diagram linking three scientific tracks to {{pipeline_track_count}} pipeline gates and {{sheaf_track_count}} sheaf fragment types across {{imrad_manifest_rows}} manifest rows."}
 
 <!-- sheaf-track:ontology -->
+
+```{=latex}
+\begin{samepage}
+```
 
 ### Ontology bindings
 
@@ -24,3 +28,7 @@ Ontology-facing symbols are checked per model: the Bernoulli toy binds `pi1`, `p
 - `location` → **HiddenState**
 - `observation` → **ObservationLikelihood**
 - `policy` → **PolicyPosterior**
+
+```{=latex}
+\end{samepage}
+```

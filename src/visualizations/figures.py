@@ -232,11 +232,6 @@ def figure_si_tmaze_actions(project_root: Path) -> Path:
     return out
 
 
-def figure_si_summary(project_root: Path) -> Path:
-    """Deprecated alias for ``figure_si_tmaze_actions``."""
-    return figure_si_tmaze_actions(project_root)
-
-
 def figure_free_energy_curve(project_root: Path) -> Path:
     """Process figure free energy curve."""
     root = project_root.resolve()
@@ -320,9 +315,8 @@ def run_figure(figure_id: str, project_root: Path) -> Path:
 
 
 def generate_all_figures(project_root: Path, *, force: bool = True) -> list[Path]:
-    """Generate all figures."""
+    """Generate all image artifacts; manuscript hydration owns registry JSON."""
     from orchestration.coverage_pipeline import ensure_coverage_artifacts
-    from .figure_registry import write_figure_registry_json
 
     json_path, _, page_path = ensure_coverage_artifacts(project_root, write_page=True, force=force)
     paths: list[Path] = [json_path]
@@ -330,7 +324,6 @@ def generate_all_figures(project_root: Path, *, force: bool = True) -> list[Path
         paths.extend(run_figure(figure_id, project_root) for figure_id in FIGURE_GENERATORS)
     else:
         paths.extend(project_root / "output" / "figures" / f"{fid}.png" for fid in FIGURE_GENERATORS)
-    paths.append(write_figure_registry_json(project_root))
     if page_path is not None:
         paths.append(page_path)
     return [path for path in paths if path is not None]

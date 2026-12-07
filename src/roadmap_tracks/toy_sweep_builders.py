@@ -9,7 +9,7 @@ from typing import Any
 
 from analytical.bernoulli_toy import ising_mutual_information
 from analytical.hyperparameters import lambda_grid, load_hyperparameters
-from json_io import load_json as _load_json
+from template_active_inference.json_io import load_json as _load_json
 from roadmap_tracks.toy_sweep_helpers import (
     _joint_entropy,
     _marginal_entropy,
@@ -87,7 +87,7 @@ def build_analytical_assumption_index(project_root: Path) -> dict[str, Any]:
         {
             "equation_id": "eq:entangled_joint",
             "symbol": "q_lambda(pi)",
-            "source": "docs/manuscript/sections/imrad/methods_analytical/formalism.md",
+            "source": "manuscript/sections/imrad/methods_analytical/formalism.md",
             "model": "bernoulli_ising",
             "assumptions": [
                 "binary_policy_space",
@@ -101,7 +101,7 @@ def build_analytical_assumption_index(project_root: Path) -> dict[str, Any]:
         {
             "equation_id": "mi_closed_form",
             "symbol": "I(lambda)",
-            "source": "docs/manuscript/sections/imrad/methods_analytical/formalism.md",
+            "source": "manuscript/sections/imrad/methods_analytical/formalism.md",
             "model": "bernoulli_ising",
             "assumptions": [
                 "binary_policy_space",

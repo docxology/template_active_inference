@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -25,13 +24,16 @@ from track_consolidation_support import (
 pytestmark = [pytest.mark.requires_gate_artifacts, pytest.mark.timeout(600)]
 
 
-def test_sheaf_track_source_commit_times_out_to_unknown(project_root: Path) -> None:
+def test_sheaf_track_source_identity_changes_with_actual_inputs(tmp_path: Path) -> None:
     from roadmap_tracks import sheaf_tracks
 
-    def fake_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
-        raise subprocess.TimeoutExpired(cmd=args[0], timeout=kwargs["timeout"])
-
-    assert sheaf_tracks._source_commit(project_root, process_runner=fake_run) == "unknown"
+    source = tmp_path / "pymdp.yaml"
+    source.write_text("random_seed: 0\n", encoding="utf-8")
+    first = sheaf_tracks._source_input_sha256(tmp_path)
+    source.write_text("random_seed: 1\n", encoding="utf-8")
+    assert sheaf_tracks._source_input_sha256(tmp_path) != first
+    source.write_text("random_seed: 0\n", encoding="utf-8")
+    assert sheaf_tracks._source_input_sha256(tmp_path) == first
 
 
 def test_temporary_json_mutation_restores_after_exception(tmp_path: Path) -> None:
@@ -73,18 +75,17 @@ def test_text_and_yaml_mutation_helpers_restore_after_exception(tmp_path: Path) 
 
 
 def test_live_track_surface_uses_canonical_ids(project_root: Path) -> None:
-    from gates.artifact_manifest import REQUIRED_OUTPUTS
-    from roadmap_tracks.sheaf_tracks import CANONICAL_TRACKS, LEGACY_ARTIFACTS
+    from roadmap_tracks.sheaf_tracks import CANONICAL_TRACKS
 
-    registry = yaml.safe_load((project_root / "docs" / "manuscript" / "sheaf" / "tracks.yaml").read_text())["tracks"]
-    manifest = yaml.safe_load((project_root / "docs" / "manuscript" / "sheaf" / "manifest.yaml").read_text())
+    registry = yaml.safe_load((project_root / "manuscript" / "sheaf" / "tracks.yaml").read_text())["tracks"]
+    manifest = yaml.safe_load((project_root / "manuscript" / "sheaf" / "manifest.yaml").read_text())
     public_tracks = {
         str(row["id"])
         for row in yaml.safe_load((project_root / "tracks.yaml").read_text())["tracks"]
         if isinstance(row, dict) and row.get("id")
     }
     claims = yaml.safe_load((project_root / "data" / "claim_ledger.yaml").read_text()).get("claims") or []
-    configured = yaml.safe_load((project_root / "docs" / "manuscript" / "config.yaml").read_text())["analysis"]["scripts"]
+    configured = yaml.safe_load((project_root / "manuscript" / "config.yaml").read_text())["analysis"]["scripts"]
 
     bound_tracks = {
         str(track_id) for section in manifest["sections"] for track_id in ((section.get("tracks") or {}).keys())
@@ -101,14 +102,16 @@ def test_live_track_surface_uses_canonical_ids(project_root: Path) -> None:
     assert "generate_sheaf_tracks.py" in configured
     assert "generate_v2_sheaf_tracks.py" not in configured
     assert "generate_v3_sheaf_tracks.py" not in configured
-    assert not (set(LEGACY_ARTIFACTS) & set(REQUIRED_OUTPUTS))
 
 
 def test_canonical_sheaf_artifacts_are_written_and_valid(project_root: Path) -> None:
     from roadmap_tracks import validate_sheaf_track_artifacts, write_sheaf_track_artifacts
 
     ensure_gate_artifacts(project_root)
+    retained = project_root / "output/data/artifact_lineage_v2.json"
+    retained.write_text('{"retained": true}\n', encoding="utf-8")
     paths = write_sheaf_track_artifacts(project_root)
+    assert retained.read_text(encoding="utf-8") == '{"retained": true}\n'
 
     assert _relative_posix(paths["semantic"], project_root) == "output/data/sheaf_gluing_certificate.json"
     assert _relative_posix(paths["dependency"], project_root) == "output/data/validation_dependency_graph.json"

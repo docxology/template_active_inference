@@ -10,11 +10,14 @@ from manuscript.sheaf import compose_all_sections
 from gates.validation import validate_manuscript
 from gate_support import ensure_gate_artifacts
 
-pytestmark = [pytest.mark.requires_gate_artifacts, pytest.mark.timeout(300)]
+# WHY timeout(600): these tests compose and validate the whole real project
+# tree; measured 272s call on high-latency storage flaked the old 300s
+# ceiling (same class of work already uses 600 in test_roadmap_promotion.py).
+pytestmark = [pytest.mark.requires_gate_artifacts, pytest.mark.timeout(600)]
 
 
 @pytest.fixture(scope="module")
-def composed_methods_sheaf() -> Path:
+def composed_methods_sheaf(project_root: Path) -> Path:
     """Compose every manuscript section once for the module's methods-sheaf checks.
 
     The methods-sheaf marker negatives only mutate the *composed*
@@ -22,13 +25,11 @@ def composed_methods_sheaf() -> Path:
     ``_restore_mutable_project_state`` fixture in ``conftest`` restores after
     each test), so composing once at module scope removes the repeated
     ``compose_all_sections`` cost from every parametrized case. Module-scoped
-    fixtures cannot depend on the function-scoped ``project_root`` fixture, so
-    the project root is read from ``conftest.PROJECT_ROOT`` directly.
+    fixtures share the session's disposable ``project_root``. The canonical
+    source tree and its retained publication bytes are never mutation targets.
     """
-    from conftest import PROJECT_ROOT
-
-    compose_all_sections(PROJECT_ROOT)
-    return PROJECT_ROOT
+    compose_all_sections(project_root)
+    return project_root
 
 
 @pytest.mark.timeout(900)
@@ -63,7 +64,7 @@ def test_validate_manuscript_methods_sheaf_layers_negative(
     project_root: Path,
     composed_methods_sheaf: Path,
 ) -> None:
-    path = project_root / "docs" / "manuscript" / "08_methods_sheaf.md"
+    path = project_root / "manuscript" / "08_methods_sheaf.md"
     original = path.read_text(encoding="utf-8")
     try:
         path.write_text(original.replace("<!-- sheaf-layers:registry -->", ""), encoding="utf-8")
@@ -88,7 +89,7 @@ def test_validate_manuscript_methods_sheaf_layers_negative_markers(
     needle: str,
     replacement: str,
 ) -> None:
-    path = project_root / "docs" / "manuscript" / "08_methods_sheaf.md"
+    path = project_root / "manuscript" / "08_methods_sheaf.md"
     original = path.read_text(encoding="utf-8")
     try:
         path.write_text(original.replace(needle, replacement), encoding="utf-8")
@@ -99,7 +100,7 @@ def test_validate_manuscript_methods_sheaf_layers_negative_markers(
 
 
 def test_validate_manuscript_full_sheaf_appendix_tracks_negative(project_root: Path) -> None:
-    path = project_root / "docs" / "manuscript" / "16_appendix_full_sheaf.md"
+    path = project_root / "manuscript" / "16_appendix_full_sheaf.md"
     original = path.read_text(encoding="utf-8")
     try:
         path.write_text(original.replace("sheaf-track:prose", "sheaf-track:broken"), encoding="utf-8")
@@ -169,8 +170,8 @@ def test_validate_manuscript_tokens_registered_negative(project_root: Path, tmp_
     from manuscript.hydrate import validate_manuscript_tokens
     from manuscript.variables import generate_variables
 
-    manuscript = tmp_path / "docs" / "manuscript"
-    manuscript.mkdir(parents=True)
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
     (manuscript / "00_abstract.md").write_text("{{not_a_registered_token}}\n", encoding="utf-8")
 
     unknown = validate_manuscript_tokens(
@@ -183,7 +184,7 @@ def test_validate_manuscript_tokens_registered_negative(project_root: Path, tmp_
 
 def test_validate_manuscript_duplicate_track_marker_negative(project_root: Path) -> None:
     """A composed section with a doubled sheaf-track marker must fail the gate."""
-    path = project_root / "docs" / "manuscript" / "sections" / "imrad" / "methods_lean" / "lean.md"
+    path = project_root / "manuscript" / "sections" / "imrad" / "methods_lean" / "lean.md"
     original = path.read_text(encoding="utf-8")
     marker = "<!-- sheaf-track:lean -->"
     try:

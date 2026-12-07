@@ -13,7 +13,9 @@ explicitly marked as slow; it remains the lane to run before release.
 from __future__ import annotations
 
 import os
+import stat
 import sys
+import tempfile
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -57,18 +59,9 @@ def pytest_collection_modifyitems(
     is only meaningful inside a test's execution -- swallow it here and let
     each test's own ``ensure_gate_artifacts()`` call skip normally.
 
-    The bootstrap (``compose_all_sections`` etc.) hydrates tracked
-    ``manuscript/**/*.md`` sources as a side effect -- exactly what the
-    ``_restore_mutable_project_sources`` fixture below exists to undo after
-    each test. But that fixture's snapshot is only taken lazily, on the
-    *first test's* setup phase; running the pre-warm here, before any test
-    has started, would hydrate those files before the snapshot captures
-    "original" content, permanently drifting the git-tracked source. Snapshot
-    and restore the same mutable-source set around the pre-warm call so the
-    real snapshot fixture still captures pristine content afterward. The
-    signature cache this pre-warm populates is keyed on ``output/`` artifacts
-    only (see ``_REQUIRED_GATE_ARTIFACTS``), not manuscript source, so
-    restoring the manuscript files does not invalidate it.
+    Collection and execution share one disposable project tree. Even an
+    explicitly enabled rebuild writes only that copy, preserving the admitted
+    source's bytes and physical identity throughout the enclosing pipeline.
     Gate-consuming tests opt into the ``requires_gate_artifacts`` marker. This
     keeps the prewarm tied to the actual consumer rather than to the filename
     of every non-direct test. Gate consumers are also marked ``slow``; a quick
@@ -117,27 +110,25 @@ def _prewarm_gate_artifacts(
     try:
         from gate_support import ensure_gate_artifacts
 
-        iterator = _iter_mutable_project_sources if source_iterator is None else source_iterator
-        snapshots = {path: path.read_bytes() for path in iterator()}
+        root = _session_project_root(session.config)
+        iterator = (lambda: _iter_mutable_project_sources(root)) if source_iterator is None else source_iterator
+        initial_paths, snapshots = _capture_snapshots(iterator())
         try:
-            ensure_gate_artifacts(PROJECT_ROOT)
+            ensure_gate_artifacts(root)
         finally:
-            _restore_snapshots(snapshots)
+            _remove_new_regular_files(root, initial_paths, iterator())
+            _restore_snapshots(root, snapshots)
     except pytest.skip.Exception:
         pass
     except AssertionError as exc:
         pytest.exit(str(exc), returncode=1)
 
 
-# Tracked source files whose composed/regenerated content embeds live output/
-# artifact state. Gate tests call compose_all_sections / ensure_coverage_artifacts
-# on the real project root, and negative controls temporarily mutate source
-# contracts such as GNN and ontology files. Restore these files after every test
-# so long full-suite runs do not let one mutation or compose pass leak into the
-# next test.
+# Gate controls and composition operate on the shared disposable project copy.
+# Restore its mutable inputs between tests so one control cannot affect another.
 _MUTABLE_PROJECT_SOURCE_GLOBS = (
-    "docs/manuscript/**/*.md",
-    "docs/manuscript/**/*.yaml",
+    "manuscript/**/*.md",
+    "manuscript/**/*.yaml",
     "gnn/**/*.md",
     "lean/**/*.lean",
 )
@@ -157,27 +148,80 @@ _MUTABLE_PROJECT_OUTPUT_GLOBS = (
 )
 
 
-def _iter_mutable_project_sources() -> Iterator[Path]:
+def _is_confined_regular_file(
+    root: Path,
+    path: Path,
+    *,
+    allow_missing_leaf: bool = False,
+) -> bool:
+    """Return whether *path* is a regular file below *root* without symlinks."""
+    lexical_root = root.absolute()
+    lexical_path = path.absolute()
+    try:
+        relative = lexical_path.relative_to(lexical_root)
+        root_metadata = lexical_root.lstat()
+    except (OSError, ValueError):
+        return False
+    if not relative.parts or stat.S_ISLNK(root_metadata.st_mode):
+        return False
+    if not stat.S_ISDIR(root_metadata.st_mode):
+        return False
+
+    current = lexical_root
+    final_index = len(relative.parts) - 1
+    for index, part in enumerate(relative.parts):
+        current /= part
+        try:
+            metadata = current.lstat()
+        except FileNotFoundError:
+            return allow_missing_leaf and index == final_index
+        except OSError:
+            return False
+        if stat.S_ISLNK(metadata.st_mode):
+            return False
+        if index < final_index and not stat.S_ISDIR(metadata.st_mode):
+            return False
+        if index == final_index and not stat.S_ISREG(metadata.st_mode):
+            return False
+    return True
+
+
+def _iter_declared_mutable_files(
+    root: Path,
+    patterns: tuple[str, ...],
+    explicit_files: tuple[str, ...] = (),
+) -> Iterator[Path]:
+    """Yield only bounded regular files selected by the declared surfaces."""
+    lexical_root = root.absolute()
     seen: set[Path] = set()
-    for pattern in _MUTABLE_PROJECT_SOURCE_GLOBS:
-        for path in sorted(PROJECT_ROOT.glob(pattern)):
-            if path.is_file() and path not in seen:
+    for pattern in patterns:
+        pattern_path = Path(pattern)
+        if pattern_path.is_absolute() or ".." in pattern_path.parts:
+            raise ValueError(f"mutable-file pattern escapes project root: {pattern}")
+        for path in sorted(lexical_root.glob(pattern)):
+            if _is_confined_regular_file(lexical_root, path) and path not in seen:
                 seen.add(path)
                 yield path
-    for rel in _MUTABLE_PROJECT_SOURCE_FILES:
-        path = PROJECT_ROOT / rel
-        if path.is_file() and path not in seen:
+    for rel in explicit_files:
+        rel_path = Path(rel)
+        if rel_path.is_absolute() or ".." in rel_path.parts:
+            raise ValueError(f"mutable-file path escapes project root: {rel}")
+        path = lexical_root / rel_path
+        if _is_confined_regular_file(lexical_root, path) and path not in seen:
             seen.add(path)
             yield path
 
 
-def _iter_mutable_project_outputs() -> Iterator[Path]:
-    seen: set[Path] = set()
-    for pattern in _MUTABLE_PROJECT_OUTPUT_GLOBS:
-        for path in sorted(PROJECT_ROOT.glob(pattern)):
-            if path.is_file() and path not in seen:
-                seen.add(path)
-                yield path
+def _iter_mutable_project_sources(root: Path = PROJECT_ROOT) -> Iterator[Path]:
+    yield from _iter_declared_mutable_files(
+        root,
+        _MUTABLE_PROJECT_SOURCE_GLOBS,
+        _MUTABLE_PROJECT_SOURCE_FILES,
+    )
+
+
+def _iter_mutable_project_outputs(root: Path = PROJECT_ROOT) -> Iterator[Path]:
+    yield from _iter_declared_mutable_files(root, _MUTABLE_PROJECT_OUTPUT_GLOBS)
 
 
 def _snapshot_paths(paths: Iterator[Path]) -> dict[Path, bytes]:
@@ -190,40 +234,167 @@ def _snapshot_paths(paths: Iterator[Path]) -> dict[Path, bytes]:
     return snapshots
 
 
-def _restore_snapshots(snapshots: dict[Path, bytes]) -> None:
+def _capture_snapshots(paths: Iterator[Path]) -> tuple[frozenset[Path], dict[Path, bytes]]:
+    """Record every initial path even when reading one file fails."""
+    initial_paths = frozenset(paths)
+    return initial_paths, _snapshot_paths(iter(sorted(initial_paths)))
+
+
+def _remove_new_regular_files(
+    root: Path,
+    initial_paths: frozenset[Path],
+    current_paths: Iterator[Path],
+) -> None:
+    """Remove newly created regular files, confined to the caller's declared scan."""
+    for path in sorted(set(current_paths) - initial_paths, reverse=True):
+        if not _is_confined_regular_file(root, path):
+            continue
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            continue
+
+
+def _stat_signature(path: Path) -> tuple[int, int, int, int, int] | None:
+    """Witness unchanged bytes cheaply, including replacement and backdated writes."""
+    try:
+        metadata = path.stat()
+    except OSError:
+        return None
+    return (metadata.st_dev, metadata.st_ino, metadata.st_size, metadata.st_mtime_ns, metadata.st_ctime_ns)
+
+
+def _restore_snapshots(
+    root: Path,
+    snapshots: dict[Path, bytes],
+    stats: dict[Path, tuple[int, int, int, int, int]] | None = None,
+) -> None:
     for path, original in snapshots.items():
+        if not _is_confined_regular_file(root, path, allow_missing_leaf=True):
+            continue
+        recorded = stats.get(path) if stats is not None else None
+        if recorded is not None and _stat_signature(path) == recorded:
+            continue
         try:
             if path.read_bytes() == original:
+                if stats is not None:
+                    stats[path] = _stat_signature(path) or (0, 0, 0, 0, 0)
                 continue
         except OSError:
             pass
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(original)
+        try:
+            path.write_bytes(original)
+            if stats is not None:
+                stats[path] = _stat_signature(path) or (0, 0, 0, 0, 0)
+        except OSError:
+            continue
+
+
+_MutableFileSnapshot = tuple[frozenset[Path], dict[Path, bytes]]
+_MutableFileStats = dict[Path, tuple[int, int, int, int, int]]
+_MutableProjectState = tuple[Path, _MutableFileSnapshot, _MutableFileSnapshot, _MutableFileStats, _MutableFileStats]
+
+
+def _capture_stat_signatures(snapshots: dict[Path, bytes]) -> _MutableFileStats:
+    return {path: sig for path in snapshots for sig in (_stat_signature(path),) if sig is not None}
 
 
 @pytest.fixture(scope="session")
-def _mutable_project_source_snapshots() -> dict[Path, bytes]:
-    return _snapshot_paths(_iter_mutable_project_sources())
+def _mutable_project_source_snapshots(project_root: Path, pytestconfig: pytest.Config) -> _MutableFileSnapshot:
+    return _session_mutable_project_state(pytestconfig)[1]
 
 
 @pytest.fixture(scope="session")
-def _mutable_project_output_snapshots() -> dict[Path, bytes]:
-    return _snapshot_paths(_iter_mutable_project_outputs())
+def _mutable_project_output_snapshots(project_root: Path, pytestconfig: pytest.Config) -> _MutableFileSnapshot:
+    return _session_mutable_project_state(pytestconfig)[2]
+
+
+@pytest.fixture(scope="session")
+def _mutable_project_source_stats(
+    _mutable_project_source_snapshots: _MutableFileSnapshot,
+    pytestconfig: pytest.Config,
+) -> _MutableFileStats:
+    return _session_mutable_project_state(pytestconfig)[3]
+
+
+@pytest.fixture(scope="session")
+def _mutable_project_output_stats(
+    _mutable_project_output_snapshots: _MutableFileSnapshot,
+    pytestconfig: pytest.Config,
+) -> _MutableFileStats:
+    return _session_mutable_project_state(pytestconfig)[4]
+
+
+def _standard_fixture_ownership(request: pytest.FixtureRequest) -> bool:
+    """Use actual pytest fixture ownership; unknown collectors stay conservative."""
+    try:
+        return (
+            isinstance(request.node, pytest.Function)
+            and isinstance(request.fixturenames, list)
+            and all(type(name) is str for name in request.fixturenames)
+        )
+    except Exception:  # noqa: BLE001 - unavailable ownership requires conservative restoration
+        return False
 
 
 @pytest.fixture(autouse=True)
 def _restore_mutable_project_state(
-    _mutable_project_source_snapshots: dict[Path, bytes],
-    _mutable_project_output_snapshots: dict[Path, bytes],
+    request: pytest.FixtureRequest,
 ) -> Iterator[None]:
+    state = None if _standard_fixture_ownership(request) else _session_mutable_project_state(request.config)
     yield
-    _restore_snapshots(_mutable_project_source_snapshots)
-    _restore_snapshots(_mutable_project_output_snapshots)
+    if state is None:
+        # fixturenames includes transitive dependencies and actual dynamic
+        # getfixturevalue requests made after this autouse fixture yielded.
+        if _standard_fixture_ownership(request) and "project_root" not in request.fixturenames:
+            return
+        if _PROJECT_STATE not in request.config.stash:
+            raise RuntimeError("shared project mutation has no pre-execution restoration baseline")
+        state = request.config.stash[_PROJECT_STATE]
+    project_root, source_state, output_state, source_stats, output_stats = state
+    source_paths, source_snapshots = source_state
+    output_paths, output_snapshots = output_state
+    _remove_new_regular_files(project_root, source_paths, _iter_mutable_project_sources(project_root))
+    _remove_new_regular_files(project_root, output_paths, _iter_mutable_project_outputs(project_root))
+    _restore_snapshots(project_root, source_snapshots, source_stats)
+    _restore_snapshots(project_root, output_snapshots, output_stats)
 
 
-@pytest.fixture
-def project_root() -> Path:
-    return PROJECT_ROOT
+_PROJECT_COPY = pytest.StashKey[Path]()
+_PROJECT_STATE = pytest.StashKey[_MutableProjectState]()
+
+
+def _session_project_root(config: pytest.Config) -> Path:
+    """Share one owned copy between collection prewarm and test fixtures."""
+    if _PROJECT_COPY not in config.stash:
+        from direct_recompute_support import copy_project_tree
+
+        temporary = tempfile.TemporaryDirectory(prefix="active-gate-project-")
+        config.add_cleanup(temporary.cleanup)
+        config.stash[_PROJECT_COPY] = copy_project_tree(Path(temporary.name).resolve() / PROJECT_ROOT.name)
+    return config.stash[_PROJECT_COPY]
+
+
+def _session_mutable_project_state(config: pytest.Config) -> _MutableProjectState:
+    """Capture the baseline before any caller receives the shared project copy."""
+    if _PROJECT_STATE not in config.stash:
+        root = _session_project_root(config)
+        sources = _capture_snapshots(_iter_mutable_project_sources(root))
+        outputs = _capture_snapshots(_iter_mutable_project_outputs(root))
+        config.stash[_PROJECT_STATE] = (
+            root,
+            sources,
+            outputs,
+            _capture_stat_signatures(sources[1]),
+            _capture_stat_signatures(outputs[1]),
+        )
+    return config.stash[_PROJECT_STATE]
+
+
+@pytest.fixture(scope="session")
+def project_root(pytestconfig: pytest.Config) -> Path:
+    """Keep destructive gate controls outside admitted source and publication bytes."""
+    return _session_mutable_project_state(pytestconfig)[0]
 
 
 @pytest.fixture

@@ -9,7 +9,7 @@ completed cleanup so `TODO.md` stays future-only.
 
 Nine call sites carried their own `_load_json` / `_write_json` copies with
 subtly different error handling. They now delegate to the single implementation
-in [`../src/json_io.py`](../src/json_io.py):
+in [`../src/template_active_inference/json_io.py`](../src/template_active_inference/json_io.py):
 
 | Function | Missing file | Malformed JSON |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ import the private names):
 - `roadmap_tracks/supplemental.py`, `roadmap_tracks/visualization_audit.py`,
   `roadmap_tracks/security.py`, `roadmap_tracks/scholarship.py` — lenient
   `load_json` / `write_json`.
-- `validation_spine/artifacts.py` and `docs/manuscript/sheaf/semantic_restrictions.py`
+- `validation_spine/artifacts.py` and `manuscript/sheaf/semantic_restrictions.py`
   — `load_json_strict`, preserving their fail-closed reads of provenance and
   semantic-gluing artifacts.
 - `tests/gate_support.py` — `write_json` in `temporary_json_mutation`.
@@ -48,7 +48,7 @@ import the private names):
 - [`../tests/README.md`](../tests/README.md) documents fast-iteration commands:
   `uv sync --extra dev`, `-m "not long_running"`, and isolated `-n auto` for the
   state-free analytical modules (generated-artifact gates stay serial because
-  they mutate shared `docs/manuscript/` and `output/` paths).
+  they mutate shared `manuscript/` and `output/` paths).
 
 ## Type-check configuration
 
@@ -56,7 +56,7 @@ The root `pyproject.toml` mypy override targeted a path that never existed
 (`projects.template_active_inference.*`). It now lists both the real
 `projects.templates.template_active_inference.*` namespace and the flat
 top-level module names produced by the `src/` layout (`analytical`, `gnn`,
-`json_io`, `roadmap_tracks`, `docs/manuscript`, `validation_spine`, …), matching the
+`json_io`, `roadmap_tracks`, `manuscript`, `validation_spine`, …), matching the
 `template_literature_meta_analysis` and `template_search_project` pattern. Only
 infrastructure is held type-strict.
 
@@ -68,4 +68,4 @@ infrastructure is held type-strict.
 - `pytest tests/gates/test_manuscript_gates.py -k methods_sheaf_layers_negative`
   — 5 passed via the shared fixture.
 - Full-suite coverage evidence and reproduction commands remain in
-  [Project backlog](TODO.md) and [`../tests/README.md`](../tests/README.md).
+  [`../TODO.md`](../TODO.md) and [`../tests/README.md`](../tests/README.md).
