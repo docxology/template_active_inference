@@ -496,6 +496,6 @@
   "infrastructure_version": "5.2.0",
   "resource_dependencies": [],
   "schema_version": 2,
-  "source_commit": "5dacf2fbd214bd99998858d34a8e4df0155726d6",
+  "source_commit": "5f6566160ed5787b91a20fab984d31ce1366a8ee",
   "source_project": "templates/template_active_inference"
 }
