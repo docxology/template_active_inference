@@ -50,7 +50,7 @@ def test_coverage_cell_symbol_maps_colors() -> None:
 
 
 def test_track_registry_table_row_count(project_root: Path) -> None:
-    manifest = load_manifest(project_root / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
+    manifest = load_manifest(project_root / "docs" / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
     registry = load_track_registry(project_root / manifest.registry_path)
     original_labels = {track_id: spec.label for track_id, spec in registry.tracks.items()}
     table = render_track_registry_table(registry)
@@ -85,7 +85,7 @@ def test_track_registry_table_row_count(project_root: Path) -> None:
 
 
 def test_binding_matrix_totals_use_tokens(project_root: Path) -> None:
-    manifest = load_manifest(project_root / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
+    manifest = load_manifest(project_root / "docs" / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
     registry = load_track_registry(project_root / manifest.registry_path)
     matrix = build_coverage_matrix(registry, manifest, project_root)
     table = render_binding_matrix_table(matrix, manifest, project_root=project_root)
@@ -101,7 +101,7 @@ def test_binding_matrix_totals_use_tokens(project_root: Path) -> None:
 
 
 def test_binding_matrix_summary_is_complete_and_deterministic(project_root: Path) -> None:
-    manifest = load_manifest(project_root / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
+    manifest = load_manifest(project_root / "docs" / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
     registry = load_track_registry(project_root / manifest.registry_path)
     matrix = build_coverage_matrix(registry, manifest, project_root)
 
@@ -166,7 +166,7 @@ def test_track_improvement_summary_preserves_every_scope_row(project_root: Path)
         (project_root / "output" / "data" / "track_improvement_scope.json").read_text(encoding="utf-8")
     )
     rows = payload["improvement_roadmap"]
-    registry = load_track_registry(project_root / "manuscript" / "sheaf" / "tracks.yaml")
+    registry = load_track_registry(project_root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     promotion_by_track = {row["track_id"]: row for row in payload["promotion_matrix"]}
 
     first = render_track_improvement_scope_table(project_root)

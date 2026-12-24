@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from gnn.parser import parse_gnn_file
+from manuscript.paths import CONFIG_REL
 from ontology.bindings import (
     load_section_ontology,
 )
@@ -20,7 +21,7 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _configured_analysis_scripts(root: Path) -> list[str]:
-    config_path = root / "manuscript" / "config.yaml"
+    config_path = root / CONFIG_REL
     data = load_yaml(config_path)
     analysis = data.get("analysis") or {}
     scripts = analysis.get("scripts") or []

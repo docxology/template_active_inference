@@ -15,6 +15,7 @@ from manuscript.sheaf import (
     load_manifest,
     validate_manifest,
 )
+from manuscript.paths import MANIFEST_REL
 from orchestration.coverage_pipeline import ensure_coverage_artifacts
 
 
@@ -48,7 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--list-tracks",
         action="store_true",
-        help="Print registered track ids from manuscript/sheaf/tracks.yaml and exit.",
+        help="Print registered track ids from docs/manuscript/sheaf/tracks.yaml and exit.",
     )
     parser.add_argument(
         "--missing",
@@ -124,7 +125,7 @@ def run_compose_cli(
         return 0
 
     manifest = load_manifest(
-        project_root / "manuscript" / "sheaf" / "manifest.yaml",
+        project_root / MANIFEST_REL,
         project_root=project_root,
     )
     if args.validate_only:

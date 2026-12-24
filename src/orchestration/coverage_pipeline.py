@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from manuscript.paths import MANIFEST_REL, MANUSCRIPT_DIR_REL, REGISTRY_REL
 from manuscript.sheaf.coverage import emit_coverage_artifacts
 from manuscript.sheaf.report import write_coverage_page
 
@@ -13,8 +14,8 @@ def _coverage_input_paths(project_root: Path) -> list[Path]:
     return [
         p
         for p in (
-            root / "manuscript" / "sheaf" / "manifest.yaml",
-            root / "manuscript" / "sheaf" / "tracks.yaml",
+            root / MANIFEST_REL,
+            root / REGISTRY_REL,
         )
         if p.is_file()
     ]
@@ -77,7 +78,7 @@ def ensure_coverage_artifacts(
     elif render_heatmap and png_out_path.is_file():
         png_out = png_out_path
 
-    page_path = root / "manuscript" / "00_00_sheaf_coverage.md"
+    page_path = root / MANUSCRIPT_DIR_REL / "00_00_sheaf_coverage.md"
     page_out: Path | None = None
     if write_page and (force or _is_stale(page_path, [json_out])):
         page_out = write_coverage_page(root)

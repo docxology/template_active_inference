@@ -7,6 +7,9 @@ from enum import Enum
 from pathlib import Path
 from typing import Literal
 
+from manuscript.paths import MANIFEST_REL as DEFAULT_MANIFEST_REL
+from manuscript.paths import REGISTRY_REL as DEFAULT_REGISTRY_REL
+
 CoverageColor = Literal["black", "white", "gray"]
 CoverageStatus = Literal["present", "absent", "missing"]
 
@@ -159,9 +162,6 @@ class CoverageMatrix:
                     missing.append((row.section_id, cell.track_id))
         return missing
 
-
-DEFAULT_REGISTRY_REL = Path("manuscript/sheaf/tracks.yaml")
-DEFAULT_MANIFEST_REL = Path("manuscript/sheaf/manifest.yaml")
 
 COVERAGE_COLORS: dict[CoverageColor, str] = {
     "black": "#000000",

@@ -35,11 +35,11 @@
         "semantic"
       ],
       "dimensions": {
-        "height": 3670,
-        "width": 2285
+        "height": 3702,
+        "width": 2281
       },
       "figure_id": "artifact_contract_map",
-      "image_sha256": "976b61f9c31c3d61b4f97b45f3d3029884e5c2f00c3e8804b2118b27ad3534bc",
+      "image_sha256": "c898717bd671afc786cb5c74d349aceb3e00b3256b761d0b08b18a95c2c0e50e",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -129,11 +129,11 @@
         "analytical"
       ],
       "dimensions": {
-        "height": 771,
-        "width": 1329
+        "height": 772,
+        "width": 1327
       },
       "figure_id": "causal_ablation_heatmap",
-      "image_sha256": "547aa38bc26977303ff19f319f9a0692566b8fbdc1f4e3886250bddec03c84d9",
+      "image_sha256": "8da94fcf550d1c688825c4c2c6f518a2d7eb63da90602cdb384a578189faa92a",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -213,11 +213,11 @@
         "pymdp"
       ],
       "dimensions": {
-        "height": 620,
+        "height": 619,
         "width": 1502
       },
       "figure_id": "cue_tmaze_advantage",
-      "image_sha256": "cca97f2bc098836d5ec590995a509ca066104e90cda6d1742ac557e4ee446cab",
+      "image_sha256": "09ad0ee4a18afbb1e389447c6eee64c6d278cca91d5d476a246acf5d585ba714",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -264,10 +264,10 @@
       ],
       "dimensions": {
         "height": 557,
-        "width": 1101
+        "width": 1100
       },
       "figure_id": "dirichlet_convergence",
-      "image_sha256": "dca838061cac2f4089115f7a40654acd19093e759faee04ba867ed11bb7b7bee",
+      "image_sha256": "84a1198b76845767810eba40ab65c1ec1d2aa023c5c85b14095a1a0845d9f80a",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -313,11 +313,11 @@
         "pymdp"
       ],
       "dimensions": {
-        "height": 620,
-        "width": 1502
+        "height": 622,
+        "width": 1503
       },
       "figure_id": "efe_decomposition",
-      "image_sha256": "af8dbfa0ad56285fb56ec8eb119ae347484d9bb2ac116cd54e084dfb26b957df",
+      "image_sha256": "a8811abd5d28de7c0648541669e26d6e6e1c6217ebc805fe4dc037bddc6b1c85",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -362,11 +362,11 @@
         "formal"
       ],
       "dimensions": {
-        "height": 619,
-        "width": 1022
+        "height": 622,
+        "width": 1023
       },
       "figure_id": "free_energy_curve",
-      "image_sha256": "6d58738d054fc9b9ef7801c0229046adb55ae23f002772644752e47aa9f1b376",
+      "image_sha256": "66e1c40cb4870643736b63bd4ee105a0454789b94c759e37d057572e8e3a48a3",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -406,10 +406,10 @@
       ],
       "dimensions": {
         "height": 717,
-        "width": 1465
+        "width": 1451
       },
       "figure_id": "gnn_ontology_concordance",
-      "image_sha256": "8f4c813647b1fd537968c0cf34bc102310abc4d238978ad52a722b76039819d0",
+      "image_sha256": "ab2817c3476bb176d3495edde0937ac8d8d3a4a077e48cfe79007852c1ae9ba5",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -459,11 +459,11 @@
         "analytical"
       ],
       "dimensions": {
-        "height": 841,
-        "width": 1434
+        "height": 842,
+        "width": 1433
       },
       "figure_id": "invariant_dashboard",
-      "image_sha256": "8f0617ede9069ec9aba222b786bd8fecd20bace9d5c094c5748ba9b1944c38de",
+      "image_sha256": "a6ba7264f0381d5d023ec5e8b72dc1536a02a0b77511dece475a18fce8000515",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -513,11 +513,11 @@
         "analytical"
       ],
       "dimensions": {
-        "height": 587,
-        "width": 1422
+        "height": 590,
+        "width": 1423
       },
       "figure_id": "ising_mi_curve",
-      "image_sha256": "b7118492d55baf3c708bb440ee2d2abfa2cb7be602c439ed2a694c9f1da700d1",
+      "image_sha256": "2d1bcfc867a49eba0595544e020da73b06495473bb298ecc22487f8e816f3f3d",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -595,11 +595,11 @@
         "formal"
       ],
       "dimensions": {
-        "height": 2045,
+        "height": 2239,
         "width": 1454
       },
       "figure_id": "lean_boundary_status",
-      "image_sha256": "9db30c495b41a0fb86e94830b670dad7cadf205a3386b50842cd5e63af705b69",
+      "image_sha256": "8827ef122eb00991e57c3d7ae8315e63c7072b5f72bd64dbde69201cf9bfc17f",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -647,7 +647,7 @@
         "width": 1870
       },
       "figure_id": "multi_track_architecture",
-      "image_sha256": "d858e3ea36f87a3d74ec497c0fe4952e86760f5f263affff1c70f99e858ec369",
+      "image_sha256": "3efa36473fc9f86a741ddbbcb29db97668a5b19bbb5ddd2231c6f5b29f3ffc85",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -685,17 +685,17 @@
       "axis_channel_mapping": {
         "channel": "pixels"
       },
-      "caption": "Precision sweep over the closed-form T-maze policy posterior $q(\\pi)\\propto\\exp(-\\gamma G)$ across {{precision_gamma_grid_points}} grid points up to $\\gamma$={{precision_gamma_max}}. Entropy falls from $\\ln 4$ to the $\\ln|\\Pi^\\star|$ floor ({{precision_optimal_set_size}} tied optima, second action irrelevant under the absorbing goal); the optimal-set mass crosses {{precision_selection_threshold}} at $\\gamma$={{precision_gamma_deterministic}}. Entropy at $\\gamma$=1 is {{precision_entropy_at_gamma_one_formatted}} nats. Computed in closed form (no sampling).",
+      "caption": "Precision sweep over the closed-form T-maze policy posterior $q(\\pi)\\propto\\exp(-\\gamma G)$ across {{precision_gamma_grid_points}} grid points up to $\\gamma$={{precision_gamma_max}}. Entropy falls from $\\ln 4$ toward its lower bound of $\\ln|\\Pi^\\star|$. The absorbing goal makes the second action irrelevant, leaving {{precision_optimal_set_size}} tied optima. The optimal-set mass crosses {{precision_selection_threshold}} at $\\gamma$={{precision_gamma_deterministic}}. Entropy at $\\gamma$=1 is {{precision_entropy_at_gamma_one_formatted}} nats. Computed in closed form (no sampling).",
       "claim_lane_count": 1,
       "claim_lanes": [
         "formal"
       ],
       "dimensions": {
-        "height": 617,
-        "width": 1182
+        "height": 623,
+        "width": 1183
       },
       "figure_id": "precision_sweep",
-      "image_sha256": "16bf24ec6791c224d368155cb9b4a6a76d5c4fd6decd6be6fe7c1a33c7e0fb41",
+      "image_sha256": "27f8ba342ef790b81ec399eaa248293b96cc426d39d6dd34fc21b83cac2d5cef",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -739,11 +739,11 @@
         "scope"
       ],
       "dimensions": {
-        "height": 1648,
-        "width": 1941
+        "height": 1649,
+        "width": 1929
       },
       "figure_id": "scholarship_source_map",
-      "image_sha256": "ea4f33d3328e6d1bb6c9ac1d1e064190a070b1044627d044abda0bc4ffecde05",
+      "image_sha256": "881ff2ddaa980461262bd9f48bc751b7294e2cf25ce748d4da542ec6dbbb3d75",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -828,11 +828,11 @@
         "semantic"
       ],
       "dimensions": {
-        "height": 1007,
+        "height": 1045,
         "width": 2019
       },
       "figure_id": "security_posture_map",
-      "image_sha256": "11a0c7cb9ae2f909ec4119b1113e5a6cb235d6da0846c748596b2d8de24d306c",
+      "image_sha256": "6082337390bae8db626279ae096fc00c214f812b47d1c73d89dc0a61b6ccc053",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -919,7 +919,7 @@
         "width": 1614
       },
       "figure_id": "semantic_gluing_graph",
-      "image_sha256": "5735402b1ce0229c1aefc9ef257581f76a0cd022498e6033fb4778f4528766d7",
+      "image_sha256": "d94fcf4826ed7cc686fb3e05a234bc523f4e9c99e8ef75e4fc4dda64d00a5e4d",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -983,11 +983,11 @@
         "semantic"
       ],
       "dimensions": {
-        "height": 1427,
-        "width": 5054
+        "height": 1430,
+        "width": 5032
       },
       "figure_id": "sheaf_coverage_heatmap",
-      "image_sha256": "3cd70393bf283c707f16d115b1c5d182ac80f95d2b1842a99ae27b46ff7f658e",
+      "image_sha256": "8acbcb202c35258e9a4290e46c74231a46d7e8e71604cc2f76f4a690af7e6259",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1064,11 +1064,11 @@
         "semantic"
       ],
       "dimensions": {
-        "height": 1959,
-        "width": 2371
+        "height": 1960,
+        "width": 2367
       },
       "figure_id": "sheaf_layers_overview",
-      "image_sha256": "963f7b7a37f53de00ead8be032eb273263e6a58c1ef2da72d0978481898944e2",
+      "image_sha256": "0ef8bf967cfe7670bf4a5b88e8580ba37abe23048c390b771974a1a3e24cd128",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1127,10 +1127,10 @@
       ],
       "dimensions": {
         "height": 557,
-        "width": 1166
+        "width": 1167
       },
       "figure_id": "si_belief_entropy_curve",
-      "image_sha256": "06a6330a7f9b4a13b23ff741fa25e887ab5d7bcbe28312015b665af91d9d27f0",
+      "image_sha256": "5bf67bac289c55f9ba3cbcc4b44f91e75e4d4380e46e04d4077ba044d498bf95",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1174,10 +1174,10 @@
       ],
       "dimensions": {
         "height": 717,
-        "width": 1166
+        "width": 1167
       },
       "figure_id": "si_obs_action_trace",
-      "image_sha256": "9332fb3c6da5ebe1c4c7aa70c6f59244d496468f8344da39c61d11b78716d8df",
+      "image_sha256": "da34a8b4334b08e46e4101da7b2f63b3b356a2021c630ad0aed63225cf9b801a",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1224,7 +1224,7 @@
         "width": 1166
       },
       "figure_id": "si_tmaze_actions",
-      "image_sha256": "a31a1b7fabe347417921d32d056a83a43218cf23c2c340284f2149cfaf29ab23",
+      "image_sha256": "c78b2a6ebfae70a37311c513cd043e4d45f8ebafc94fdabc8e00504f7396865b",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1306,7 +1306,7 @@
         "width": 1550
       },
       "figure_id": "theorem_traceability_graph",
-      "image_sha256": "b41d42d28b7c2185724c57e1076475a5fefe6b58188146ae7f8014460af22e3b",
+      "image_sha256": "5c42b2d3da08ca481ee6c50775690f8dc351b725451df8cdcb7bc6fa157c3400",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1390,7 +1390,7 @@
         "width": 1134
       },
       "figure_id": "tmaze_schematic",
-      "image_sha256": "06487ab1980a42af3c6e389eadbb5cbabea48bd3076d04b089d1b3240a0f953c",
+      "image_sha256": "c6da917284d94da7269b73fcdf88bc43c75762583a0c168c74501de88d65b1b6",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",
@@ -1447,11 +1447,11 @@
         "semantic"
       ],
       "dimensions": {
-        "height": 2238,
-        "width": 2429
+        "height": 2239,
+        "width": 2430
       },
       "figure_id": "track_lane_promotion_map",
-      "image_sha256": "40716b6b7bdecb6b32d3298a2d2e912c22ca2b21ab6d950519a0a3b254029661",
+      "image_sha256": "9d002f5bf93f9782d576999b2a637fa520e19e5969d3dfc662b138ff5499caf3",
       "mapped": true,
       "pixel_provenance_ok": true,
       "renderer": "visualizations.figures.generate_all_figures",

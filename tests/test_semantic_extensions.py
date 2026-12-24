@@ -27,7 +27,7 @@ def test_validate_all_gnn_ontology_covers_si_tmaze(project_root: Path) -> None:
 def test_validate_all_gnn_ontology_rejects_extra_section_alias(project_root: Path) -> None:
     from ontology.bindings import validate_all_gnn_ontology
 
-    ontology_path = project_root / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml"
+    ontology_path = project_root / "docs" / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml"
     original = ontology_path.read_text(encoding="utf-8")
     try:
         ontology_path.write_text(original + "\nalien_alias: HiddenState\n", encoding="utf-8")

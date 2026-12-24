@@ -76,48 +76,59 @@
         0
       ],
       "policy_methods": {
-        "expected_utility_fallback": 2
+        "infer_policies": 2
       },
-      "policy_method": "expected_utility_fallback",
+      "policy_method": "infer_policies",
       "selected_policy": 0,
       "policy_posterior_steps": [
         {
           "step": 0,
           "posterior_available": true,
-          "posterior_source": "expected_utility_fallback",
+          "posterior_source": "infer_policies",
           "q_pi": [
-            0.8046376624,
-            0.1953623376
+            0.4458993159,
+            0.4458993159,
+            0.0900255249,
+            0.0181758432
           ],
           "q_pi_sum": 1.0,
-          "q_pi_entropy": 0.4939056515,
+          "q_pi_entropy": 1.0098656296,
           "q_pi_normalized": true,
           "selected_policy": 0,
-          "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
+          "fallback_reason": null
         },
         {
           "step": 1,
           "posterior_available": true,
-          "posterior_source": "expected_utility_fallback",
+          "posterior_source": "infer_policies",
           "q_pi": [
-            0.8046376624,
-            0.1953623376
+            0.4458993159,
+            0.4458993159,
+            0.0900255249,
+            0.0181758432
           ],
           "q_pi_sum": 1.0,
-          "q_pi_entropy": 0.4939056515,
+          "q_pi_entropy": 1.0098656296,
           "q_pi_normalized": true,
           "selected_policy": 0,
-          "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
+          "fallback_reason": null
         }
       ],
       "policy_posterior_available_count": 2,
       "policy_posterior_all_normalized": true,
-      "mean_policy_posterior_entropy": 0.4939056515,
-      "expected_free_energy_values": [],
-      "expected_free_energy_available": false,
-      "expected_free_energy_fallback_reasons": [
-        "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
-      ]
+      "mean_policy_posterior_entropy": 1.0098656296,
+      "expected_free_energy_values": [
+        3.5999999046,
+        3.5999999046,
+        2.0,
+        0.400000006,
+        3.5999999046,
+        3.5999999046,
+        2.0,
+        0.400000006
+      ],
+      "expected_free_energy_available": true,
+      "expected_free_energy_fallback_reasons": []
     },
     {
       "mode": "state_inference",
@@ -209,62 +220,103 @@
         1
       ],
       "policy_methods": {
-        "expected_utility_fallback": 3
+        "infer_policies": 3
       },
-      "policy_method": "expected_utility_fallback",
+      "policy_method": "infer_policies",
       "selected_policy": 0,
       "policy_posterior_steps": [
         {
           "step": 0,
           "posterior_available": true,
-          "posterior_source": "expected_utility_fallback",
+          "posterior_source": "infer_policies",
           "q_pi": [
-            0.8046376624,
-            0.1953623376
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.0453416398,
+            0.0453416398,
+            0.0091543203,
+            0.001848225
           ],
           "q_pi_sum": 1.0,
-          "q_pi_entropy": 0.4939056515,
+          "q_pi_entropy": 1.6767882929,
           "q_pi_normalized": true,
           "selected_policy": 0,
-          "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
+          "fallback_reason": null
         },
         {
           "step": 1,
           "posterior_available": true,
-          "posterior_source": "expected_utility_fallback",
+          "posterior_source": "infer_policies",
           "q_pi": [
-            0.8046376624,
-            0.1953623376
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.0453416398,
+            0.0453416398,
+            0.0091543203,
+            0.001848225
           ],
           "q_pi_sum": 1.0,
-          "q_pi_entropy": 0.4939056515,
+          "q_pi_entropy": 1.6767882929,
           "q_pi_normalized": true,
           "selected_policy": 0,
-          "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
+          "fallback_reason": null
         },
         {
           "step": 2,
           "posterior_available": true,
-          "posterior_source": "expected_utility_fallback",
+          "posterior_source": "infer_policies",
           "q_pi": [
-            0.8046376624,
-            0.1953623376
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.2245785437,
+            0.0453416398,
+            0.0453416398,
+            0.0091543203,
+            0.001848225
           ],
           "q_pi_sum": 1.0,
-          "q_pi_entropy": 0.4939056515,
+          "q_pi_entropy": 1.6767882929,
           "q_pi_normalized": true,
           "selected_policy": 0,
-          "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
+          "fallback_reason": null
         }
       ],
       "policy_posterior_available_count": 3,
       "policy_posterior_all_normalized": true,
-      "mean_policy_posterior_entropy": 0.4939056515,
-      "expected_free_energy_values": [],
-      "expected_free_energy_available": false,
-      "expected_free_energy_fallback_reasons": [
-        "agent.infer_policies unavailable (TypeError); used expected-utility fallback"
-      ]
+      "mean_policy_posterior_entropy": 1.6767882929,
+      "expected_free_energy_values": [
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        3.7999999523,
+        3.7999999523,
+        2.2000000477,
+        0.6000000238,
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        3.7999999523,
+        3.7999999523,
+        2.2000000477,
+        0.6000000238,
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        5.3999996185,
+        3.7999999523,
+        3.7999999523,
+        2.2000000477,
+        0.6000000238
+      ],
+      "expected_free_energy_available": true,
+      "expected_free_energy_fallback_reasons": []
     }
   ],
   "summary": {

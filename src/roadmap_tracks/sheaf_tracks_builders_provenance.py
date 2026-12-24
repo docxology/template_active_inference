@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
+from manuscript.paths import CONFIG_REL, MANUSCRIPT_DIR_REL
 from roadmap_tracks.sheaf_tracks_context import _ProvenanceContext, _provenance_context
 from roadmap_tracks.sheaf_tracks_helpers import _canonical_artifact_rows
 from roadmap_tracks.sheaf_tracks_io import (
@@ -190,7 +191,7 @@ def build_replay_matrix(project_root: Path) -> dict[str, Any]:
         outputs = sorted(rel for rel, producer in producers.items() if producer == script)
         if not outputs and script == "compose_manuscript.py":
             outputs = [
-                path.relative_to(root).as_posix() for path in sorted((root / "manuscript").glob("[0-9][0-9]_*.md"))
+                path.relative_to(root).as_posix() for path in sorted((root / MANUSCRIPT_DIR_REL).glob("[0-9][0-9]_*.md"))
             ]
         method = "subprocess_replay" if any(rel in replay_by_artifact for rel in outputs) else "artifact_fingerprint"
         excluded_outputs = [rel for rel in outputs if hash_cycle_excluded(rel, producers.get(rel, ""))]
@@ -208,7 +209,7 @@ def build_replay_matrix(project_root: Path) -> dict[str, Any]:
                 "artifacts": outputs,
                 "cycle_excluded_artifacts": sorted(excluded_outputs),
                 "hash_checked_artifacts": checked_outputs,
-                "input_config_hash": _sha256(root / "manuscript" / "config.yaml"),
+                "input_config_hash": _sha256(root / CONFIG_REL),
                 "output_hashes": {rel: _sha256(root / rel) for rel in checked_outputs},
                 "matched": (bool(outputs) and matched) or (not outputs and script == "compose_manuscript.py"),
             }

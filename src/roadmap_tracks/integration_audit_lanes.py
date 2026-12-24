@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from manuscript.paths import MANIFEST_REL
 from template_active_inference.yaml_io import load_yaml
 
 
@@ -125,7 +126,7 @@ def _lane_from_source(source: str) -> str:
 
 def manifest_tracks_by_section(root: Path) -> dict[str, list[str]]:
     """Return sheaf track ids keyed by manuscript section id."""
-    path = root / "manuscript" / "sheaf" / "manifest.yaml"
+    path = root / MANIFEST_REL
     payload = load_yaml(path)
     sections = payload.get("sections") if isinstance(payload, dict) else []
     return {

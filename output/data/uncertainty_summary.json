@@ -6,7 +6,7 @@
   "bins": {
     "high_entropy": {
       "lower": 0.75,
-      "row_count": 0,
+      "row_count": 5,
       "upper": 10.0
     },
     "low_entropy": {
@@ -16,7 +16,7 @@
     },
     "mid_entropy": {
       "lower": 0.25,
-      "row_count": 5,
+      "row_count": 0,
       "upper": 0.75
     }
   },
@@ -97,41 +97,49 @@
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
-      "bin": "mid_entropy",
+      "bin": "high_entropy",
       "distribution": [
-        0.8046376624,
-        0.1953623376
+        0.4458993159,
+        0.4458993159,
+        0.0900255249,
+        0.0181758432
       ],
-      "distribution_sum": 1.0,
-      "entropy": 0.49390565148131815,
-      "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback",
+      "distribution_sum": 0.9999999999,
+      "entropy": 1.009865629574548,
+      "fallback_reason": null,
       "id": "policy_2",
       "normalized": true,
       "posterior": [
-        0.8046376624,
-        0.1953623376
+        0.4458993159,
+        0.4458993159,
+        0.0900255249,
+        0.0181758432
       ],
-      "posterior_concentration": 0.8046376624,
-      "posterior_sum": 1.0,
+      "posterior_concentration": 0.4458993159,
+      "posterior_sum": 0.9999999999,
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
-      "bin": "mid_entropy",
+      "bin": "high_entropy",
       "distribution": [
-        0.8046376624,
-        0.1953623376
+        0.4458993159,
+        0.4458993159,
+        0.0900255249,
+        0.0181758432
       ],
-      "distribution_sum": 1.0,
-      "entropy": 0.49390565148131815,
-      "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback",
+      "distribution_sum": 0.9999999999,
+      "entropy": 1.009865629574548,
+      "fallback_reason": null,
       "id": "policy_3",
       "normalized": true,
       "posterior": [
-        0.8046376624,
-        0.1953623376
+        0.4458993159,
+        0.4458993159,
+        0.0900255249,
+        0.0181758432
       ],
-      "posterior_concentration": 0.8046376624,
-      "posterior_sum": 1.0,
+      "posterior_concentration": 0.4458993159,
+      "posterior_sum": 0.9999999999,
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
@@ -186,60 +194,96 @@
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
-      "bin": "mid_entropy",
+      "bin": "high_entropy",
       "distribution": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "distribution_sum": 1.0,
-      "entropy": 0.49390565148131815,
-      "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback",
+      "distribution_sum": 0.9999999997,
+      "entropy": 1.6767882923730741,
+      "fallback_reason": null,
       "id": "policy_7",
       "normalized": true,
       "posterior": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "posterior_concentration": 0.8046376624,
-      "posterior_sum": 1.0,
+      "posterior_concentration": 0.2245785437,
+      "posterior_sum": 0.9999999997,
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
-      "bin": "mid_entropy",
+      "bin": "high_entropy",
       "distribution": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "distribution_sum": 1.0,
-      "entropy": 0.49390565148131815,
-      "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback",
+      "distribution_sum": 0.9999999997,
+      "entropy": 1.6767882923730741,
+      "fallback_reason": null,
       "id": "policy_8",
       "normalized": true,
       "posterior": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "posterior_concentration": 0.8046376624,
-      "posterior_sum": 1.0,
+      "posterior_concentration": 0.2245785437,
+      "posterior_sum": 0.9999999997,
       "source": "output/data/pymdp_policy_posterior_grid.json"
     },
     {
-      "bin": "mid_entropy",
+      "bin": "high_entropy",
       "distribution": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "distribution_sum": 1.0,
-      "entropy": 0.49390565148131815,
-      "fallback_reason": "agent.infer_policies unavailable (TypeError); used expected-utility fallback",
+      "distribution_sum": 0.9999999997,
+      "entropy": 1.6767882923730741,
+      "fallback_reason": null,
       "id": "policy_9",
       "normalized": true,
       "posterior": [
-        0.8046376624,
-        0.1953623376
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.2245785437,
+        0.0453416398,
+        0.0453416398,
+        0.0091543203,
+        0.001848225
       ],
-      "posterior_concentration": 0.8046376624,
-      "posterior_sum": 1.0,
+      "posterior_concentration": 0.2245785437,
+      "posterior_sum": 0.9999999997,
       "source": "output/data/pymdp_policy_posterior_grid.json"
     }
   ],

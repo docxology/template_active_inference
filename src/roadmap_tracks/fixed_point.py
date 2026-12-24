@@ -9,9 +9,11 @@ import stat
 import tempfile
 from pathlib import Path
 
+from manuscript.paths import MANUSCRIPT_DIR_REL
+
 
 FINGERPRINT_CACHE = "output/.fingerprint_cache.sha256"
-_FINGERPRINT_INPUT_DIRS = ("data", "gnn", "lean", "manuscript", "scripts", "src", "tests")
+_FINGERPRINT_INPUT_DIRS = ("data", "docs/manuscript", "gnn", "lean", "scripts", "src", "tests")
 _FINGERPRINT_INPUT_SUFFIXES = frozenset(
     {".bib", ".csv", ".json", ".lean", ".md", ".py", ".sh", ".tex", ".toml", ".txt", ".yaml", ".yml"}
 )
@@ -503,7 +505,7 @@ def run_semantic_fixed_point(
     for _ in range(max_passes):
         # Intermediate live reports can change a generated section A -> B -> A.
         # Keep those candidates as DATA until this generation pass is complete.
-        with stage_compiled_text(root / "manuscript") as compiled:
+        with stage_compiled_text(root / MANUSCRIPT_DIR_REL) as compiled:
             paths.update(_write_fixed_point_pass(root, require_analysis_outputs=require_analysis_outputs))
             paths.update(_write_final_validation_pass(root, require_analysis_outputs=require_analysis_outputs))
         source_changed = compiled.publish()
@@ -512,7 +514,7 @@ def run_semantic_fixed_point(
             # Reports produced before publication bind the previous Source.
             # Refresh through the existing real builders, then require their
             # final composition to agree with the actual published Source.
-            with stage_compiled_text(root / "manuscript") as refreshed:
+            with stage_compiled_text(root / MANUSCRIPT_DIR_REL) as refreshed:
                 paths.update(_write_final_validation_pass(root, require_analysis_outputs=require_analysis_outputs))
             compiled_matches = refreshed.matches_current()
         current = _fingerprint(root)

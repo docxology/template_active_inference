@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from manuscript.paths import MANIFEST_REL
 from visualizations.figure_io import save_figure_png
 from visualizations.figure_style import apply_style, load_figure_style
 from visualizations.figures_sheaf_draw import (
@@ -31,8 +32,8 @@ __all__ = [
 
 def _figure_inputs() -> list[str]:
     return [
-        "manuscript/sheaf/manifest.yaml",
-        "manuscript/sheaf/tracks.yaml",
+        "docs/manuscript/sheaf/manifest.yaml",
+        "docs/manuscript/sheaf/tracks.yaml",
         "output/data/sheaf_coverage_matrix.json",
         "figures.yaml",
     ]
@@ -43,7 +44,7 @@ def _has_explicit_panel_tracks(root: Path) -> bool:
     from manuscript.sheaf.registry import load_track_registry
 
     try:
-        manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml", project_root=root)
+        manifest = load_manifest(root / MANIFEST_REL, project_root=root)
         registry = load_track_registry(root / manifest.registry_path)
         return bool(registry.tracks)
     except (FileNotFoundError, ValueError, KeyError):

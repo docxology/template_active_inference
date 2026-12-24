@@ -1,0 +1,43 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev
+
+      - name: Validate sheaf composition
+        run: uv run python scripts/compose_manuscript.py --validate-only --strict
+
+      - name: Check documentation contract
+        run: uv run python scripts/check_documentation_contract.py --check
+
+      - name: Check method inventory
+        run: uv run python scripts/generate_method_inventory.py --check
+
+      - name: Validate generated outputs
+        run: uv run python scripts/validate_outputs.py
+
+      - name: Run tests with coverage floor
+        run: uv run pytest tests/ --cov=src --cov-fail-under=90

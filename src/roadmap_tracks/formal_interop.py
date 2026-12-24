@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from gnn.model import GnnModel
+from manuscript.paths import MANUSCRIPT_DIR_REL
 from gnn.parser import GNNParseError, parse_gnn, parse_gnn_file
 from ontology.bindings import load_section_ontology
 from roadmap_tracks.row_aggregates import all_rows
@@ -289,7 +290,7 @@ def build_ontology_alias_index(project_root: Path) -> dict[str, Any]:
     rows = []
     conflicts: list[str] = []
     seen: dict[str, str] = {}
-    for path in sorted((root / "manuscript" / "sections" / "imrad").glob("*/ontology.yaml")):
+    for path in sorted((root / MANUSCRIPT_DIR_REL / "sections" / "imrad").glob("*/ontology.yaml")):
         section = path.parent.name
         for alias, term in sorted(load_section_ontology(path).items()):
             prior = seen.get(alias)

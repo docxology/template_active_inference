@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
+from manuscript.paths import MANUSCRIPT_DIR_REL
 from manuscript.sheaf.coverage import load_sheaf_coverage_context
 from template_active_inference.yaml_io import load_yaml as _load_yaml
 
@@ -195,13 +196,13 @@ def build_sheaf_render_log(project_root: Path) -> dict[str, Any]:
     matrix = build_sheaf_section_status_matrix(root)
     producers, _, artifacts_by_gate = _artifact_indexes(root)
     manuscript_outputs = sorted(
-        path.relative_to(root).as_posix() for path in (root / "manuscript").glob("[0-9][0-9]_*.md")
+        path.relative_to(root).as_posix() for path in (root / MANUSCRIPT_DIR_REL).glob("[0-9][0-9]_*.md")
     )
     events = [
         {
             "event_id": "registry_loaded",
             "component": "sheaf.registry",
-            "input": "manuscript/sheaf/tracks.yaml",
+            "input": "docs/manuscript/sheaf/tracks.yaml",
             "output": "registered_tracks",
             "status": "ok" if matrix["track_count"] > 0 else "failed",
             "detail": f"{matrix['track_count']} tracks",
@@ -209,7 +210,7 @@ def build_sheaf_render_log(project_root: Path) -> dict[str, Any]:
         {
             "event_id": "manifest_loaded",
             "component": "sheaf.manifest",
-            "input": "manuscript/sheaf/manifest.yaml",
+            "input": "docs/manuscript/sheaf/manifest.yaml",
             "output": "manifest_sections",
             "status": "ok" if matrix["section_count"] > 0 else "failed",
             "detail": f"{matrix['section_count']} sections",
@@ -234,8 +235,8 @@ def build_sheaf_render_log(project_root: Path) -> dict[str, Any]:
             "event_id": "layers_renderer_bound",
             "component": "sheaf.layers_report",
             "input": "output/data/sheaf_section_status_matrix.json",
-            "output": "manuscript/08_methods_sheaf.md",
-            "status": "ok" if (root / "manuscript" / "08_methods_sheaf.md").is_file() else "failed",
+            "output": "docs/manuscript/08_methods_sheaf.md",
+            "status": "ok" if (root / MANUSCRIPT_DIR_REL / "08_methods_sheaf.md").is_file() else "failed",
             "detail": "methods sheaf layer tables",
         },
         {
@@ -258,7 +259,7 @@ def build_sheaf_render_log(project_root: Path) -> dict[str, Any]:
             "event_id": "manuscript_sections_composed",
             "component": "sheaf.compose",
             "input": "manifest fragments",
-            "output": "manuscript/*.md",
+            "output": "docs/manuscript/*.md",
             "status": "ok" if manuscript_outputs else "failed",
             "detail": f"{len(manuscript_outputs)} composed markdown files",
         },

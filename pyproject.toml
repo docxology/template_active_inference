@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "template_active_inference"
 version = "0.4.0"
 license = {text = "MIT"}
-description = "Multi-track Active Inference exemplar: analytical + pymdp + sheaf manuscript + Lean/GNN/ontology. Track/fragment counts are registry-backed (manuscript/sheaf/tracks.yaml); not hard-coded here."
+description = "Multi-track Active Inference exemplar: analytical + pymdp + sheaf manuscript + Lean/GNN/ontology. Track/fragment counts are registry-backed (docs/manuscript/sheaf/tracks.yaml); not hard-coded here."
 authors = [{ name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" }]
 requires-python = ">=3.14"
 classifiers = [
@@ -81,4 +81,4 @@ project_test_profile_argument = "--profile"
 [tool.uv]
 
 [tool.uv.sources]
-research-project-template = { path = "../../..", editable = true }
+research-project-template = { git = "https://github.com/docxology/template", tag = "v5.3.0" }

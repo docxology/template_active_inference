@@ -1,7 +1,7 @@
 # Tests
 
 Project test suite for the multi-track Active Inference exemplar. Track counts are
-registry-backed (`tracks.yaml`, `manuscript/sheaf/tracks.yaml`); tests should pin
+registry-backed (`tracks.yaml`, `docs/manuscript/sheaf/tracks.yaml`); tests should pin
 behaviour and generated contracts, not copied numeric prose. Use real numerical
 computations and fixed seeds rather than mocks.
 
@@ -68,7 +68,7 @@ uv run pytest tests/test_free_energy.py tests/test_bernoulli_toy.py \
 Do **not** run the generated-artifact gates (`tests/gates/`,
 `test_roadmap_promotion.py`, `test_track_consolidation_*.py`,
 `test_simulation_invariants.py`) under `-n auto`: they mutate and restore shared
-`manuscript/` and `output/` files, so parallel workers race on the same paths.
+`docs/manuscript/` and `output/` files, so parallel workers race on the same paths.
 Run those serially (the default), then use `-n auto` only for the analytical and
 other state-free modules above.
 
@@ -76,7 +76,7 @@ other state-free modules above.
 
 The canonical full-suite evidence line lives in `TODO.md`; live pass counts
 and measured coverage are tracked in
-[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md), so no
+[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md), so no
 suite counts or timings are pinned in this file. The slowest tests are
 expected to be the end-to-end generated-artifact gates: manuscript mutation
 negatives in `tests/gates/test_manuscript_gates.py`, claim-ledger negatives in

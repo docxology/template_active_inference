@@ -40,8 +40,8 @@ def test_compose_writes_markdown_sections(project_root: Path, tmp_path: Path) ->
 
 def test_discussion_ontology_renders_labels_not_raw_yaml(project_root: Path) -> None:
     root = project_root
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = next(s for s in manifest.sections if s.id == "discussion_outlook")
     text = compose_section(section, root, registry=registry)
     assert "**Pedagogical scope**" in text
@@ -50,7 +50,7 @@ def test_discussion_ontology_renders_labels_not_raw_yaml(project_root: Path) -> 
 
 def test_ontology_renderer_keeps_normal_markdown_inside_pdf_only_samepage(project_root: Path) -> None:
     root = project_root
-    ontology = root / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml"
+    ontology = root / "docs" / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml"
     text = _render_ontology(ontology)
     latex_begin = "```{=latex}\n\\begin{samepage}\n```"
     latex_end = "```{=latex}\n\\end{samepage}\n```"
@@ -73,8 +73,8 @@ def test_ontology_renderer_keeps_normal_markdown_inside_pdf_only_samepage(projec
 
 def test_compose_filters_enabled_tracks(project_root: Path) -> None:
     root = project_root
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = next(s for s in manifest.sections if s.id == "intro_contributions")
     text = compose_section(
         section,
@@ -114,8 +114,8 @@ sections:
 
 def test_missing_track_error_policy(project_root: Path) -> None:
     root = project_root
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = next(s for s in manifest.sections if s.id == "intro_motivation")
     broken = SheafSection(
         id=section.id,
@@ -140,7 +140,7 @@ def test_missing_track_error_policy(project_root: Path) -> None:
 
 def test_compose_warn_policy_records_issue(project_root: Path) -> None:
     root = project_root
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = SheafSection(
         id="warn",
         title="Warn",
@@ -171,7 +171,7 @@ def test_compose_section_rejects_unsafe_track_paths(project_root: Path, tmp_path
     outside.mkdir()
     (outside / "outside.md").write_text("outside\n", encoding="utf-8")
     (root / "linked").symlink_to(outside, target_is_directory=True)
-    registry = load_track_registry(project_root / "manuscript" / "sheaf" / "tracks.yaml")
+    registry = load_track_registry(project_root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = SheafSection(
         id="unsafe",
         title="Unsafe",
@@ -189,7 +189,7 @@ def test_compose_section_rejects_unsafe_track_paths(project_root: Path, tmp_path
 
 def test_compose_rejects_output_name_escape_before_write(tmp_path: Path) -> None:
     root = write_cli_fixture_project(tmp_path)
-    manifest = root / "manuscript" / "sheaf" / "manifest.yaml"
+    manifest = root / "docs" / "manuscript" / "sheaf" / "manifest.yaml"
     manifest.write_text(
         "sections:\n"
         "  - id: escape\n"
@@ -197,7 +197,7 @@ def test_compose_rejects_output_name_escape_before_write(tmp_path: Path) -> None
         "    title: Escape\n"
         "    output_name: ../escaped.md\n"
         "    tracks:\n"
-        "      prose: manuscript/sections/demo/prose.md\n",
+        "      prose: docs/manuscript/sections/demo/prose.md\n",
         encoding="utf-8",
     )
 
@@ -288,7 +288,7 @@ def test_compose_cli_validate_only_exports_coverage(
     assert str(heatmap_path.resolve()) in captured.out
     assert json_path.exists()
     assert heatmap_path.exists()
-    assert (root / "manuscript" / "00_00_sheaf_coverage.md").exists()
+    assert (root / "docs" / "manuscript" / "00_00_sheaf_coverage.md").exists()
 
 
 def test_compose_cli_composes_selected_tracks(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -300,7 +300,7 @@ def test_compose_cli_composes_selected_tracks(tmp_path: Path, capsys: pytest.Cap
     )
 
     captured = capsys.readouterr()
-    out = root / "manuscript" / "01_demo.md"
+    out = root / "docs" / "manuscript" / "01_demo.md"
     assert result == 0, captured.err
     assert str(out) in captured.out
     text = out.read_text(encoding="utf-8")
@@ -310,7 +310,7 @@ def test_compose_cli_composes_selected_tracks(tmp_path: Path, capsys: pytest.Cap
 
 def test_compose_cli_reports_validation_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = write_cli_fixture_project(tmp_path)
-    (root / "manuscript" / "sheaf" / "manifest.yaml").write_text(
+    (root / "docs" / "manuscript" / "sheaf" / "manifest.yaml").write_text(
         """
 sections:
   - id: broken
@@ -329,8 +329,8 @@ sections:
 
 def test_full_section_compose_contains_all_markers(project_root: Path) -> None:
     root = project_root
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     section = next(s for s in manifest.sections if s.id == "appendix_full_sheaf")
     text = compose_section(section, root, registry=registry)
     for track_id in section.tracks:
@@ -367,7 +367,7 @@ def test_composed_methods_sheaf_contains_figure_and_tables(project_root: Path, t
 def test_resolve_track_body_layers_report(project_root: Path) -> None:
     from manuscript.sheaf.renderers import resolve_track_body
 
-    manifest = load_manifest(project_root / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
+    manifest = load_manifest(project_root / "docs" / "manuscript" / "sheaf" / "manifest.yaml", project_root=project_root)
     registry = load_track_registry(project_root / manifest.registry_path)
     section = next(s for s in manifest.sections if s.id == "methods_sheaf")
     rel = section.tracks["layers"]

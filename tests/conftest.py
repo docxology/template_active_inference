@@ -127,6 +127,8 @@ def _prewarm_gate_artifacts(
 # Gate controls and composition operate on the shared disposable project copy.
 # Restore its mutable inputs between tests so one control cannot affect another.
 _MUTABLE_PROJECT_SOURCE_GLOBS = (
+    "docs/manuscript/**/*.md",
+    "docs/manuscript/**/*.yaml",
     "manuscript/**/*.md",
     "manuscript/**/*.yaml",
     "gnn/**/*.md",

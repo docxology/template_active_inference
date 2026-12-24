@@ -26,6 +26,6 @@ def extract_preamble(preamble_md: Path) -> str:
 
 
 def geometry_string(config_yaml: Path) -> str:
-    """Read page geometry from ``manuscript/config.yaml``; fall back to 0.5 in margins."""
+    """Read page geometry from ``docs/manuscript/config.yaml``; fall back to 0.5 in margins."""
     data = load_yaml(config_yaml)
     return str((data.get("metadata") or {}).get("geometry") or "margin=0.5in")

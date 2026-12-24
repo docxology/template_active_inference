@@ -9,8 +9,8 @@ checkout of this repository alone can produce its PDF with::
     uv run python scripts/render_pdf.py
 
 Typography is read from this project's own sources: page margins from
-``manuscript/config.yaml`` (``metadata.geometry``), the dense body font from
-``manuscript/preamble.md`` (the ``fontsize`` package), and red hyperlinks via
+``docs/manuscript/config.yaml`` (``metadata.geometry``), the dense body font from
+``docs/manuscript/preamble.md`` (the ``fontsize`` package), and red hyperlinks via
 pandoc's ``colorlinks`` variables. The richer monorepo pipeline
 (``scripts/pipeline/stage_03_render.py`` in the template repo) adds transmission bookends,
 QR strips, and LaTeX post-processing; this renderer is the portable subset.
@@ -30,6 +30,7 @@ SRC = PROJECT_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from manuscript.paths import MANUSCRIPT_DIR_REL  # noqa: E402
 from manuscript.render_helpers import extract_preamble, geometry_string  # noqa: E402
 
 
@@ -44,7 +45,7 @@ def main() -> int:
     from manuscript.sheaf import compose_all_sections
     from manuscript.variables import generate_variables
 
-    manuscript_dir = PROJECT_ROOT / "manuscript"
+    manuscript_dir = PROJECT_ROOT / MANUSCRIPT_DIR_REL
     out_pdf_dir = PROJECT_ROOT / "output" / "pdf"
     out_pdf_dir.mkdir(parents=True, exist_ok=True)
 
@@ -62,7 +63,9 @@ def main() -> int:
 
     # 4. preamble (font) + geometry (margins), both from project-owned sources.
     header_tex = out_pdf_dir / "_standalone_preamble.tex"
-    header_tex.write_text(extract_preamble(manuscript_dir / "preamble.md") + "\n", encoding="utf-8")
+    preamble = extract_preamble(manuscript_dir / "preamble.md")
+    native_preamble = (SRC / "manuscript" / "standalone_pdf.tex").read_text(encoding="utf-8")
+    header_tex.write_text(preamble + "\n" + native_preamble, encoding="utf-8")
 
     config = yaml.safe_load((manuscript_dir / "config.yaml").read_text(encoding="utf-8")) or {}
     title = str((config.get("paper") or {}).get("title") or "Manuscript")
@@ -75,6 +78,8 @@ def main() -> int:
         str(pdf_out),
         "--from=markdown+tex_math_dollars+raw_tex",
         "--pdf-engine=xelatex",
+        "--lua-filter",
+        str(SRC / "manuscript" / "standalone_pdf.lua"),
         "--standalone",
         "--number-sections",
         "-H",

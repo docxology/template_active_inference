@@ -96,7 +96,7 @@ def test_build_matrix_connects_all_configured_sources(copied_root: Path) -> None
     assert payload["all_sources_connected"] is True
 
     # forcing-false control: without the bibliography no row can be connected
-    bib = copied_root / "manuscript" / "references.bib"
+    bib = copied_root / "docs" / "manuscript" / "references.bib"
     original = bib.read_bytes()
     try:
         bib.unlink()

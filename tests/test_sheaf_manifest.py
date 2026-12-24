@@ -24,7 +24,7 @@ _ABSOLUTE_OUTSIDE_TRACK = str(Path(Path.cwd().anchor) / "tmp" / "outside.md")
 
 def test_manifest_loads_imrad_sections() -> None:
     root = Path(__file__).resolve().parents[1]
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
     assert len(manifest.sections) == 17
     assert manifest.sections[0].id == "intro"
     assert manifest.sections[0].kind == "group"
@@ -98,7 +98,7 @@ def test_validate_manifest_rejects_unconfined_and_symlinked_paths(tmp_path: Path
         renderer_suffixes={"markdown": (".md",)},
     )
     manifest = SheafManifest(
-        defaults=load_manifest(Path(__file__).resolve().parents[1] / "manuscript" / "sheaf" / "manifest.yaml").defaults,
+        defaults=load_manifest(Path(__file__).resolve().parents[1] / "docs" / "manuscript" / "sheaf" / "manifest.yaml").defaults,
         sections=(
             SheafSection("absolute", "Absolute", "a", 1, {"prose": str(outside_file)}, "01_absolute.md"),
             SheafSection("parent", "Parent", "p", 2, {"prose": "../outside/track.md"}, "02_parent.md"),
@@ -178,8 +178,8 @@ sections:
 
 def test_strict_validate_fails_on_gray(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[1]
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml")
-    registry = load_track_registry(root / "manuscript" / "sheaf" / "tracks.yaml")
+    manifest = load_manifest(root / "docs" / "manuscript" / "sheaf" / "manifest.yaml")
+    registry = load_track_registry(root / "docs" / "manuscript" / "sheaf" / "tracks.yaml")
     broken_section = SheafSection(
         id="broken_gray",
         title="Broken",
