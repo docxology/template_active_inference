@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from manuscript.compilation_io import write_compiled_text
+from manuscript.paths import MANUSCRIPT_DIR_REL
 
 from manuscript.sheaf.coverage import build_coverage_matrix, emit_coverage_artifacts, validate_coverage_strict
 from manuscript.sheaf.manifest import (
@@ -218,7 +219,7 @@ def compose_all_sections(
         raise ValueError(f"Sheaf manifest validation failed: {messages}")
     out_dir = manuscript_dir or resolve_project_relative_path(
         root,
-        "manuscript",
+        MANUSCRIPT_DIR_REL,
         field="manuscript output directory",
     )
     reject_symlink_components(out_dir, field="manuscript output directory")

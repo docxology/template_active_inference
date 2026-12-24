@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 
+from manuscript.paths import MANIFEST_REL, MANUSCRIPT_DIR_REL
 from template_active_inference.yaml_io import load_yaml
 
 
@@ -296,7 +297,7 @@ def validate_claim_ledger(project_root: Path) -> bool:
     )
 
     ledger = load_yaml(ledger_path)
-    manifest_path = root / "manuscript" / "sheaf" / "manifest.yaml"
+    manifest_path = root / MANIFEST_REL
     manifest = load_manifest(manifest_path, project_root=root) if manifest_path.exists() else None
     registry = (
         load_track_registry(root / manifest.registry_path)
@@ -355,7 +356,7 @@ def verify_claim_bindings(project_root: Path) -> list[str]:
                 f"pymdp mode mismatch: config mode={cfg_mode!r} but recorded rollout mode={summary_mode!r}"
             )
 
-    invariants_section = root / "manuscript" / "13_results_invariants.md"
+    invariants_section = root / MANUSCRIPT_DIR_REL / "13_results_invariants.md"
     if invariants_section.is_file() and "merged" in invariants_section.read_text(encoding="utf-8").lower():
         from manuscript.invariant_counts import invariants_are_merged
 

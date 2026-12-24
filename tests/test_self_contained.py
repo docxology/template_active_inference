@@ -121,7 +121,27 @@ def test_every_src_module_imports_with_infrastructure_blocked() -> None:
     assert not violations, "src modules require infrastructure at import time:\n" + "\n".join(violations)
 
 
-@pytest.mark.parametrize("required", ["pyproject.toml", "README.md", "src", "tests", "manuscript"])
+def test_uv_lock_has_no_out_of_tree_editable_sources() -> None:
+    """Standalone development install must not depend on monorepo-relative paths."""
+    lock = tomllib.loads((PROJECT_ROOT / "uv.lock").read_text(encoding="utf-8"))
+    for package in lock.get("package", []):
+        source = package.get("source") or {}
+        if "editable" in source:
+            editable = Path(str(source["editable"]))
+            assert editable == Path("."), f"{package.get('name')} editable source escapes repository: {editable}"
+
+
+def test_pyproject_uv_sources_stay_inside_repository() -> None:
+    """No [tool.uv.sources] path may escape the standalone checkout."""
+    metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    sources = (metadata.get("tool", {}).get("uv", {}) or {}).get("sources", {}) or {}
+    for name, spec in sources.items():
+        if isinstance(spec, dict) and "path" in spec:
+            resolved = (PROJECT_ROOT / str(spec["path"])).resolve()
+            assert resolved == PROJECT_ROOT or PROJECT_ROOT in resolved.parents, f"{name} source escapes repository"
+
+
+@pytest.mark.parametrize("required", ["pyproject.toml", "README.md", "src", "tests", "docs/manuscript"])
 def test_standalone_repo_skeleton_present(required: str) -> None:
     """A standalone GitHub repo needs these top-level entries."""
     assert (PROJECT_ROOT / required).exists(), f"standalone repo missing {required}"

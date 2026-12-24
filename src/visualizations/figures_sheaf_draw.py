@@ -8,6 +8,7 @@ from textwrap import fill
 import matplotlib.pyplot as plt
 import numpy as np
 
+from manuscript.paths import MANIFEST_REL
 from visualizations.figure_style import load_figure_style
 from visualizations.figures_sheaf_payload import HeatmapPayload
 
@@ -143,7 +144,7 @@ def draw_track_layers_panel(ax, project_root: Path) -> bool:
     from manuscript.sheaf.registry import load_track_registry
 
     root = project_root.resolve()
-    manifest = load_manifest(root / "manuscript" / "sheaf" / "manifest.yaml", project_root=root)
+    manifest = load_manifest(root / MANIFEST_REL, project_root=root)
     registry = load_track_registry(root / manifest.registry_path)
     if not registry.tracks:
         return False

@@ -188,7 +188,7 @@ def render_figure_markdown(
     """Render figure markdown with numbering owned by pandoc-crossref."""
     spec = load_figure_registry(project_root)[figure_id]
     _confined_figure_output_path(project_root, figure_id, spec.filename)
-    rel = f"../output/figures/{spec.filename}"
+    rel = f"../../output/figures/{spec.filename}"
     alt = spec.alt
     caption = spec.caption
     if variables:

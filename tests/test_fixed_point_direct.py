@@ -453,7 +453,7 @@ def test_forced_settlement_is_byte_idempotent(
     tmp_path: Path,
 ) -> None:
     root, first = settled_convergence_root
-    source_before = {path: (path.read_bytes(), path.stat()) for path in (root / "manuscript").glob("*.md")}
+    source_before = {path: (path.read_bytes(), path.stat()) for path in (root / "docs" / "manuscript").glob("*.md")}
     (root / FINGERPRINT_CACHE).unlink(missing_ok=True)
     run_semantic_fixed_point(root, require_analysis_outputs=False)
     assert _observed_output_snapshot(root) == first
@@ -674,7 +674,7 @@ def test_missing_figure_registry_triggers_full_settlement(tmp_path: Path) -> Non
     root = copy_project_tree(tmp_path / "missing-registry-project")
     run_semantic_fixed_point(root, require_analysis_outputs=False)
     outputs_before = _observed_output_snapshot(root)
-    source_before = {path: (path.read_bytes(), path.stat()) for path in (root / "manuscript").glob("*.md")}
+    source_before = {path: (path.read_bytes(), path.stat()) for path in (root / "docs" / "manuscript").glob("*.md")}
     registry_path = root / "output" / "figures" / "figure_registry.json"
     registry_path.unlink()
     assert "missing output/figures/figure_registry.json" in _validate_fixed_point(root)
@@ -861,7 +861,7 @@ def test_fixed_point_refreshes_evidence_after_changed_or_missing_compiled_source
     # Generated report bytes bind the fixture's original project-root name.
     root, expected_outputs = settled_convergence_root
     assert _observed_output_snapshot(root) == expected_outputs
-    source = root / "manuscript" / "08_methods_sheaf.md"
+    source = root / "docs" / "manuscript" / "08_methods_sheaf.md"
     final_source = source.read_bytes()
     for state in ("changed", "missing"):
         if state == "changed":
@@ -878,7 +878,7 @@ def test_fixed_point_refreshes_evidence_after_changed_or_missing_compiled_source
         # Complete byte equality includes report counts, semantic decisions,
         # provenance, variables, and final figure-registry bindings.
         assert _observed_output_snapshot(root) == expected_outputs
-        physical = {path: path.stat() for path in (root / "manuscript").glob("*.md")}
+        physical = {path: path.stat() for path in (root / "docs" / "manuscript").glob("*.md")}
         compose_all_sections(root)
         for path, before in physical.items():
             after = path.stat()

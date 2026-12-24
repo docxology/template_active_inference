@@ -30,13 +30,13 @@ Registry track count and appendix proof size are **not hard-coded in prose**. Co
 
 Compose emits:
 
-- Flat sections under `manuscript/` (e.g. `08_methods_sheaf.md`)
+- Flat sections under `docs/manuscript/` (e.g. `08_methods_sheaf.md`)
 - `output/data/sheaf_coverage_matrix.json`
 - `output/figures/sheaf_coverage_heatmap.png`
-- Regenerated `manuscript/00_00_sheaf_coverage.md`
+- Regenerated `docs/manuscript/00_00_sheaf_coverage.md`
 
 `methods_sheaf` includes the layers overview figure with caption metadata from `figures.yaml` and generated tables with HTML markers `sheaf-layers:registry`, `sheaf-layers:binding-matrix`, and `sheaf-layers:legend`. The coverage front page reuses the heatmap PNG with a “Coverage overview.” caption; appendix numbering for the same PNG also comes from `figures.yaml`.
 
 Appendix proof size is derived from the manifest. It binds the full proof row, including optional-type `animation`; only `layers` is excluded from the appendix row.
 
-See [`AGENTS.md`](AGENTS.md) and [`../../src/manuscript/sheaf/AGENTS.md`](../../src/manuscript/sheaf/AGENTS.md) for module APIs.
+See [`AGENTS.md`](AGENTS.md) and [`../../../src/manuscript/sheaf/AGENTS.md`](../../../src/manuscript/sheaf/AGENTS.md) for module APIs.

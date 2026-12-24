@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from manuscript.paths import MANUSCRIPT_DIR_REL
 from template_active_inference.yaml_io import load_yaml
 from gnn.concordance import BERNOULLI_EXPECTED_TERMS, BERNOULLI_SYMBOL_MAP, parity_gaps
 from gnn.parser import parse_gnn_file
@@ -76,14 +77,14 @@ def validate_all_gnn_ontology(project_root: Path) -> list[str]:
     checks = (
         (
             root / "gnn" / "bernoulli_toy.gnn.md",
-            root / "manuscript" / "sections" / "imrad" / "methods_analytical" / "ontology.yaml",
+            root / MANUSCRIPT_DIR_REL / "sections" / "imrad" / "methods_analytical" / "ontology.yaml",
             BERNOULLI_SYMBOL_MAP,
             BERNOULLI_EXPECTED_TERMS,
             "bernoulli_toy",
         ),
         (
             root / "gnn" / "si_tmaze.gnn.md",
-            root / "manuscript" / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml",
+            root / MANUSCRIPT_DIR_REL / "sections" / "imrad" / "methods_pymdp" / "ontology.yaml",
             SI_SYMBOL_MAP,
             SI_EXPECTED_TERMS,
             "si_tmaze",

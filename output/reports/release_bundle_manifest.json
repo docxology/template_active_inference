@@ -1,16 +1,17 @@
 {
   "all_copied_outputs_match_or_deferred": true,
   "all_required_sources_present": true,
-  "artifact_count": 38,
-  "bundle_hash": "c3266bab33208d3533a8b8254214e7b9ef30aa5bca7f51cd9ea5de62d45709d8",
+  "artifact_count": 36,
+  "bundle_hash": "7eb02878eaa6355b3728a96783a935e8a8b962981bb2451651c3e2a73970e0d3",
   "copied_output_parity": {
-    "all_copied_outputs_match": true,
+    "all_copied_outputs_match": false,
     "all_copied_outputs_match_or_deferred": true,
-    "all_required_sources_present": false,
-    "copied_root": "/Volumes/external_drive/Git/projects/output/templates/template_active_inference",
+    "all_required_sources_present": true,
+    "copied_root": "output/templates/template_active_inference",
     "copied_root_exists": false,
+    "parity_authority": "stage_05_copy",
     "pre_copy_stage": true,
-    "row_count": 38,
+    "row_count": 36,
     "rows": [
       {
         "artifact": "output/data/sheaf_gluing_certificate.json",
@@ -18,10 +19,12 @@
         "copied_exists": false,
         "copied_path": "data/sheaf_gluing_certificate.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "adf65bd6b427a0eec45dafee97c2a8fc3af2289a5db9d492c1b0c4b1b973fa7a",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -30,10 +33,12 @@
         "copied_exists": false,
         "copied_path": "data/validation_dependency_graph.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "56a16d40163dd3470e48bb3c19ad6524edefede7d2371df80f80433a721ef5e2",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -42,10 +47,12 @@
         "copied_exists": false,
         "copied_path": "data/artifact_provenance.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "cf1d417b72b486b1fe4ab8f8a4c23e3bded12faec0ef601c6e9e94eea123e29a",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -54,10 +61,12 @@
         "copied_exists": false,
         "copied_path": "reports/replay_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "d5add82cbb05fadaf460649fc92dbd12d8910fd9185d0fa64be983be62cfc18f",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -66,10 +75,12 @@
         "copied_exists": false,
         "copied_path": "data/sensitivity_sweep.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "c73577bdd019e2163160fbb846466e6b468fff59392fb2e0249b1ed890091754",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -78,10 +89,12 @@
         "copied_exists": false,
         "copied_path": "data/uncertainty_summary.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "c27374723f6a62a64abf9b09a1840c25344ac875ac1bca75bc2bc18363de4dfa",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -90,10 +103,12 @@
         "copied_exists": false,
         "copied_path": "reports/counterexample_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "75f80abc1e2c8cb1053f637727b2fd3f161831b6f39e48bec76c399b2df7c3a2",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -102,10 +117,12 @@
         "copied_exists": false,
         "copied_path": "reports/model_checking_witnesses.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "b46a37c57334270ce00fae37b89657b1f2a9bde11dadb5e06aa6a294bcc34eef",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -114,10 +131,12 @@
         "copied_exists": false,
         "copied_path": "data/interop_roundtrip_report.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "ceb3f2b3c34ebdd06e9deaf34da62f640b53e8476f7a2bc94780f228d41bd78d",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -126,10 +145,12 @@
         "copied_exists": false,
         "copied_path": "reports/adversarial_audit.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "5eabc21a2e038130eea3dc7af0bea89bd9744a5a4c94d1773e00f1790b7f7708",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -138,10 +159,12 @@
         "copied_exists": false,
         "copied_path": "data/evidence_field_index.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "d6d88d614a607672af7515d45c0c26d964f90b58f35e0b40de7984c56b7079a9",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -150,10 +173,12 @@
         "copied_exists": false,
         "copied_path": "data/theorem_traceability_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "31c57ef5c4ad607cdb7f133197708f8f94c78403ba6f6f7e9e0da082a3ade198",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -162,10 +187,12 @@
         "copied_exists": false,
         "copied_path": "data/validation_gate_index.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "86e5256ba5db13be4f0a5be49cd7528f9117afbd486ce88120bb3109cd56a6ab",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -174,10 +201,12 @@
         "copied_exists": false,
         "copied_path": "data/scholarship_source_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "f2ba02c11322cbf440383f90dc31fd64c3271afb3c6e9bdae401c8559eeb35e6",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -186,10 +215,12 @@
         "copied_exists": false,
         "copied_path": "reports/security_posture_audit.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "bf95fa0f7adaf5714ba0531546adf6bf3a7c96808a06765b3313528ab0c8bb8b",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -198,10 +229,12 @@
         "copied_exists": false,
         "copied_path": "data/track_lane_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "dd351ee0a225cefe3dd1b6c2ca20a4921dbe611c598b3f75d180e9d53e5f8b15",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -210,10 +243,12 @@
         "copied_exists": false,
         "copied_path": "data/artifact_contract_index.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "bfe38dd60908db832a0d8b1e13b4500fe9574a5b974938e14460442eb5ded3da",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -222,10 +257,12 @@
         "copied_exists": false,
         "copied_path": "figures/si_belief_trajectory.gif",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "83ec0b08db4b50926c12fc25438c2bc72608bbbdd798c0679d74f63e7501f3c9",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -234,10 +271,12 @@
         "copied_exists": false,
         "copied_path": "figures/semantic_gluing_graph.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "5735402b1ce0229c1aefc9ef257581f76a0cd022498e6033fb4778f4528766d7",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -246,10 +285,12 @@
         "copied_exists": false,
         "copied_path": "figures/track_lane_promotion_map.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "40716b6b7bdecb6b32d3298a2d2e912c22ca2b21ab6d950519a0a3b254029661",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -258,10 +299,12 @@
         "copied_exists": false,
         "copied_path": "figures/artifact_contract_map.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "976b61f9c31c3d61b4f97b45f3d3029884e5c2f00c3e8804b2118b27ad3534bc",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -270,10 +313,12 @@
         "copied_exists": false,
         "copied_path": "figures/theorem_traceability_graph.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "b41d42d28b7c2185724c57e1076475a5fefe6b58188146ae7f8014460af22e3b",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -282,10 +327,12 @@
         "copied_exists": false,
         "copied_path": "figures/causal_ablation_heatmap.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "547aa38bc26977303ff19f319f9a0692566b8fbdc1f4e3886250bddec03c84d9",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -294,10 +341,12 @@
         "copied_exists": false,
         "copied_path": "figures/scholarship_source_map.png",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "ea4f33d3328e6d1bb6c9ac1d1e064190a070b1044627d044abda0bc4ffecde05",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -306,10 +355,12 @@
         "copied_exists": false,
         "copied_path": "reports/visualization_quality_audit.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "f04b954136fe18975496371f5def821d69a2da1beefa6b6acad59991f823f287",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -318,10 +369,12 @@
         "copied_exists": false,
         "copied_path": "data/statistical_visualization_bridge.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "921841d0f1ab5347256cb0864f5eea832cbb4d27dd0dc068f193bdf890d75d21",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -330,21 +383,25 @@
         "copied_exists": false,
         "copied_path": "pdf/template_active_inference_combined.pdf",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "c788f07c4aea4d9eb6128222204119cc486d254a4958e729fe4d62c852a554ed",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
-        "artifact": "output/web/template_active_inference.html",
+        "artifact": "output/web/index.html",
         "comparison_deferred_until_copy": true,
         "copied_exists": false,
-        "copied_path": "web/template_active_inference.html",
+        "copied_path": "web/index.html",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": true,
         "hash_matches": false,
         "matches_when_copied": true,
-        "source_exists": false,
+        "source_exists": true,
         "source_sha256": "",
         "status": "deferred"
       },
@@ -354,10 +411,12 @@
         "copied_exists": false,
         "copied_path": "reports/artifact_diffoscope.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "991e45a766f19862e52ff5d20e89280287c8e0ba68ae1ab94741b54c777bbd83",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -366,10 +425,12 @@
         "copied_exists": false,
         "copied_path": "data/proof_extraction_index.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "726a8f8d9f2d9921602c3f1febb3241f5bc9bc4296b779649a953c08b2aef7e2",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -378,10 +439,12 @@
         "copied_exists": false,
         "copied_path": "data/state_space_catalog.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "f1258622fa7ab00e78e92df0e01a99a2485439007ed070a8a5d6704f41ddec2f",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -390,10 +453,12 @@
         "copied_exists": false,
         "copied_path": "data/causal_ablation_matrix.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "cfb07ade21798190e5b42307ae9bab5dbee91b69687a625097a43375155065f0",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -402,22 +467,12 @@
         "copied_exists": false,
         "copied_path": "reports/artifact_license_audit.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "3db262f80c5f2da663bd1da41768c257ba1af97aeff68ee6b644ea757a52bda6",
-        "status": "deferred"
-      },
-      {
-        "artifact": "output/reports/release_notes_evidence.json",
-        "comparison_deferred_until_copy": true,
-        "copied_exists": false,
-        "copied_path": "reports/release_notes_evidence.json",
-        "copied_sha256": "",
-        "hash_matches": false,
-        "matches_when_copied": true,
-        "source_exists": true,
-        "source_sha256": "0b6af2fee35387d477450c5d590d84e6b744687fad62b5b61a2165fbf98c7414",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -426,10 +481,12 @@
         "copied_exists": false,
         "copied_path": "data/proof_dependency_graph.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "e262d5028c80a4d3088773e47bc2789969f0a98d298f7f95ffc6986067f9746f",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -438,10 +495,12 @@
         "copied_exists": false,
         "copied_path": "data/state_transition_table.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "eafac9ee2500fc4c6c365b5a84813872d9099c5be0e202c062eed5b63ac5a42f",
+        "source_sha256": "",
         "status": "deferred"
       },
       {
@@ -450,58 +509,59 @@
         "copied_exists": false,
         "copied_path": "reports/ablation_sensitivity_report.json",
         "copied_sha256": "",
+        "hash_authority": "output/reports/artifact_manifest.json",
+        "hash_cycle_excluded": false,
         "hash_matches": false,
         "matches_when_copied": true,
         "source_exists": true,
-        "source_sha256": "5f7eff87722a26b25e058ac352dab160b4b1513a9cab54e6276e0c88cd148357",
-        "status": "deferred"
-      },
-      {
-        "artifact": "output/reports/release_attestation.json",
-        "comparison_deferred_until_copy": true,
-        "copied_exists": false,
-        "copied_path": "reports/release_attestation.json",
-        "copied_sha256": "",
-        "hash_matches": false,
-        "matches_when_copied": true,
-        "source_exists": true,
-        "source_sha256": "9aacc04ab73c29292763a2ce82f82da902e68206b0aa80512889a341c9e44488",
+        "source_sha256": "",
         "status": "deferred"
       }
     ]
   },
+  "manifest_phase": "pre-render-pre-copy",
   "rows": [
     {
       "artifact": "output/data/sheaf_gluing_certificate.json",
       "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "adf65bd6b427a0eec45dafee97c2a8fc3af2289a5db9d492c1b0c4b1b973fa7a"
+      "source_sha256": ""
     },
     {
       "artifact": "output/data/validation_dependency_graph.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "56a16d40163dd3470e48bb3c19ad6524edefede7d2371df80f80433a721ef5e2"
+      "source_sha256": "31e3dae082d4941b1037461f37be2fa6ff1a08f3863c2aed1c511f583de8b384"
     },
     {
       "artifact": "output/data/artifact_provenance.json",
       "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "cf1d417b72b486b1fe4ab8f8a4c23e3bded12faec0ef601c6e9e94eea123e29a"
+      "source_sha256": ""
     },
     {
       "artifact": "output/reports/replay_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "d5add82cbb05fadaf460649fc92dbd12d8910fd9185d0fa64be983be62cfc18f"
+      "source_sha256": ""
     },
     {
       "artifact": "output/data/sensitivity_sweep.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "c73577bdd019e2163160fbb846466e6b468fff59392fb2e0249b1ed890091754"
@@ -509,13 +569,17 @@
     {
       "artifact": "output/data/uncertainty_summary.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "c27374723f6a62a64abf9b09a1840c25344ac875ac1bca75bc2bc18363de4dfa"
+      "source_sha256": "41194c6645a10cb32b153dabcf6a4c4295623836b51f18032aff5e981b185368"
     },
     {
       "artifact": "output/reports/counterexample_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "75f80abc1e2c8cb1053f637727b2fd3f161831b6f39e48bec76c399b2df7c3a2"
@@ -523,6 +587,8 @@
     {
       "artifact": "output/reports/model_checking_witnesses.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "b46a37c57334270ce00fae37b89657b1f2a9bde11dadb5e06aa6a294bcc34eef"
@@ -530,6 +596,8 @@
     {
       "artifact": "output/data/interop_roundtrip_report.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "ceb3f2b3c34ebdd06e9deaf34da62f640b53e8476f7a2bc94780f228d41bd78d"
@@ -537,6 +605,8 @@
     {
       "artifact": "output/reports/adversarial_audit.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "5eabc21a2e038130eea3dc7af0bea89bd9744a5a4c94d1773e00f1790b7f7708"
@@ -544,13 +614,17 @@
     {
       "artifact": "output/data/evidence_field_index.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "d6d88d614a607672af7515d45c0c26d964f90b58f35e0b40de7984c56b7079a9"
+      "source_sha256": "de039f34d3d57e309faa4672ee39a82e316fdfd7dfdaf3e136d637708a80cfc5"
     },
     {
       "artifact": "output/data/theorem_traceability_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "31c57ef5c4ad607cdb7f133197708f8f94c78403ba6f6f7e9e0da082a3ade198"
@@ -558,6 +632,8 @@
     {
       "artifact": "output/data/validation_gate_index.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "86e5256ba5db13be4f0a5be49cd7528f9117afbd486ce88120bb3109cd56a6ab"
@@ -565,6 +641,8 @@
     {
       "artifact": "output/data/scholarship_source_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "f2ba02c11322cbf440383f90dc31fd64c3271afb3c6e9bdae401c8559eeb35e6"
@@ -572,13 +650,17 @@
     {
       "artifact": "output/reports/security_posture_audit.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "bf95fa0f7adaf5714ba0531546adf6bf3a7c96808a06765b3313528ab0c8bb8b"
+      "source_sha256": "dde06086f80e428073456cc0f6f7651f3311361d6b9956e4b47586b30d2f41a9"
     },
     {
       "artifact": "output/data/track_lane_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "dd351ee0a225cefe3dd1b6c2ca20a4921dbe611c598b3f75d180e9d53e5f8b15"
@@ -586,13 +668,17 @@
     {
       "artifact": "output/data/artifact_contract_index.json",
       "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "bfe38dd60908db832a0d8b1e13b4500fe9574a5b974938e14460442eb5ded3da"
+      "source_sha256": ""
     },
     {
       "artifact": "output/figures/si_belief_trajectory.gif",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "83ec0b08db4b50926c12fc25438c2bc72608bbbdd798c0679d74f63e7501f3c9"
@@ -600,55 +686,71 @@
     {
       "artifact": "output/figures/semantic_gluing_graph.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "5735402b1ce0229c1aefc9ef257581f76a0cd022498e6033fb4778f4528766d7"
+      "source_sha256": "d94fcf4826ed7cc686fb3e05a234bc523f4e9c99e8ef75e4fc4dda64d00a5e4d"
     },
     {
       "artifact": "output/figures/track_lane_promotion_map.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "40716b6b7bdecb6b32d3298a2d2e912c22ca2b21ab6d950519a0a3b254029661"
+      "source_sha256": "9d002f5bf93f9782d576999b2a637fa520e19e5969d3dfc662b138ff5499caf3"
     },
     {
       "artifact": "output/figures/artifact_contract_map.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "976b61f9c31c3d61b4f97b45f3d3029884e5c2f00c3e8804b2118b27ad3534bc"
+      "source_sha256": "c898717bd671afc786cb5c74d349aceb3e00b3256b761d0b08b18a95c2c0e50e"
     },
     {
       "artifact": "output/figures/theorem_traceability_graph.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "b41d42d28b7c2185724c57e1076475a5fefe6b58188146ae7f8014460af22e3b"
+      "source_sha256": "5c42b2d3da08ca481ee6c50775690f8dc351b725451df8cdcb7bc6fa157c3400"
     },
     {
       "artifact": "output/figures/causal_ablation_heatmap.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "547aa38bc26977303ff19f319f9a0692566b8fbdc1f4e3886250bddec03c84d9"
+      "source_sha256": "8da94fcf550d1c688825c4c2c6f518a2d7eb63da90602cdb384a578189faa92a"
     },
     {
       "artifact": "output/figures/scholarship_source_map.png",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "ea4f33d3328e6d1bb6c9ac1d1e064190a070b1044627d044abda0bc4ffecde05"
+      "source_sha256": "881ff2ddaa980461262bd9f48bc751b7294e2cf25ce748d4da542ec6dbbb3d75"
     },
     {
       "artifact": "output/reports/visualization_quality_audit.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "f04b954136fe18975496371f5def821d69a2da1beefa6b6acad59991f823f287"
+      "source_sha256": "64263581b45d52f7ad95bc25925a343aed87ad9d13856f824da533311d06716f"
     },
     {
       "artifact": "output/data/statistical_visualization_bridge.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "921841d0f1ab5347256cb0864f5eea832cbb4d27dd0dc068f193bdf890d75d21"
@@ -656,27 +758,35 @@
     {
       "artifact": "output/pdf/template_active_inference_combined.pdf",
       "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "c788f07c4aea4d9eb6128222204119cc486d254a4958e729fe4d62c852a554ed"
+      "source_sha256": ""
     },
     {
-      "artifact": "output/web/template_active_inference.html",
-      "deferred_until_render": true,
+      "artifact": "output/web/index.html",
+      "deferred_until_render": false,
+      "hash_authority": "output/reports/artifact_manifest.json",
+      "hash_cycle_excluded": true,
       "required_deliverable": true,
-      "source_exists": false,
+      "source_exists": true,
       "source_sha256": ""
     },
     {
       "artifact": "output/reports/artifact_diffoscope.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "991e45a766f19862e52ff5d20e89280287c8e0ba68ae1ab94741b54c777bbd83"
+      "source_sha256": "234585a1adfa5ac68245be9e7fd3587d35a456fefd46072ccf5240b340cb85af"
     },
     {
       "artifact": "output/data/proof_extraction_index.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "726a8f8d9f2d9921602c3f1febb3241f5bc9bc4296b779649a953c08b2aef7e2"
@@ -684,6 +794,8 @@
     {
       "artifact": "output/data/state_space_catalog.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "f1258622fa7ab00e78e92df0e01a99a2485439007ed070a8a5d6704f41ddec2f"
@@ -691,6 +803,8 @@
     {
       "artifact": "output/data/causal_ablation_matrix.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "cfb07ade21798190e5b42307ae9bab5dbee91b69687a625097a43375155065f0"
@@ -698,20 +812,17 @@
     {
       "artifact": "output/reports/artifact_license_audit.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
-      "source_sha256": "3db262f80c5f2da663bd1da41768c257ba1af97aeff68ee6b644ea757a52bda6"
-    },
-    {
-      "artifact": "output/reports/release_notes_evidence.json",
-      "deferred_until_render": false,
-      "required_deliverable": true,
-      "source_exists": true,
-      "source_sha256": "0b6af2fee35387d477450c5d590d84e6b744687fad62b5b61a2165fbf98c7414"
+      "source_sha256": "e3bb1fa9bb7a21782048e79f414928873bad7750750d3001c24a6ce80b93769d"
     },
     {
       "artifact": "output/data/proof_dependency_graph.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "e262d5028c80a4d3088773e47bc2789969f0a98d298f7f95ffc6986067f9746f"
@@ -719,6 +830,8 @@
     {
       "artifact": "output/data/state_transition_table.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "eafac9ee2500fc4c6c365b5a84813872d9099c5be0e202c062eed5b63ac5a42f"
@@ -726,18 +839,14 @@
     {
       "artifact": "output/reports/ablation_sensitivity_report.json",
       "deferred_until_render": false,
+      "hash_authority": "this_record",
+      "hash_cycle_excluded": false,
       "required_deliverable": true,
       "source_exists": true,
       "source_sha256": "5f7eff87722a26b25e058ac352dab160b4b1513a9cab54e6276e0c88cd148357"
-    },
-    {
-      "artifact": "output/reports/release_attestation.json",
-      "deferred_until_render": false,
-      "required_deliverable": true,
-      "source_exists": true,
-      "source_sha256": "9aacc04ab73c29292763a2ce82f82da902e68206b0aa80512889a341c9e44488"
     }
   ],
   "schema": "template_active_inference.release_bundle_manifest.v1",
-  "schema_version": "template_active_inference.canonical_sheaf_tracks.v1"
+  "schema_version": "template_active_inference.canonical_sheaf_tracks.v1",
+  "terminal_hash_authority": "output/reports/artifact_manifest.json"
 }

@@ -3,7 +3,7 @@ report:
   show_imrad_headers: true
   show_summary_stats: true
   show_track_legend: true
-  heatmap_figure_path: "../output/figures/sheaf_coverage_heatmap.png"
+  heatmap_figure_path: "../../output/figures/sheaf_coverage_heatmap.png"
 
 heatmap:
   indent_prefix: "  "

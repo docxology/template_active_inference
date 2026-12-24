@@ -10,6 +10,7 @@ from typing import Any
 # Re-exported for the sheaf-track builder modules that import ``_load_json`` /
 # ``_write_json`` from this module; the canonical implementations live in
 # ``json_io`` so read/write behaviour stays identical across the package.
+from manuscript.paths import CONFIG_REL, MANIFEST_REL, REGISTRY_REL
 from roadmap_tracks.fixed_point import _source_input_sha256 as _source_input_sha256
 from template_active_inference.json_io import load_json as _load_json
 from template_active_inference.json_io import write_json as _write_json  # noqa: F401  (re-exported for sheaf_tracks_write)
@@ -48,18 +49,18 @@ def _sha256(path: Path) -> str:
 
 
 def _analysis_scripts(root: Path) -> list[str]:
-    cfg = _load_yaml(root / "manuscript" / "config.yaml")
+    cfg = _load_yaml(root / CONFIG_REL)
     return [str(script) for script in ((cfg.get("analysis") or {}).get("scripts") or [])]
 
 
 def _registry_tracks(root: Path) -> dict[str, dict[str, Any]]:
-    registry = _load_yaml(root / "manuscript" / "sheaf" / "tracks.yaml")
+    registry = _load_yaml(root / REGISTRY_REL)
     tracks = registry.get("tracks") or {}
     return tracks if isinstance(tracks, dict) else {}
 
 
 def _manifest_sections(root: Path) -> list[dict[str, Any]]:
-    manifest = _load_yaml(root / "manuscript" / "sheaf" / "manifest.yaml")
+    manifest = _load_yaml(root / MANIFEST_REL)
     sections = manifest.get("sections") or []
     return [section for section in sections if isinstance(section, dict)]
 
@@ -120,10 +121,10 @@ def _deterministic_seed(root: Path) -> int:
 
 def _config_digest(root: Path) -> str:
     inputs = (
-        "manuscript/config.yaml",
-        "manuscript/sheaf/manifest.yaml",
-        "manuscript/sheaf/tracks.yaml",
-        "manuscript/sheaf/coverage.yaml",
+        "docs/manuscript/config.yaml",
+        "docs/manuscript/sheaf/manifest.yaml",
+        "docs/manuscript/sheaf/tracks.yaml",
+        "docs/manuscript/sheaf/coverage.yaml",
         "tracks.yaml",
         "figures.yaml",
         "pymdp.yaml",

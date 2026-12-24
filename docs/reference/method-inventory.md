@@ -2,7 +2,7 @@
 
 Generated documentation coverage for every Python `def` and `class` under `src/` and `scripts/`. Entries marked `inventory fallback` have no inline docstring yet, but remain documented here by path, line, kind, and qualified name.
 
-Total documented definitions: 896
+Total documented definitions: 905
 
 ## `src/analytical/bernoulli_toy.py`
 
@@ -93,18 +93,18 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 13 | `function` | `_load_structured` | inventory fallback | Inventory fallback for function `_load_structured` defined at `src/gates/claim_ledger.py:13`. |
-| 21 | `function` | `_lookup_field` | inventory fallback | Inventory fallback for function `_lookup_field` defined at `src/gates/claim_ledger.py:21`. |
-| 33 | `function` | `_numbers_equal` | inventory fallback | Inventory fallback for function `_numbers_equal` defined at `src/gates/claim_ledger.py:33`. |
-| 41 | `function` | `_predicate_holds` | inventory fallback | Inventory fallback for function `_predicate_holds` defined at `src/gates/claim_ledger.py:41`. |
-| 64 | `function` | `_set_equals` | inventory fallback | Inventory fallback for function `_set_equals` defined at `src/gates/claim_ledger.py:64`. |
-| 70 | `function` | `_evidence_spec_holds` | inventory fallback | Inventory fallback for function `_evidence_spec_holds` defined at `src/gates/claim_ledger.py:70`. |
-| 111 | `function` | `_evidence_predicate_name` | inventory fallback | Inventory fallback for function `_evidence_predicate_name` defined at `src/gates/claim_ledger.py:111`. |
-| 120 | `function` | `claim_evidence_status_rows` | docstring | Return row-level resolution status for every claim-ledger evidence declaration. |
-| 226 | `function` | `typed_claim_evidence_issues` | docstring | Return explicit typed-evidence failures for ``claim_ledger.yaml``. |
-| 270 | `function` | `validate_typed_claim_evidence` | docstring | Validate optional typed evidence declarations in ``claim_ledger.yaml``. |
-| 284 | `function` | `validate_claim_ledger` | docstring | Validate claim ledger. |
-| 325 | `function` | `verify_claim_bindings` | docstring | Semantic claim bindings -- tie manuscript values/adjectives to their oracles. |
+| 14 | `function` | `_load_structured` | inventory fallback | Inventory fallback for function `_load_structured` defined at `src/gates/claim_ledger.py:14`. |
+| 22 | `function` | `_lookup_field` | inventory fallback | Inventory fallback for function `_lookup_field` defined at `src/gates/claim_ledger.py:22`. |
+| 34 | `function` | `_numbers_equal` | inventory fallback | Inventory fallback for function `_numbers_equal` defined at `src/gates/claim_ledger.py:34`. |
+| 42 | `function` | `_predicate_holds` | inventory fallback | Inventory fallback for function `_predicate_holds` defined at `src/gates/claim_ledger.py:42`. |
+| 65 | `function` | `_set_equals` | inventory fallback | Inventory fallback for function `_set_equals` defined at `src/gates/claim_ledger.py:65`. |
+| 71 | `function` | `_evidence_spec_holds` | inventory fallback | Inventory fallback for function `_evidence_spec_holds` defined at `src/gates/claim_ledger.py:71`. |
+| 112 | `function` | `_evidence_predicate_name` | inventory fallback | Inventory fallback for function `_evidence_predicate_name` defined at `src/gates/claim_ledger.py:112`. |
+| 121 | `function` | `claim_evidence_status_rows` | docstring | Return row-level resolution status for every claim-ledger evidence declaration. |
+| 227 | `function` | `typed_claim_evidence_issues` | docstring | Return explicit typed-evidence failures for ``claim_ledger.yaml``. |
+| 271 | `function` | `validate_typed_claim_evidence` | docstring | Validate optional typed evidence declarations in ``claim_ledger.yaml``. |
+| 285 | `function` | `validate_claim_ledger` | docstring | Validate claim ledger. |
+| 326 | `function` | `verify_claim_bindings` | docstring | Semantic claim bindings -- tie manuscript values/adjectives to their oracles. |
 
 ## `src/gates/documentation_contract.py`
 
@@ -147,8 +147,8 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 13 | `function` | `_duplicate_track_markers` | docstring | Composed sections in which the same sheaf-track marker appears more than once. |
-| 30 | `function` | `validate_manuscript` | docstring | Validate manuscript. |
+| 14 | `function` | `_duplicate_track_markers` | docstring | Composed sections in which the same sheaf-track marker appears more than once. |
+| 31 | `function` | `validate_manuscript` | docstring | Validate manuscript. |
 
 ## `src/gates/method_inventory.py`
 
@@ -240,6 +240,15 @@ Total documented definitions: 896
 | 164 | `function` | `parse_gnn` | docstring | Parse gnn. |
 | 196 | `function` | `parse_gnn_file` | docstring | Parse gnn file. |
 
+## `src/json_io.py`
+
+| line | kind | name | documentation source | summary |
+| ---: | --- | --- | --- | --- |
+| 10 | `function` | `load_json` | docstring | Load a JSON object from ``path``; return ``{}`` when missing or invalid. |
+| 21 | `function` | `load_json_strict` | docstring | Load a JSON object from ``path``, failing loudly on malformed content. |
+| 39 | `function` | `read_json` | docstring | Alias for :func:`load_json`. |
+| 44 | `function` | `write_json` | docstring | Write ``payload`` as sorted JSON and return ``path``. |
+
 ## `src/manuscript/compilation_io.py`
 
 | line | kind | name | documentation source | summary |
@@ -255,16 +264,16 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 17 | `function` | `format_variables` | docstring | Stringify variable values for manuscript substitution. |
-| 35 | `function` | `collect_manuscript_tokens` | docstring | Return token names referenced as {{name}} or {{name:.4f}} in markdown. |
-| 40 | `function` | `collect_single_brace_tokens` | docstring | Return snake_case names in single-brace {name} form (likely typos). |
-| 45 | `function` | `collect_malformed_token_names` | docstring | Return token-like names that are not valid double-brace placeholders. |
-| 51 | `function` | `collect_tokens_in_directory` | docstring | Process collect tokens in directory. |
-| 61 | `function` | `validate_manuscript_tokens` | docstring | Return sorted unknown token names referenced under manuscript_dir. |
-| 70 | `function` | `substitute_snake_case_tokens` | docstring | Process substitute snake case tokens. |
-| 77 | `function` | `substitute_snake_case_tokens._replace` | inventory fallback | Inventory fallback for function `substitute_snake_case_tokens._replace` defined at `src/manuscript/hydrate.py:77`. |
-| 94 | `function` | `retarget_resolved_output_links` | docstring | Retarget output links for hydrated copies under output/manuscript/. |
-| 99 | `function` | `write_resolved_manuscript` | docstring | Write token-substituted markdown copies to output/manuscript/. |
+| 19 | `function` | `format_variables` | docstring | Stringify variable values for manuscript substitution. |
+| 37 | `function` | `collect_manuscript_tokens` | docstring | Return token names referenced as {{name}} or {{name:.4f}} in markdown. |
+| 42 | `function` | `collect_single_brace_tokens` | docstring | Return snake_case names in single-brace {name} form (likely typos). |
+| 47 | `function` | `collect_malformed_token_names` | docstring | Return token-like names that are not valid double-brace placeholders. |
+| 53 | `function` | `collect_tokens_in_directory` | docstring | Process collect tokens in directory. |
+| 63 | `function` | `validate_manuscript_tokens` | docstring | Return sorted unknown token names referenced under manuscript_dir. |
+| 72 | `function` | `substitute_snake_case_tokens` | docstring | Process substitute snake case tokens. |
+| 79 | `function` | `substitute_snake_case_tokens._replace` | inventory fallback | Inventory fallback for function `substitute_snake_case_tokens._replace` defined at `src/manuscript/hydrate.py:79`. |
+| 96 | `function` | `retarget_resolved_output_links` | docstring | Retarget output links for hydrated copies under output/manuscript/. |
+| 101 | `function` | `write_resolved_manuscript` | docstring | Write token-substituted markdown copies to output/manuscript/. |
 
 ## `src/manuscript/invariant_counts.py`
 
@@ -272,6 +281,12 @@ Total documented definitions: 896
 | ---: | --- | --- | --- | --- |
 | 11 | `function` | `load_invariant_counts` | docstring | Return passed/total invariant counts from merged reports when present. |
 | 31 | `function` | `invariants_are_merged` | docstring | True when the report contains genuine *simulation* invariants by content. |
+
+## `src/manuscript/paths.py`
+
+| line | kind | name | documentation source | summary |
+| ---: | --- | --- | --- | --- |
+| 16 | `function` | `manuscript_root` | docstring | Return the canonical manuscript source directory for ``project_root``. |
 
 ## `src/manuscript/refresh.py`
 
@@ -286,29 +301,29 @@ Total documented definitions: 896
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
 | 16 | `function` | `extract_preamble` | docstring | Return the LaTeX inside the ```latex fence of preamble.md (or ""). |
-| 28 | `function` | `geometry_string` | docstring | Read page geometry from ``manuscript/config.yaml``; fall back to 0.5 in margins. |
+| 28 | `function` | `geometry_string` | docstring | Read page geometry from ``docs/manuscript/config.yaml``; fall back to 0.5 in margins. |
 
 ## `src/manuscript/sheaf/cli.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 21 | `function` | `build_parser` | docstring | Build the sheaf composition command parser. |
-| 76 | `function` | `_emit_issues` | inventory fallback | Inventory fallback for function `_emit_issues` defined at `src/manuscript/sheaf/cli.py:76`. |
-| 81 | `function` | `_coverage_paths` | inventory fallback | Inventory fallback for function `_coverage_paths` defined at `src/manuscript/sheaf/cli.py:81`. |
-| 88 | `function` | `_emit_coverage` | inventory fallback | Inventory fallback for function `_emit_coverage` defined at `src/manuscript/sheaf/cli.py:88`. |
-| 112 | `function` | `run_compose_cli` | docstring | Run the sheaf composition CLI for ``project_root``. |
+| 22 | `function` | `build_parser` | docstring | Build the sheaf composition command parser. |
+| 77 | `function` | `_emit_issues` | inventory fallback | Inventory fallback for function `_emit_issues` defined at `src/manuscript/sheaf/cli.py:77`. |
+| 82 | `function` | `_coverage_paths` | inventory fallback | Inventory fallback for function `_coverage_paths` defined at `src/manuscript/sheaf/cli.py:82`. |
+| 89 | `function` | `_emit_coverage` | inventory fallback | Inventory fallback for function `_emit_coverage` defined at `src/manuscript/sheaf/cli.py:89`. |
+| 113 | `function` | `run_compose_cli` | docstring | Run the sheaf composition CLI for ``project_root``. |
 
 ## `src/manuscript/sheaf/compose.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 30 | `function` | `issues_have_errors` | docstring | Process issues have errors. |
-| 35 | `function` | `validate_manifest` | docstring | Validate manifest. |
-| 130 | `function` | `sheaf_law_issues` | docstring | Surface sheaf-law violations as error-level manifest issues for the strict gate. |
-| 139 | `function` | `_imrad_group_titles` | inventory fallback | Inventory fallback for function `_imrad_group_titles` defined at `src/manuscript/sheaf/compose.py:139`. |
-| 147 | `function` | `_imrad_divider_markdown` | inventory fallback | Inventory fallback for function `_imrad_divider_markdown` defined at `src/manuscript/sheaf/compose.py:147`. |
-| 157 | `function` | `compose_section` | docstring | Process compose section. |
-| 195 | `function` | `compose_all_sections` | docstring | Process compose all sections. |
+| 31 | `function` | `issues_have_errors` | docstring | Process issues have errors. |
+| 36 | `function` | `validate_manifest` | docstring | Validate manifest. |
+| 131 | `function` | `sheaf_law_issues` | docstring | Surface sheaf-law violations as error-level manifest issues for the strict gate. |
+| 140 | `function` | `_imrad_group_titles` | inventory fallback | Inventory fallback for function `_imrad_group_titles` defined at `src/manuscript/sheaf/compose.py:140`. |
+| 148 | `function` | `_imrad_divider_markdown` | inventory fallback | Inventory fallback for function `_imrad_divider_markdown` defined at `src/manuscript/sheaf/compose.py:148`. |
+| 158 | `function` | `compose_section` | docstring | Process compose section. |
+| 196 | `function` | `compose_all_sections` | docstring | Process compose all sections. |
 
 ## `src/manuscript/sheaf/counts.py`
 
@@ -320,18 +335,18 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 24 | `class` | `SheafCoverageContext` | docstring | Data container for SheafCoverageContext. |
-| 32 | `function` | `load_sheaf_coverage_context` | docstring | Load sheaf coverage context from a file. |
-| 49 | `function` | `classify_cell` | docstring | Process classify cell. |
-| 64 | `function` | `build_coverage_matrix` | docstring | Build coverage matrix. |
-| 108 | `function` | `coverage_matrix_to_dict` | docstring | Process coverage matrix to dict. |
-| 136 | `function` | `write_coverage_json` | docstring | Write coverage json to the output path. |
-| 147 | `function` | `load_coverage_json` | docstring | Load coverage json from a file. |
-| 153 | `function` | `validate_coverage_strict` | docstring | Validate coverage strict. |
-| 167 | `function` | `gray_cell_count` | docstring | Process gray cell count. |
-| 172 | `function` | `gray_cell_count_from_json` | docstring | Process gray cell count from json. |
-| 182 | `function` | `validate_coverage_json_data` | docstring | Validate coverage json data. |
-| 219 | `function` | `emit_coverage_artifacts` | docstring | Build matrix from live manifest/registry and write coverage JSON only. |
+| 25 | `class` | `SheafCoverageContext` | docstring | Data container for SheafCoverageContext. |
+| 33 | `function` | `load_sheaf_coverage_context` | docstring | Load sheaf coverage context from a file. |
+| 50 | `function` | `classify_cell` | docstring | Process classify cell. |
+| 65 | `function` | `build_coverage_matrix` | docstring | Build coverage matrix. |
+| 109 | `function` | `coverage_matrix_to_dict` | docstring | Process coverage matrix to dict. |
+| 137 | `function` | `write_coverage_json` | docstring | Write coverage json to the output path. |
+| 148 | `function` | `load_coverage_json` | docstring | Load coverage json from a file. |
+| 154 | `function` | `validate_coverage_strict` | docstring | Validate coverage strict. |
+| 168 | `function` | `gray_cell_count` | docstring | Process gray cell count. |
+| 173 | `function` | `gray_cell_count_from_json` | docstring | Process gray cell count from json. |
+| 183 | `function` | `validate_coverage_json_data` | docstring | Validate coverage json data. |
+| 220 | `function` | `emit_coverage_artifacts` | docstring | Build matrix from live manifest/registry and write coverage JSON only. |
 
 ## `src/manuscript/sheaf/laws.py`
 
@@ -393,21 +408,21 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 14 | `function` | `coverage_cell_symbol` | docstring | Process coverage cell symbol. |
-| 27 | `class` | `MissingTrackPolicy` | docstring | Data container for MissingTrackPolicy. |
-| 36 | `class` | `TrackSpec` | docstring | Data container for TrackSpec. |
-| 49 | `class` | `SheafDefaults` | docstring | Data container for SheafDefaults. |
-| 56 | `class` | `SheafSection` | docstring | Data container for SheafSection. |
-| 73 | `function` | `SheafSection.should_compose` | docstring | Process should compose. |
-| 79 | `class` | `SheafManifest` | docstring | Data container for SheafManifest. |
-| 88 | `class` | `ManifestIssue` | docstring | Data container for ManifestIssue. |
-| 97 | `class` | `ComposeOptions` | docstring | Data container for ComposeOptions. |
-| 107 | `class` | `TrackRegistry` | docstring | Data container for TrackRegistry. |
-| 115 | `class` | `ComposeResult` | docstring | Data container for ComposeResult. |
-| 123 | `class` | `CoverageCell` | docstring | Data container for CoverageCell. |
-| 134 | `class` | `CoverageSectionRow` | docstring | Data container for CoverageSectionRow. |
-| 147 | `class` | `CoverageMatrix` | docstring | Data container for CoverageMatrix. |
-| 153 | `function` | `CoverageMatrix.gray_cells` | docstring | Process gray cells. |
+| 17 | `function` | `coverage_cell_symbol` | docstring | Process coverage cell symbol. |
+| 30 | `class` | `MissingTrackPolicy` | docstring | Data container for MissingTrackPolicy. |
+| 39 | `class` | `TrackSpec` | docstring | Data container for TrackSpec. |
+| 52 | `class` | `SheafDefaults` | docstring | Data container for SheafDefaults. |
+| 59 | `class` | `SheafSection` | docstring | Data container for SheafSection. |
+| 76 | `function` | `SheafSection.should_compose` | docstring | Process should compose. |
+| 82 | `class` | `SheafManifest` | docstring | Data container for SheafManifest. |
+| 91 | `class` | `ManifestIssue` | docstring | Data container for ManifestIssue. |
+| 100 | `class` | `ComposeOptions` | docstring | Data container for ComposeOptions. |
+| 110 | `class` | `TrackRegistry` | docstring | Data container for TrackRegistry. |
+| 118 | `class` | `ComposeResult` | docstring | Data container for ComposeResult. |
+| 126 | `class` | `CoverageCell` | docstring | Data container for CoverageCell. |
+| 137 | `class` | `CoverageSectionRow` | docstring | Data container for CoverageSectionRow. |
+| 150 | `class` | `CoverageMatrix` | docstring | Data container for CoverageMatrix. |
+| 156 | `function` | `CoverageMatrix.gray_cells` | docstring | Process gray cells. |
 
 ## `src/manuscript/sheaf/registry.py`
 
@@ -433,17 +448,17 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 16 | `class` | `HeatmapConfig` | docstring | Data container for HeatmapConfig. |
-| 27 | `class` | `CoverageColorConfig` | docstring | Data container for CoverageColorConfig. |
-| 36 | `class` | `ReportConfig` | docstring | Data container for ReportConfig. |
-| 47 | `class` | `CoverageConfig` | docstring | Data container for CoverageConfig. |
-| 56 | `class` | `CoverageReport` | docstring | Data container for CoverageReport. |
-| 68 | `function` | `load_coverage_config` | docstring | Load coverage config from a file. |
-| 116 | `function` | `default_coverage_config_path` | docstring | Process default coverage config path. |
-| 121 | `function` | `build_coverage_report` | docstring | Build coverage report. |
-| 153 | `function` | `_imrad_heading` | inventory fallback | Inventory fallback for function `_imrad_heading` defined at `src/manuscript/sheaf/report.py:153`. |
-| 157 | `function` | `render_report_markdown` | docstring | Render report markdown. |
-| 212 | `function` | `write_coverage_page` | docstring | Write coverage page to the output path. |
+| 17 | `class` | `HeatmapConfig` | docstring | Data container for HeatmapConfig. |
+| 28 | `class` | `CoverageColorConfig` | docstring | Data container for CoverageColorConfig. |
+| 37 | `class` | `ReportConfig` | docstring | Data container for ReportConfig. |
+| 48 | `class` | `CoverageConfig` | docstring | Data container for CoverageConfig. |
+| 57 | `class` | `CoverageReport` | docstring | Data container for CoverageReport. |
+| 69 | `function` | `load_coverage_config` | docstring | Load coverage config from a file. |
+| 117 | `function` | `default_coverage_config_path` | docstring | Process default coverage config path. |
+| 122 | `function` | `build_coverage_report` | docstring | Build coverage report. |
+| 154 | `function` | `_imrad_heading` | inventory fallback | Inventory fallback for function `_imrad_heading` defined at `src/manuscript/sheaf/report.py:154`. |
+| 158 | `function` | `render_report_markdown` | docstring | Render report markdown. |
+| 213 | `function` | `write_coverage_page` | docstring | Write coverage page to the output path. |
 
 ## `src/manuscript/sheaf/semantic_certificate.py`
 
@@ -497,35 +512,35 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 18 | `function` | `_rel` | inventory fallback | Inventory fallback for function `_rel` defined at `src/manuscript/sheaf/semantic_restrictions.py:18`. |
-| 22 | `function` | `_configured_analysis_scripts` | inventory fallback | Inventory fallback for function `_configured_analysis_scripts` defined at `src/manuscript/sheaf/semantic_restrictions.py:22`. |
-| 30 | `function` | `_animation_frame_count` | inventory fallback | Inventory fallback for function `_animation_frame_count` defined at `src/manuscript/sheaf/semantic_restrictions.py:30`. |
-| 43 | `function` | `_lean_status` | inventory fallback | Inventory fallback for function `_lean_status` defined at `src/manuscript/sheaf/semantic_restrictions.py:43`. |
-| 58 | `function` | `_policy_comparison_restrictions` | inventory fallback | Inventory fallback for function `_policy_comparison_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:58`. |
-| 72 | `function` | `_policy_posterior_restrictions` | inventory fallback | Inventory fallback for function `_policy_posterior_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:72`. |
-| 82 | `function` | `_runtime_diagnostics_restrictions` | inventory fallback | Inventory fallback for function `_runtime_diagnostics_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:82`. |
-| 93 | `function` | `_restriction_class` | inventory fallback | Inventory fallback for function `_restriction_class` defined at `src/manuscript/sheaf/semantic_restrictions.py:93`. |
-| 107 | `function` | `_restriction_lane` | inventory fallback | Inventory fallback for function `_restriction_lane` defined at `src/manuscript/sheaf/semantic_restrictions.py:107`. |
-| 140 | `function` | `_restriction_lane_assignments` | inventory fallback | Inventory fallback for function `_restriction_lane_assignments` defined at `src/manuscript/sheaf/semantic_restrictions.py:140`. |
-| 144 | `function` | `_restriction_value_ok` | inventory fallback | Inventory fallback for function `_restriction_value_ok` defined at `src/manuscript/sheaf/semantic_restrictions.py:144`. |
-| 160 | `function` | `_restriction_lane_summaries` | inventory fallback | Inventory fallback for function `_restriction_lane_summaries` defined at `src/manuscript/sheaf/semantic_restrictions.py:160`. |
-| 176 | `function` | `_proof_obligation_rows` | inventory fallback | Inventory fallback for function `_proof_obligation_rows` defined at `src/manuscript/sheaf/semantic_restrictions.py:176`. |
-| 188 | `function` | `_graph_world_restrictions` | inventory fallback | Inventory fallback for function `_graph_world_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:188`. |
-| 201 | `function` | `_pymdp_hash_restrictions` | inventory fallback | Inventory fallback for function `_pymdp_hash_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:201`. |
-| 210 | `function` | `_gnn_symbols` | inventory fallback | Inventory fallback for function `_gnn_symbols` defined at `src/manuscript/sheaf/semantic_restrictions.py:210`. |
-| 217 | `function` | `_section_ontology_symbols` | inventory fallback | Inventory fallback for function `_section_ontology_symbols` defined at `src/manuscript/sheaf/semantic_restrictions.py:217`. |
-| 222 | `function` | `_expected_symbol_gaps` | inventory fallback | Inventory fallback for function `_expected_symbol_gaps` defined at `src/manuscript/sheaf/semantic_restrictions.py:222`. |
+| 19 | `function` | `_rel` | inventory fallback | Inventory fallback for function `_rel` defined at `src/manuscript/sheaf/semantic_restrictions.py:19`. |
+| 23 | `function` | `_configured_analysis_scripts` | inventory fallback | Inventory fallback for function `_configured_analysis_scripts` defined at `src/manuscript/sheaf/semantic_restrictions.py:23`. |
+| 31 | `function` | `_animation_frame_count` | inventory fallback | Inventory fallback for function `_animation_frame_count` defined at `src/manuscript/sheaf/semantic_restrictions.py:31`. |
+| 44 | `function` | `_lean_status` | inventory fallback | Inventory fallback for function `_lean_status` defined at `src/manuscript/sheaf/semantic_restrictions.py:44`. |
+| 59 | `function` | `_policy_comparison_restrictions` | inventory fallback | Inventory fallback for function `_policy_comparison_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:59`. |
+| 73 | `function` | `_policy_posterior_restrictions` | inventory fallback | Inventory fallback for function `_policy_posterior_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:73`. |
+| 83 | `function` | `_runtime_diagnostics_restrictions` | inventory fallback | Inventory fallback for function `_runtime_diagnostics_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:83`. |
+| 94 | `function` | `_restriction_class` | inventory fallback | Inventory fallback for function `_restriction_class` defined at `src/manuscript/sheaf/semantic_restrictions.py:94`. |
+| 108 | `function` | `_restriction_lane` | inventory fallback | Inventory fallback for function `_restriction_lane` defined at `src/manuscript/sheaf/semantic_restrictions.py:108`. |
+| 141 | `function` | `_restriction_lane_assignments` | inventory fallback | Inventory fallback for function `_restriction_lane_assignments` defined at `src/manuscript/sheaf/semantic_restrictions.py:141`. |
+| 145 | `function` | `_restriction_value_ok` | inventory fallback | Inventory fallback for function `_restriction_value_ok` defined at `src/manuscript/sheaf/semantic_restrictions.py:145`. |
+| 161 | `function` | `_restriction_lane_summaries` | inventory fallback | Inventory fallback for function `_restriction_lane_summaries` defined at `src/manuscript/sheaf/semantic_restrictions.py:161`. |
+| 177 | `function` | `_proof_obligation_rows` | inventory fallback | Inventory fallback for function `_proof_obligation_rows` defined at `src/manuscript/sheaf/semantic_restrictions.py:177`. |
+| 189 | `function` | `_graph_world_restrictions` | inventory fallback | Inventory fallback for function `_graph_world_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:189`. |
+| 202 | `function` | `_pymdp_hash_restrictions` | inventory fallback | Inventory fallback for function `_pymdp_hash_restrictions` defined at `src/manuscript/sheaf/semantic_restrictions.py:202`. |
+| 211 | `function` | `_gnn_symbols` | inventory fallback | Inventory fallback for function `_gnn_symbols` defined at `src/manuscript/sheaf/semantic_restrictions.py:211`. |
+| 218 | `function` | `_section_ontology_symbols` | inventory fallback | Inventory fallback for function `_section_ontology_symbols` defined at `src/manuscript/sheaf/semantic_restrictions.py:218`. |
+| 223 | `function` | `_expected_symbol_gaps` | inventory fallback | Inventory fallback for function `_expected_symbol_gaps` defined at `src/manuscript/sheaf/semantic_restrictions.py:223`. |
 
 ## `src/manuscript/sheaf/status.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 18 | `function` | `_claim_indexes` | inventory fallback | Inventory fallback for function `_claim_indexes` defined at `src/manuscript/sheaf/status.py:18`. |
-| 45 | `function` | `_artifact_indexes` | inventory fallback | Inventory fallback for function `_artifact_indexes` defined at `src/manuscript/sheaf/status.py:45`. |
-| 66 | `function` | `build_sheaf_section_status_matrix` | docstring | Build one explicit status row for every section x registered-track cell. |
-| 192 | `function` | `build_sheaf_render_log` | docstring | Build a deterministic render/log summary for the sheaf manuscript layer. |
-| 277 | `function` | `validate_sheaf_status_outputs` | docstring | Validate sheaf status outputs. |
-| 324 | `function` | `write_sheaf_status_outputs` | docstring | Write sheaf status outputs to the output path. |
+| 19 | `function` | `_claim_indexes` | inventory fallback | Inventory fallback for function `_claim_indexes` defined at `src/manuscript/sheaf/status.py:19`. |
+| 46 | `function` | `_artifact_indexes` | inventory fallback | Inventory fallback for function `_artifact_indexes` defined at `src/manuscript/sheaf/status.py:46`. |
+| 67 | `function` | `build_sheaf_section_status_matrix` | docstring | Build one explicit status row for every section x registered-track cell. |
+| 193 | `function` | `build_sheaf_render_log` | docstring | Build a deterministic render/log summary for the sheaf manuscript layer. |
+| 278 | `function` | `validate_sheaf_status_outputs` | docstring | Validate sheaf status outputs. |
+| 325 | `function` | `write_sheaf_status_outputs` | docstring | Write sheaf status outputs to the output path. |
 
 ## `src/manuscript/variables.py`
 
@@ -555,10 +570,10 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 26 | `function` | `load_section_ontology` | docstring | Load section ontology from a file. |
-| 41 | `function` | `validate_gnn_ontology` | docstring | Validate gnn ontology. |
-| 56 | `function` | `_validate_section_ontology_exact` | inventory fallback | Inventory fallback for function `_validate_section_ontology_exact` defined at `src/ontology/bindings.py:56`. |
-| 73 | `function` | `validate_all_gnn_ontology` | docstring | Validate every project GNN model against its model-specific ontology map. |
+| 27 | `function` | `load_section_ontology` | docstring | Load section ontology from a file. |
+| 42 | `function` | `validate_gnn_ontology` | docstring | Validate gnn ontology. |
+| 57 | `function` | `_validate_section_ontology_exact` | inventory fallback | Inventory fallback for function `_validate_section_ontology_exact` defined at `src/ontology/bindings.py:57`. |
+| 74 | `function` | `validate_all_gnn_ontology` | docstring | Validate every project GNN model against its model-specific ontology map. |
 
 ## `src/orchestration/_verification_launcher.py`
 
@@ -584,11 +599,11 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 11 | `function` | `_coverage_input_paths` | inventory fallback | Inventory fallback for function `_coverage_input_paths` defined at `src/orchestration/coverage_pipeline.py:11`. |
-| 23 | `function` | `_is_stale` | inventory fallback | Inventory fallback for function `_is_stale` defined at `src/orchestration/coverage_pipeline.py:23`. |
-| 30 | `function` | `run_coverage_figures_and_page` | docstring | Render heatmap PNG and coverage page from existing coverage JSON. |
-| 48 | `function` | `ensure_coverage_artifacts` | docstring | Ensure coverage JSON exists; optionally render heatmap and coverage page. |
-| 90 | `function` | `run_coverage_pipeline` | docstring | Write coverage JSON, heatmap PNG, and coverage manuscript page. |
+| 12 | `function` | `_coverage_input_paths` | inventory fallback | Inventory fallback for function `_coverage_input_paths` defined at `src/orchestration/coverage_pipeline.py:12`. |
+| 24 | `function` | `_is_stale` | inventory fallback | Inventory fallback for function `_is_stale` defined at `src/orchestration/coverage_pipeline.py:24`. |
+| 31 | `function` | `run_coverage_figures_and_page` | docstring | Render heatmap PNG and coverage page from existing coverage JSON. |
+| 49 | `function` | `ensure_coverage_artifacts` | docstring | Ensure coverage JSON exists; optionally render heatmap and coverage page. |
+| 91 | `function` | `run_coverage_pipeline` | docstring | Write coverage JSON, heatmap PNG, and coverage manuscript page. |
 
 ## `src/orchestration/full_verification.py`
 
@@ -697,54 +712,54 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 36 | `function` | `_fingerprint_cache_path` | docstring | Return the confined cache path, rejecting symlinked path components. |
-| 51 | `function` | `_write_fingerprint_cache` | docstring | Atomically write the confined cache without following a cache symlink. |
-| 75 | `function` | `_normalized_rel` | inventory fallback | Inventory fallback for function `_normalized_rel` defined at `src/roadmap_tracks/fixed_point.py:75`. |
-| 82 | `function` | `_confined_path_state` | docstring | Return a race-checked state token without following any symlink. |
-| 135 | `function` | `_walk_generation_inputs` | docstring | Walk one declared input tree without following directory symlinks. |
-| 179 | `function` | `_generation_input_rels` | docstring | Return deterministic source/config inputs that can change generated evidence. |
-| 187 | `function` | `_source_input_sha256` | docstring | Bind the exact confined generation-input file inventory and bytes. |
-| 207 | `function` | `_observed_output_rels` | docstring | Derive the complete positive, negative, and hydrated output inventory from SSOTs. |
-| 250 | `function` | `_cached_fingerprint_matches` | docstring | Return whether the disposable cache exactly binds the current state. |
-| 259 | `function` | `_refresh_animation_outputs` | inventory fallback | Inventory fallback for function `_refresh_animation_outputs` defined at `src/roadmap_tracks/fixed_point.py:259`. |
-| 271 | `function` | `_refresh_hydrated_manuscript` | inventory fallback | Inventory fallback for function `_refresh_hydrated_manuscript` defined at `src/roadmap_tracks/fixed_point.py:271`. |
-| 278 | `function` | `_write_sheaf_owned_artifacts` | inventory fallback | Inventory fallback for function `_write_sheaf_owned_artifacts` defined at `src/roadmap_tracks/fixed_point.py:278`. |
-| 285 | `function` | `_write_semantic_core` | inventory fallback | Inventory fallback for function `_write_semantic_core` defined at `src/roadmap_tracks/fixed_point.py:285`. |
-| 292 | `function` | `_write_contract_artifacts` | inventory fallback | Inventory fallback for function `_write_contract_artifacts` defined at `src/roadmap_tracks/fixed_point.py:292`. |
-| 328 | `function` | `_fingerprint` | inventory fallback | Inventory fallback for function `_fingerprint` defined at `src/roadmap_tracks/fixed_point.py:328`. |
-| 347 | `function` | `_validate_fixed_point` | inventory fallback | Inventory fallback for function `_validate_fixed_point` defined at `src/roadmap_tracks/fixed_point.py:347`. |
-| 375 | `function` | `_source_contract_issues` | docstring | Return source defects that generated-artifact settlement cannot repair. |
-| 390 | `function` | `_existing_fixed_point_paths` | inventory fallback | Inventory fallback for function `_existing_fixed_point_paths` defined at `src/roadmap_tracks/fixed_point.py:390`. |
-| 412 | `function` | `_write_fixed_point_pass` | inventory fallback | Inventory fallback for function `_write_fixed_point_pass` defined at `src/roadmap_tracks/fixed_point.py:412`. |
-| 432 | `function` | `_write_final_validation_pass` | docstring | Refresh self-referential reports and write the certificate from the final live state. |
-| 471 | `function` | `run_semantic_fixed_point` | docstring | Settle manuscript, semantic, and contract artifacts to a validated fixed point. |
+| 38 | `function` | `_fingerprint_cache_path` | docstring | Return the confined cache path, rejecting symlinked path components. |
+| 53 | `function` | `_write_fingerprint_cache` | docstring | Atomically write the confined cache without following a cache symlink. |
+| 77 | `function` | `_normalized_rel` | inventory fallback | Inventory fallback for function `_normalized_rel` defined at `src/roadmap_tracks/fixed_point.py:77`. |
+| 84 | `function` | `_confined_path_state` | docstring | Return a race-checked state token without following any symlink. |
+| 137 | `function` | `_walk_generation_inputs` | docstring | Walk one declared input tree without following directory symlinks. |
+| 181 | `function` | `_generation_input_rels` | docstring | Return deterministic source/config inputs that can change generated evidence. |
+| 189 | `function` | `_source_input_sha256` | docstring | Bind the exact confined generation-input file inventory and bytes. |
+| 209 | `function` | `_observed_output_rels` | docstring | Derive the complete positive, negative, and hydrated output inventory from SSOTs. |
+| 252 | `function` | `_cached_fingerprint_matches` | docstring | Return whether the disposable cache exactly binds the current state. |
+| 261 | `function` | `_refresh_animation_outputs` | inventory fallback | Inventory fallback for function `_refresh_animation_outputs` defined at `src/roadmap_tracks/fixed_point.py:261`. |
+| 273 | `function` | `_refresh_hydrated_manuscript` | inventory fallback | Inventory fallback for function `_refresh_hydrated_manuscript` defined at `src/roadmap_tracks/fixed_point.py:273`. |
+| 280 | `function` | `_write_sheaf_owned_artifacts` | inventory fallback | Inventory fallback for function `_write_sheaf_owned_artifacts` defined at `src/roadmap_tracks/fixed_point.py:280`. |
+| 287 | `function` | `_write_semantic_core` | inventory fallback | Inventory fallback for function `_write_semantic_core` defined at `src/roadmap_tracks/fixed_point.py:287`. |
+| 294 | `function` | `_write_contract_artifacts` | inventory fallback | Inventory fallback for function `_write_contract_artifacts` defined at `src/roadmap_tracks/fixed_point.py:294`. |
+| 330 | `function` | `_fingerprint` | inventory fallback | Inventory fallback for function `_fingerprint` defined at `src/roadmap_tracks/fixed_point.py:330`. |
+| 349 | `function` | `_validate_fixed_point` | inventory fallback | Inventory fallback for function `_validate_fixed_point` defined at `src/roadmap_tracks/fixed_point.py:349`. |
+| 377 | `function` | `_source_contract_issues` | docstring | Return source defects that generated-artifact settlement cannot repair. |
+| 392 | `function` | `_existing_fixed_point_paths` | inventory fallback | Inventory fallback for function `_existing_fixed_point_paths` defined at `src/roadmap_tracks/fixed_point.py:392`. |
+| 414 | `function` | `_write_fixed_point_pass` | inventory fallback | Inventory fallback for function `_write_fixed_point_pass` defined at `src/roadmap_tracks/fixed_point.py:414`. |
+| 434 | `function` | `_write_final_validation_pass` | docstring | Refresh self-referential reports and write the certificate from the final live state. |
+| 473 | `function` | `run_semantic_fixed_point` | docstring | Settle manuscript, semantic, and contract artifacts to a validated fixed point. |
 
 ## `src/roadmap_tracks/formal_interop.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 17 | `function` | `_load_json` | inventory fallback | Inventory fallback for function `_load_json` defined at `src/roadmap_tracks/formal_interop.py:17`. |
-| 24 | `function` | `_write_json` | inventory fallback | Inventory fallback for function `_write_json` defined at `src/roadmap_tracks/formal_interop.py:24`. |
-| 30 | `function` | `_gnn_paths` | inventory fallback | Inventory fallback for function `_gnn_paths` defined at `src/roadmap_tracks/formal_interop.py:30`. |
-| 34 | `function` | `_model_to_payload` | docstring | Structured, JSON-serializable view of a parsed GNN model (sorted, deterministic). |
-| 56 | `function` | `_model_payload` | inventory fallback | Inventory fallback for function `_model_payload` defined at `src/roadmap_tracks/formal_interop.py:56`. |
-| 60 | `function` | `_payload_to_gnn_text` | docstring | Serialize a model payload back to GNN markdown. |
-| 100 | `function` | `roundtrip_payload_lossless` | docstring | True iff serializing the STRUCTURAL payload to GNN text and re-parsing reproduces it. |
-| 118 | `function` | `build_model_checking_witnesses` | docstring | Build model checking witnesses. |
-| 190 | `function` | `build_gnn_roundtrip_report` | docstring | Build gnn roundtrip report. |
-| 213 | `function` | `build_gnn_lint_report` | docstring | Build gnn lint report. |
-| 286 | `function` | `build_ontology_alias_index` | docstring | Build ontology alias index. |
-| 309 | `function` | `build_ontology_profile_matrix` | docstring | Build ontology profile matrix. |
-| 370 | `function` | `_lean_files` | inventory fallback | Inventory fallback for function `_lean_files` defined at `src/roadmap_tracks/formal_interop.py:370`. |
-| 374 | `function` | `_lean_text` | inventory fallback | Inventory fallback for function `_lean_text` defined at `src/roadmap_tracks/formal_interop.py:374`. |
-| 378 | `function` | `build_lean_theorem_inventory` | docstring | Build lean theorem inventory. |
-| 400 | `function` | `build_lean_graph_world_inventory` | docstring | Build lean graph world inventory. |
-| 442 | `function` | `build_interop_roundtrip_report` | docstring | Build interop roundtrip report. |
-| 468 | `function` | `_leading_tactic` | docstring | First tactic identifier in a proof body (after ``:= by``), skipping blanks/comments. |
-| 480 | `function` | `build_proof_extraction_index` | docstring | Build proof extraction index. |
-| 519 | `function` | `_formal_interop_artifact_builders` | docstring | Return the single registry for formal-interoperability output builders. |
-| 551 | `function` | `write_formal_interop_artifacts` | docstring | Write all formal-interop artifacts, or only missing outputs when requested. |
-| 562 | `function` | `validate_formal_interop_artifacts` | docstring | Validate formal interop artifacts. |
+| 18 | `function` | `_load_json` | inventory fallback | Inventory fallback for function `_load_json` defined at `src/roadmap_tracks/formal_interop.py:18`. |
+| 25 | `function` | `_write_json` | inventory fallback | Inventory fallback for function `_write_json` defined at `src/roadmap_tracks/formal_interop.py:25`. |
+| 31 | `function` | `_gnn_paths` | inventory fallback | Inventory fallback for function `_gnn_paths` defined at `src/roadmap_tracks/formal_interop.py:31`. |
+| 35 | `function` | `_model_to_payload` | docstring | Structured, JSON-serializable view of a parsed GNN model (sorted, deterministic). |
+| 57 | `function` | `_model_payload` | inventory fallback | Inventory fallback for function `_model_payload` defined at `src/roadmap_tracks/formal_interop.py:57`. |
+| 61 | `function` | `_payload_to_gnn_text` | docstring | Serialize a model payload back to GNN markdown. |
+| 101 | `function` | `roundtrip_payload_lossless` | docstring | True iff serializing the STRUCTURAL payload to GNN text and re-parsing reproduces it. |
+| 119 | `function` | `build_model_checking_witnesses` | docstring | Build model checking witnesses. |
+| 191 | `function` | `build_gnn_roundtrip_report` | docstring | Build gnn roundtrip report. |
+| 214 | `function` | `build_gnn_lint_report` | docstring | Build gnn lint report. |
+| 287 | `function` | `build_ontology_alias_index` | docstring | Build ontology alias index. |
+| 310 | `function` | `build_ontology_profile_matrix` | docstring | Build ontology profile matrix. |
+| 371 | `function` | `_lean_files` | inventory fallback | Inventory fallback for function `_lean_files` defined at `src/roadmap_tracks/formal_interop.py:371`. |
+| 375 | `function` | `_lean_text` | inventory fallback | Inventory fallback for function `_lean_text` defined at `src/roadmap_tracks/formal_interop.py:375`. |
+| 379 | `function` | `build_lean_theorem_inventory` | docstring | Build lean theorem inventory. |
+| 401 | `function` | `build_lean_graph_world_inventory` | docstring | Build lean graph world inventory. |
+| 443 | `function` | `build_interop_roundtrip_report` | docstring | Build interop roundtrip report. |
+| 469 | `function` | `_leading_tactic` | docstring | First tactic identifier in a proof body (after ``:= by``), skipping blanks/comments. |
+| 481 | `function` | `build_proof_extraction_index` | docstring | Build proof extraction index. |
+| 520 | `function` | `_formal_interop_artifact_builders` | docstring | Return the single registry for formal-interoperability output builders. |
+| 552 | `function` | `write_formal_interop_artifacts` | docstring | Write all formal-interop artifacts, or only missing outputs when requested. |
+| 563 | `function` | `validate_formal_interop_artifacts` | docstring | Validate formal interop artifacts. |
 
 ## `src/roadmap_tracks/image_content_hash.py`
 
@@ -767,32 +782,32 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 106 | `function` | `_blocked_scope_match` | inventory fallback | Inventory fallback for function `_blocked_scope_match` defined at `src/roadmap_tracks/integration_audit_artifacts.py:106`. |
-| 114 | `function` | `_blocked_scope_negated` | inventory fallback | Inventory fallback for function `_blocked_scope_negated` defined at `src/roadmap_tracks/integration_audit_artifacts.py:114`. |
-| 122 | `function` | `build_artifact_diffoscope` | docstring | Build artifact diffoscope. |
-| 170 | `function` | `build_artifact_license_audit` | docstring | Build artifact license audit. |
-| 198 | `function` | `build_release_notes_evidence` | docstring | Build release notes evidence. |
-| 238 | `function` | `build_scope_boundary_audit` | docstring | Audit manuscript scope language against toy-only and blocked-context contracts. |
-| 352 | `function` | `build_manuscript_evidence_tables` | docstring | Build manuscript evidence tables. |
-| 503 | `function` | `build_adversarial_audit` | docstring | Build adversarial audit. |
-| 510 | `function` | `build_integration_semantic_snapshot` | docstring | Build integration semantic snapshot. |
+| 107 | `function` | `_blocked_scope_match` | inventory fallback | Inventory fallback for function `_blocked_scope_match` defined at `src/roadmap_tracks/integration_audit_artifacts.py:107`. |
+| 115 | `function` | `_blocked_scope_negated` | inventory fallback | Inventory fallback for function `_blocked_scope_negated` defined at `src/roadmap_tracks/integration_audit_artifacts.py:115`. |
+| 123 | `function` | `build_artifact_diffoscope` | docstring | Build artifact diffoscope. |
+| 171 | `function` | `build_artifact_license_audit` | docstring | Build artifact license audit. |
+| 199 | `function` | `build_release_notes_evidence` | docstring | Build release notes evidence. |
+| 239 | `function` | `build_scope_boundary_audit` | docstring | Audit manuscript scope language against toy-only and blocked-context contracts. |
+| 353 | `function` | `build_manuscript_evidence_tables` | docstring | Build manuscript evidence tables. |
+| 504 | `function` | `build_adversarial_audit` | docstring | Build adversarial audit. |
+| 511 | `function` | `build_integration_semantic_snapshot` | docstring | Build integration semantic snapshot. |
 
 ## `src/roadmap_tracks/integration_audit_builders.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 29 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/roadmap_tracks/integration_audit_builders.py:29`. |
-| 37 | `function` | `_analysis_scripts` | inventory fallback | Inventory fallback for function `_analysis_scripts` defined at `src/roadmap_tracks/integration_audit_builders.py:37`. |
-| 42 | `function` | `build_integration_dependency_graph` | docstring | Build integration dependency graph. |
-| 78 | `function` | `build_producer_completeness` | docstring | Build producer completeness. |
-| 100 | `function` | `build_stale_artifact_report` | docstring | Build stale artifact report. |
-| 127 | `function` | `build_cross_track_symbol_table` | docstring | Build cross track symbol table. |
-| 267 | `function` | `build_manuscript_token_provenance` | docstring | Build manuscript token provenance. |
-| 337 | `function` | `_expected_token_value` | inventory fallback | Inventory fallback for function `_expected_token_value` defined at `src/roadmap_tracks/integration_audit_builders.py:337`. |
-| 350 | `function` | `build_manuscript_staleness_report` | docstring | Compare hydrated manuscript tokens against the current generated variables. |
-| 425 | `function` | `build_claim_evidence_audit` | docstring | Build claim evidence audit. |
-| 452 | `function` | `build_validation_gate_index` | docstring | Build validation gate index. |
-| 456 | `function` | `build_validation_gate_index.gate` | docstring | Process gate. |
+| 30 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/roadmap_tracks/integration_audit_builders.py:30`. |
+| 38 | `function` | `_analysis_scripts` | inventory fallback | Inventory fallback for function `_analysis_scripts` defined at `src/roadmap_tracks/integration_audit_builders.py:38`. |
+| 43 | `function` | `build_integration_dependency_graph` | docstring | Build integration dependency graph. |
+| 79 | `function` | `build_producer_completeness` | docstring | Build producer completeness. |
+| 101 | `function` | `build_stale_artifact_report` | docstring | Build stale artifact report. |
+| 128 | `function` | `build_cross_track_symbol_table` | docstring | Build cross track symbol table. |
+| 268 | `function` | `build_manuscript_token_provenance` | docstring | Build manuscript token provenance. |
+| 338 | `function` | `_expected_token_value` | inventory fallback | Inventory fallback for function `_expected_token_value` defined at `src/roadmap_tracks/integration_audit_builders.py:338`. |
+| 351 | `function` | `build_manuscript_staleness_report` | docstring | Compare hydrated manuscript tokens against the current generated variables. |
+| 426 | `function` | `build_claim_evidence_audit` | docstring | Build claim evidence audit. |
+| 453 | `function` | `build_validation_gate_index` | docstring | Build validation gate index. |
+| 457 | `function` | `build_validation_gate_index.gate` | docstring | Process gate. |
 
 ## `src/roadmap_tracks/integration_audit_figures.py`
 
@@ -805,11 +820,11 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 113 | `function` | `allowed_claim_lanes` | docstring | Return the stable figure/scope lane vocabulary used by validators. |
-| 118 | `function` | `_lane_from_source` | inventory fallback | Inventory fallback for function `_lane_from_source` defined at `src/roadmap_tracks/integration_audit_lanes.py:118`. |
-| 126 | `function` | `manifest_tracks_by_section` | docstring | Return sheaf track ids keyed by manuscript section id. |
-| 138 | `function` | `figure_claim_lanes` | docstring | Derive claim lanes from source artifacts, sheaf tracks, and evidence role. |
-| 150 | `function` | `claim_lane_summary` | docstring | Summarize per-figure claim lanes in a validation-friendly shape. |
+| 114 | `function` | `allowed_claim_lanes` | docstring | Return the stable figure/scope lane vocabulary used by validators. |
+| 119 | `function` | `_lane_from_source` | inventory fallback | Inventory fallback for function `_lane_from_source` defined at `src/roadmap_tracks/integration_audit_lanes.py:119`. |
+| 127 | `function` | `manifest_tracks_by_section` | docstring | Return sheaf track ids keyed by manuscript section id. |
+| 139 | `function` | `figure_claim_lanes` | docstring | Derive claim lanes from source artifacts, sheaf tracks, and evidence role. |
+| 151 | `function` | `claim_lane_summary` | docstring | Summarize per-figure claim lanes in a validation-friendly shape. |
 
 ## `src/roadmap_tracks/row_aggregates.py`
 
@@ -823,20 +838,20 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 249 | `function` | `_bib_entries` | inventory fallback | Inventory fallback for function `_bib_entries` defined at `src/roadmap_tracks/scholarship.py:249`. |
-| 258 | `function` | `_citation_present` | inventory fallback | Inventory fallback for function `_citation_present` defined at `src/roadmap_tracks/scholarship.py:258`. |
-| 262 | `function` | `_section_id_from_path` | inventory fallback | Inventory fallback for function `_section_id_from_path` defined at `src/roadmap_tracks/scholarship.py:262`. |
-| 271 | `function` | `_manuscript_section_files` | docstring | Read every manuscript section markdown file once: ``(section_id, text)`` pairs. |
-| 291 | `function` | `_citation_sections` | inventory fallback | Inventory fallback for function `_citation_sections` defined at `src/roadmap_tracks/scholarship.py:291`. |
-| 297 | `function` | `_registry_tracks` | inventory fallback | Inventory fallback for function `_registry_tracks` defined at `src/roadmap_tracks/scholarship.py:297`. |
-| 302 | `function` | `_manifest_sections` | inventory fallback | Inventory fallback for function `_manifest_sections` defined at `src/roadmap_tracks/scholarship.py:302`. |
-| 307 | `function` | `_has_locator` | inventory fallback | Inventory fallback for function `_has_locator` defined at `src/roadmap_tracks/scholarship.py:307`. |
-| 312 | `function` | `_locator_kind` | inventory fallback | Inventory fallback for function `_locator_kind` defined at `src/roadmap_tracks/scholarship.py:312`. |
-| 325 | `function` | `_scope_guarded` | inventory fallback | Inventory fallback for function `_scope_guarded` defined at `src/roadmap_tracks/scholarship.py:325`. |
-| 331 | `function` | `_row_key` | inventory fallback | Inventory fallback for function `_row_key` defined at `src/roadmap_tracks/scholarship.py:331`. |
-| 335 | `function` | `build_scholarship_source_matrix` | docstring | Build the literature-to-method traceability matrix. |
-| 423 | `function` | `write_scholarship_source_matrix` | docstring | Write the source-backed scholarship matrix. |
-| 431 | `function` | `validate_scholarship_source_matrix` | docstring | Validate the saved scholarship-source matrix against its row evidence. |
+| 250 | `function` | `_bib_entries` | inventory fallback | Inventory fallback for function `_bib_entries` defined at `src/roadmap_tracks/scholarship.py:250`. |
+| 259 | `function` | `_citation_present` | inventory fallback | Inventory fallback for function `_citation_present` defined at `src/roadmap_tracks/scholarship.py:259`. |
+| 263 | `function` | `_section_id_from_path` | inventory fallback | Inventory fallback for function `_section_id_from_path` defined at `src/roadmap_tracks/scholarship.py:263`. |
+| 272 | `function` | `_manuscript_section_files` | docstring | Read every manuscript section markdown file once: ``(section_id, text)`` pairs. |
+| 292 | `function` | `_citation_sections` | inventory fallback | Inventory fallback for function `_citation_sections` defined at `src/roadmap_tracks/scholarship.py:292`. |
+| 298 | `function` | `_registry_tracks` | inventory fallback | Inventory fallback for function `_registry_tracks` defined at `src/roadmap_tracks/scholarship.py:298`. |
+| 303 | `function` | `_manifest_sections` | inventory fallback | Inventory fallback for function `_manifest_sections` defined at `src/roadmap_tracks/scholarship.py:303`. |
+| 308 | `function` | `_has_locator` | inventory fallback | Inventory fallback for function `_has_locator` defined at `src/roadmap_tracks/scholarship.py:308`. |
+| 313 | `function` | `_locator_kind` | inventory fallback | Inventory fallback for function `_locator_kind` defined at `src/roadmap_tracks/scholarship.py:313`. |
+| 326 | `function` | `_scope_guarded` | inventory fallback | Inventory fallback for function `_scope_guarded` defined at `src/roadmap_tracks/scholarship.py:326`. |
+| 332 | `function` | `_row_key` | inventory fallback | Inventory fallback for function `_row_key` defined at `src/roadmap_tracks/scholarship.py:332`. |
+| 336 | `function` | `build_scholarship_source_matrix` | docstring | Build the literature-to-method traceability matrix. |
+| 424 | `function` | `write_scholarship_source_matrix` | docstring | Write the source-backed scholarship matrix. |
+| 432 | `function` | `validate_scholarship_source_matrix` | docstring | Validate the saved scholarship-source matrix against its row evidence. |
 
 ## `src/roadmap_tracks/security.py`
 
@@ -893,9 +908,9 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 21 | `function` | `build_artifact_provenance` | docstring | Build canonical artifact, field-provenance, and bundle provenance rows. |
-| 89 | `function` | `_artifact_bundles` | inventory fallback | Inventory fallback for function `_artifact_bundles` defined at `src/roadmap_tracks/sheaf_tracks_builders_provenance.py:89`. |
-| 181 | `function` | `build_replay_matrix` | docstring | Build replay matrix. |
+| 22 | `function` | `build_artifact_provenance` | docstring | Build canonical artifact, field-provenance, and bundle provenance rows. |
+| 90 | `function` | `_artifact_bundles` | inventory fallback | Inventory fallback for function `_artifact_bundles` defined at `src/roadmap_tracks/sheaf_tracks_builders_provenance.py:90`. |
+| 182 | `function` | `build_replay_matrix` | docstring | Build replay matrix. |
 
 ## `src/roadmap_tracks/sheaf_tracks_builders_release.py`
 
@@ -937,20 +952,20 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 21 | `function` | `_load_structured` | inventory fallback | Inventory fallback for function `_load_structured` defined at `src/roadmap_tracks/sheaf_tracks_io.py:21`. |
-| 30 | `function` | `_bridge_reference_section_status` | inventory fallback | Inventory fallback for function `_bridge_reference_section_status` defined at `src/roadmap_tracks/sheaf_tracks_io.py:30`. |
-| 40 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/roadmap_tracks/sheaf_tracks_io.py:40`. |
-| 50 | `function` | `_analysis_scripts` | inventory fallback | Inventory fallback for function `_analysis_scripts` defined at `src/roadmap_tracks/sheaf_tracks_io.py:50`. |
-| 55 | `function` | `_registry_tracks` | inventory fallback | Inventory fallback for function `_registry_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:55`. |
-| 61 | `function` | `_manifest_sections` | inventory fallback | Inventory fallback for function `_manifest_sections` defined at `src/roadmap_tracks/sheaf_tracks_io.py:61`. |
-| 67 | `function` | `_bound_tracks` | inventory fallback | Inventory fallback for function `_bound_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:67`. |
-| 79 | `function` | `_pipeline_tracks` | inventory fallback | Inventory fallback for function `_pipeline_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:79`. |
-| 85 | `function` | `_claim_records` | inventory fallback | Inventory fallback for function `_claim_records` defined at `src/roadmap_tracks/sheaf_tracks_io.py:85`. |
-| 91 | `function` | `_claim_ids_by_path` | inventory fallback | Inventory fallback for function `_claim_ids_by_path` defined at `src/roadmap_tracks/sheaf_tracks_io.py:91`. |
-| 101 | `function` | `_claim_ids_by_track` | inventory fallback | Inventory fallback for function `_claim_ids_by_track` defined at `src/roadmap_tracks/sheaf_tracks_io.py:101`. |
-| 110 | `function` | `_artifact_maps` | inventory fallback | Inventory fallback for function `_artifact_maps` defined at `src/roadmap_tracks/sheaf_tracks_io.py:110`. |
-| 116 | `function` | `_deterministic_seed` | inventory fallback | Inventory fallback for function `_deterministic_seed` defined at `src/roadmap_tracks/sheaf_tracks_io.py:116`. |
-| 121 | `function` | `_config_digest` | inventory fallback | Inventory fallback for function `_config_digest` defined at `src/roadmap_tracks/sheaf_tracks_io.py:121`. |
+| 22 | `function` | `_load_structured` | inventory fallback | Inventory fallback for function `_load_structured` defined at `src/roadmap_tracks/sheaf_tracks_io.py:22`. |
+| 31 | `function` | `_bridge_reference_section_status` | inventory fallback | Inventory fallback for function `_bridge_reference_section_status` defined at `src/roadmap_tracks/sheaf_tracks_io.py:31`. |
+| 41 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/roadmap_tracks/sheaf_tracks_io.py:41`. |
+| 51 | `function` | `_analysis_scripts` | inventory fallback | Inventory fallback for function `_analysis_scripts` defined at `src/roadmap_tracks/sheaf_tracks_io.py:51`. |
+| 56 | `function` | `_registry_tracks` | inventory fallback | Inventory fallback for function `_registry_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:56`. |
+| 62 | `function` | `_manifest_sections` | inventory fallback | Inventory fallback for function `_manifest_sections` defined at `src/roadmap_tracks/sheaf_tracks_io.py:62`. |
+| 68 | `function` | `_bound_tracks` | inventory fallback | Inventory fallback for function `_bound_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:68`. |
+| 80 | `function` | `_pipeline_tracks` | inventory fallback | Inventory fallback for function `_pipeline_tracks` defined at `src/roadmap_tracks/sheaf_tracks_io.py:80`. |
+| 86 | `function` | `_claim_records` | inventory fallback | Inventory fallback for function `_claim_records` defined at `src/roadmap_tracks/sheaf_tracks_io.py:86`. |
+| 92 | `function` | `_claim_ids_by_path` | inventory fallback | Inventory fallback for function `_claim_ids_by_path` defined at `src/roadmap_tracks/sheaf_tracks_io.py:92`. |
+| 102 | `function` | `_claim_ids_by_track` | inventory fallback | Inventory fallback for function `_claim_ids_by_track` defined at `src/roadmap_tracks/sheaf_tracks_io.py:102`. |
+| 111 | `function` | `_artifact_maps` | inventory fallback | Inventory fallback for function `_artifact_maps` defined at `src/roadmap_tracks/sheaf_tracks_io.py:111`. |
+| 117 | `function` | `_deterministic_seed` | inventory fallback | Inventory fallback for function `_deterministic_seed` defined at `src/roadmap_tracks/sheaf_tracks_io.py:117`. |
+| 122 | `function` | `_config_digest` | inventory fallback | Inventory fallback for function `_config_digest` defined at `src/roadmap_tracks/sheaf_tracks_io.py:122`. |
 
 ## `src/roadmap_tracks/sheaf_tracks_registry.py`
 
@@ -1032,23 +1047,23 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 50 | `function` | `_word_count` | inventory fallback | Inventory fallback for function `_word_count` defined at `src/roadmap_tracks/visualization_audit.py:50`. |
-| 54 | `function` | `_image_metrics` | inventory fallback | Inventory fallback for function `_image_metrics` defined at `src/roadmap_tracks/visualization_audit.py:54`. |
-| 69 | `function` | `_statistical_sources` | inventory fallback | Inventory fallback for function `_statistical_sources` defined at `src/roadmap_tracks/visualization_audit.py:69`. |
-| 74 | `function` | `_all_sources_present` | inventory fallback | Inventory fallback for function `_all_sources_present` defined at `src/roadmap_tracks/visualization_audit.py:74`. |
-| 78 | `function` | `_figure_section_bindings` | inventory fallback | Inventory fallback for function `_figure_section_bindings` defined at `src/roadmap_tracks/visualization_audit.py:78`. |
-| 91 | `function` | `_section_id_from_path` | inventory fallback | Inventory fallback for function `_section_id_from_path` defined at `src/roadmap_tracks/visualization_audit.py:91`. |
-| 101 | `function` | `_imrad_section_files` | docstring | Read every IMRaD manuscript markdown file once: ``(section_id, text)`` pairs. |
-| 122 | `function` | `_figure_reference_sections` | inventory fallback | Inventory fallback for function `_figure_reference_sections` defined at `src/roadmap_tracks/visualization_audit.py:122`. |
-| 129 | `function` | `_manifest_section_tracks` | inventory fallback | Inventory fallback for function `_manifest_section_tracks` defined at `src/roadmap_tracks/visualization_audit.py:129`. |
-| 142 | `function` | `_reference_section_status` | inventory fallback | Inventory fallback for function `_reference_section_status` defined at `src/roadmap_tracks/visualization_audit.py:142`. |
-| 152 | `function` | `_figure_evidence_rows` | docstring | Derive live figure evidence rows from registry, source maps, hashes, and renders. |
-| 240 | `function` | `build_visualization_quality_audit` | docstring | Build figure accessibility, source, hash, and render-readiness rows. |
-| 286 | `function` | `write_visualization_quality_audit` | docstring | Write the deterministic visualization-quality audit report. |
-| 297 | `function` | `build_statistical_visualization_bridge` | docstring | Build the crosswalk from statistical figure rows to scholarship and sheaf bindings. |
-| 397 | `function` | `write_statistical_visualization_bridge` | docstring | Write the statistical-visualization scholarship/sheaf crosswalk. |
-| 408 | `function` | `validate_visualization_quality_audit` | docstring | Validate the saved visualization-quality audit against its row evidence. |
-| 581 | `function` | `validate_statistical_visualization_bridge` | docstring | Validate the saved statistical visualization crosswalk against row evidence. |
+| 51 | `function` | `_word_count` | inventory fallback | Inventory fallback for function `_word_count` defined at `src/roadmap_tracks/visualization_audit.py:51`. |
+| 55 | `function` | `_image_metrics` | inventory fallback | Inventory fallback for function `_image_metrics` defined at `src/roadmap_tracks/visualization_audit.py:55`. |
+| 70 | `function` | `_statistical_sources` | inventory fallback | Inventory fallback for function `_statistical_sources` defined at `src/roadmap_tracks/visualization_audit.py:70`. |
+| 75 | `function` | `_all_sources_present` | inventory fallback | Inventory fallback for function `_all_sources_present` defined at `src/roadmap_tracks/visualization_audit.py:75`. |
+| 79 | `function` | `_figure_section_bindings` | inventory fallback | Inventory fallback for function `_figure_section_bindings` defined at `src/roadmap_tracks/visualization_audit.py:79`. |
+| 92 | `function` | `_section_id_from_path` | inventory fallback | Inventory fallback for function `_section_id_from_path` defined at `src/roadmap_tracks/visualization_audit.py:92`. |
+| 102 | `function` | `_imrad_section_files` | docstring | Read every IMRaD manuscript markdown file once: ``(section_id, text)`` pairs. |
+| 123 | `function` | `_figure_reference_sections` | inventory fallback | Inventory fallback for function `_figure_reference_sections` defined at `src/roadmap_tracks/visualization_audit.py:123`. |
+| 130 | `function` | `_manifest_section_tracks` | inventory fallback | Inventory fallback for function `_manifest_section_tracks` defined at `src/roadmap_tracks/visualization_audit.py:130`. |
+| 143 | `function` | `_reference_section_status` | inventory fallback | Inventory fallback for function `_reference_section_status` defined at `src/roadmap_tracks/visualization_audit.py:143`. |
+| 153 | `function` | `_figure_evidence_rows` | docstring | Derive live figure evidence rows from registry, source maps, hashes, and renders. |
+| 241 | `function` | `build_visualization_quality_audit` | docstring | Build figure accessibility, source, hash, and render-readiness rows. |
+| 287 | `function` | `write_visualization_quality_audit` | docstring | Write the deterministic visualization-quality audit report. |
+| 298 | `function` | `build_statistical_visualization_bridge` | docstring | Build the crosswalk from statistical figure rows to scholarship and sheaf bindings. |
+| 398 | `function` | `write_statistical_visualization_bridge` | docstring | Write the statistical-visualization scholarship/sheaf crosswalk. |
+| 409 | `function` | `validate_visualization_quality_audit` | docstring | Validate the saved visualization-quality audit against its row evidence. |
+| 582 | `function` | `validate_statistical_visualization_bridge` | docstring | Validate the saved statistical visualization crosswalk against row evidence. |
 
 ## `src/roadmap_tracks/visualization_contract.py`
 
@@ -1277,23 +1292,23 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 73 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/validation_spine/artifacts.py:73`. |
-| 84 | `function` | `_file_fingerprint` | inventory fallback | Inventory fallback for function `_file_fingerprint` defined at `src/validation_spine/artifacts.py:84`. |
-| 97 | `function` | `_configured_analysis_scripts` | inventory fallback | Inventory fallback for function `_configured_analysis_scripts` defined at `src/validation_spine/artifacts.py:97`. |
-| 103 | `function` | `_config_digest` | inventory fallback | Inventory fallback for function `_config_digest` defined at `src/validation_spine/artifacts.py:103`. |
-| 115 | `function` | `_deterministic_seed` | inventory fallback | Inventory fallback for function `_deterministic_seed` defined at `src/validation_spine/artifacts.py:115`. |
-| 122 | `function` | `_artifact_record` | inventory fallback | Inventory fallback for function `_artifact_record` defined at `src/validation_spine/artifacts.py:122`. |
-| 156 | `function` | `_config_record` | inventory fallback | Inventory fallback for function `_config_record` defined at `src/validation_spine/artifacts.py:156`. |
-| 166 | `function` | `build_artifact_provenance` | docstring | Build deterministic artifact lineage and hash records. |
-| 203 | `function` | `_same_json` | inventory fallback | Inventory fallback for function `_same_json` defined at `src/validation_spine/artifacts.py:203`. |
-| 209 | `function` | `_copy_replay_inputs` | inventory fallback | Inventory fallback for function `_copy_replay_inputs` defined at `src/validation_spine/artifacts.py:209`. |
-| 218 | `function` | `build_reproducibility_replay` | docstring | Replay deterministic toy producers in a temporary tree and compare outputs. |
-| 295 | `function` | `build_counterexample_matrix` | docstring | Document expected-failure fixtures that keep the gates falsifiable. |
-| 396 | `function` | `write_validation_spine_artifacts` | docstring | Write provenance, replay, and counterexample artifacts. |
-| 423 | `function` | `validate_artifact_provenance` | docstring | Validate artifact provenance. |
-| 479 | `function` | `validate_reproducibility_replay` | docstring | Validate reproducibility replay. |
-| 531 | `function` | `validate_counterexample_matrix` | docstring | Validate counterexample matrix. |
-| 560 | `function` | `validate_validation_spine` | docstring | Return all validation-spine artifact issues. |
+| 74 | `function` | `_sha256` | inventory fallback | Inventory fallback for function `_sha256` defined at `src/validation_spine/artifacts.py:74`. |
+| 85 | `function` | `_file_fingerprint` | inventory fallback | Inventory fallback for function `_file_fingerprint` defined at `src/validation_spine/artifacts.py:85`. |
+| 98 | `function` | `_configured_analysis_scripts` | inventory fallback | Inventory fallback for function `_configured_analysis_scripts` defined at `src/validation_spine/artifacts.py:98`. |
+| 104 | `function` | `_config_digest` | inventory fallback | Inventory fallback for function `_config_digest` defined at `src/validation_spine/artifacts.py:104`. |
+| 116 | `function` | `_deterministic_seed` | inventory fallback | Inventory fallback for function `_deterministic_seed` defined at `src/validation_spine/artifacts.py:116`. |
+| 123 | `function` | `_artifact_record` | inventory fallback | Inventory fallback for function `_artifact_record` defined at `src/validation_spine/artifacts.py:123`. |
+| 157 | `function` | `_config_record` | inventory fallback | Inventory fallback for function `_config_record` defined at `src/validation_spine/artifacts.py:157`. |
+| 167 | `function` | `build_artifact_provenance` | docstring | Build deterministic artifact lineage and hash records. |
+| 204 | `function` | `_same_json` | inventory fallback | Inventory fallback for function `_same_json` defined at `src/validation_spine/artifacts.py:204`. |
+| 210 | `function` | `_copy_replay_inputs` | inventory fallback | Inventory fallback for function `_copy_replay_inputs` defined at `src/validation_spine/artifacts.py:210`. |
+| 219 | `function` | `build_reproducibility_replay` | docstring | Replay deterministic toy producers in a temporary tree and compare outputs. |
+| 296 | `function` | `build_counterexample_matrix` | docstring | Document expected-failure fixtures that keep the gates falsifiable. |
+| 397 | `function` | `write_validation_spine_artifacts` | docstring | Write provenance, replay, and counterexample artifacts. |
+| 424 | `function` | `validate_artifact_provenance` | docstring | Validate artifact provenance. |
+| 480 | `function` | `validate_reproducibility_replay` | docstring | Validate reproducibility replay. |
+| 532 | `function` | `validate_counterexample_matrix` | docstring | Validate counterexample matrix. |
+| 561 | `function` | `validate_validation_spine` | docstring | Return all validation-spine artifact issues. |
 
 ## `src/visualizations/animation.py`
 
@@ -1387,18 +1402,18 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 36 | `function` | `_load_invariant_blocks` | inventory fallback | Inventory fallback for function `_load_invariant_blocks` defined at `src/visualizations/figures_diagrams.py:36`. |
-| 49 | `function` | `figure_invariant_dashboard` | docstring | Process figure invariant dashboard. |
-| 96 | `function` | `figure_tmaze_schematic` | docstring | Process figure tmaze schematic. |
-| 163 | `function` | `_load_pipeline_track_labels` | inventory fallback | Inventory fallback for function `_load_pipeline_track_labels` defined at `src/visualizations/figures_diagrams.py:163`. |
-| 170 | `function` | `_load_sheaf_track_labels` | inventory fallback | Inventory fallback for function `_load_sheaf_track_labels` defined at `src/visualizations/figures_diagrams.py:170`. |
-| 178 | `function` | `figure_multi_track_architecture` | docstring | Process figure multi track architecture. |
-| 190 | `function` | `figure_multi_track_architecture.chunks` | docstring | Process chunks. |
-| 194 | `function` | `figure_multi_track_architecture.draw_group_column` | docstring | Process draw group column. |
-| 252 | `function` | `figure_track_lane_promotion_map` | docstring | Render the pipeline-track promotion obligations and sheaf-lane bindings. |
-| 360 | `function` | `figure_artifact_contract_map` | docstring | Render artifact-level producer, validator, freshness, and copy-parity obligations. |
-| 459 | `function` | `figure_lean_boundary_status` | docstring | Process figure lean boundary status. |
-| 496 | `function` | `figure_gnn_ontology_concordance` | docstring | Process figure gnn ontology concordance. |
+| 37 | `function` | `_load_invariant_blocks` | inventory fallback | Inventory fallback for function `_load_invariant_blocks` defined at `src/visualizations/figures_diagrams.py:37`. |
+| 50 | `function` | `figure_invariant_dashboard` | docstring | Process figure invariant dashboard. |
+| 97 | `function` | `figure_tmaze_schematic` | docstring | Process figure tmaze schematic. |
+| 164 | `function` | `_load_pipeline_track_labels` | inventory fallback | Inventory fallback for function `_load_pipeline_track_labels` defined at `src/visualizations/figures_diagrams.py:164`. |
+| 171 | `function` | `_load_sheaf_track_labels` | inventory fallback | Inventory fallback for function `_load_sheaf_track_labels` defined at `src/visualizations/figures_diagrams.py:171`. |
+| 179 | `function` | `figure_multi_track_architecture` | docstring | Process figure multi track architecture. |
+| 191 | `function` | `figure_multi_track_architecture.chunks` | docstring | Process chunks. |
+| 195 | `function` | `figure_multi_track_architecture.draw_group_column` | docstring | Process draw group column. |
+| 253 | `function` | `figure_track_lane_promotion_map` | docstring | Render the pipeline-track promotion obligations and sheaf-lane bindings. |
+| 361 | `function` | `figure_artifact_contract_map` | docstring | Render artifact-level producer, validator, freshness, and copy-parity obligations. |
+| 460 | `function` | `figure_lean_boundary_status` | docstring | Process figure lean boundary status. |
+| 497 | `function` | `figure_gnn_ontology_concordance` | docstring | Process figure gnn ontology concordance. |
 
 ## `src/visualizations/figures_semantic.py`
 
@@ -1414,22 +1429,22 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 32 | `function` | `_figure_inputs` | inventory fallback | Inventory fallback for function `_figure_inputs` defined at `src/visualizations/figures_sheaf.py:32`. |
-| 41 | `function` | `_has_explicit_panel_tracks` | inventory fallback | Inventory fallback for function `_has_explicit_panel_tracks` defined at `src/visualizations/figures_sheaf.py:41`. |
-| 53 | `function` | `_layers_output_is_fresh` | inventory fallback | Inventory fallback for function `_layers_output_is_fresh` defined at `src/visualizations/figures_sheaf.py:53`. |
-| 74 | `function` | `figure_sheaf_layers_overview` | docstring | Process figure sheaf layers overview. |
-| 118 | `function` | `figure_sheaf_coverage_heatmap` | docstring | Render B/W/G sheaf coverage matrix with IMRAD row grouping. |
+| 33 | `function` | `_figure_inputs` | inventory fallback | Inventory fallback for function `_figure_inputs` defined at `src/visualizations/figures_sheaf.py:33`. |
+| 42 | `function` | `_has_explicit_panel_tracks` | inventory fallback | Inventory fallback for function `_has_explicit_panel_tracks` defined at `src/visualizations/figures_sheaf.py:42`. |
+| 54 | `function` | `_layers_output_is_fresh` | inventory fallback | Inventory fallback for function `_layers_output_is_fresh` defined at `src/visualizations/figures_sheaf.py:54`. |
+| 75 | `function` | `figure_sheaf_layers_overview` | docstring | Process figure sheaf layers overview. |
+| 119 | `function` | `figure_sheaf_coverage_heatmap` | docstring | Render B/W/G sheaf coverage matrix with IMRAD row grouping. |
 
 ## `src/visualizations/figures_sheaf_draw.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 15 | `function` | `_imrad_group_label` | inventory fallback | Inventory fallback for function `_imrad_group_label` defined at `src/visualizations/figures_sheaf_draw.py:15`. |
-| 19 | `function` | `_wrap_label` | inventory fallback | Inventory fallback for function `_wrap_label` defined at `src/visualizations/figures_sheaf_draw.py:19`. |
-| 23 | `function` | `_draw_imrad_group_labels` | docstring | Annotate IMRAD block names on the left margin of the heatmap. |
-| 60 | `function` | `draw_coverage_heatmap` | docstring | Process draw coverage heatmap. |
-| 140 | `function` | `draw_track_layers_panel` | docstring | Process draw track layers panel. |
-| 203 | `function` | `layers_overview_figure_height` | docstring | Figure height (inches) for the two-panel sheaf layers overview. |
+| 16 | `function` | `_imrad_group_label` | inventory fallback | Inventory fallback for function `_imrad_group_label` defined at `src/visualizations/figures_sheaf_draw.py:16`. |
+| 20 | `function` | `_wrap_label` | inventory fallback | Inventory fallback for function `_wrap_label` defined at `src/visualizations/figures_sheaf_draw.py:20`. |
+| 24 | `function` | `_draw_imrad_group_labels` | docstring | Annotate IMRAD block names on the left margin of the heatmap. |
+| 61 | `function` | `draw_coverage_heatmap` | docstring | Process draw coverage heatmap. |
+| 141 | `function` | `draw_track_layers_panel` | docstring | Process draw track layers panel. |
+| 204 | `function` | `layers_overview_figure_height` | docstring | Figure height (inches) for the two-panel sheaf layers overview. |
 
 ## `src/visualizations/figures_sheaf_payload.py`
 
@@ -1456,6 +1471,14 @@ Total documented definitions: 896
 | 36 | `function` | `_declaration_block` | docstring | Return the declaration body from ``start`` until the next top-level def/theorem. |
 | 45 | `function` | `_scan_lean_file` | inventory fallback | Inventory fallback for function `_scan_lean_file` defined at `src/visualizations/lean_boundary.py:45`. |
 | 58 | `function` | `load_lean_boundary_rows` | docstring | Load lean boundary rows from a file. |
+
+## `src/yaml_io.py`
+
+| line | kind | name | documentation source | summary |
+| ---: | --- | --- | --- | --- |
+| 14 | `function` | `_parse_yaml_cached` | docstring | Parse a YAML file, memoized on (path, mtime, size). |
+| 25 | `function` | `load_yaml` | docstring | Load a YAML mapping from ``path``; return ``{}`` when missing or invalid. |
+| 39 | `function` | `read_yaml` | docstring | Alias for :func:`load_yaml`. |
 
 ## `scripts/check_documentation_contract.py`
 
@@ -1519,6 +1542,12 @@ Total documented definitions: 896
 | ---: | --- | --- | --- | --- |
 | 15 | `function` | `main` | docstring | CLI entry point. |
 
+## `scripts/inject_variables.py`
+
+| line | kind | name | documentation source | summary |
+| ---: | --- | --- | --- | --- |
+| 11 | `function` | `main` | docstring | CLI entry point. |
+
 ## `scripts/render_animation.py`
 
 | line | kind | name | documentation source | summary |
@@ -1530,7 +1559,7 @@ Total documented definitions: 896
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 36 | `function` | `main` | docstring | CLI entry point. |
+| 37 | `function` | `main` | docstring | CLI entry point. |
 
 ## `scripts/run_analytical_sweep.py`
 
