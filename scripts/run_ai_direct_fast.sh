@@ -2,24 +2,25 @@
 # Usage: uv run bash scripts/run_ai_direct_fast.sh
 #
 # Fast local development loop for template_active_inference.
-# Runs only the test_*_direct.py family (251 tests) — these never trigger
+# Runs only the test_*_direct.py family — these never trigger
 # the expensive gate-artifact prewarm (the full research pipeline).
 # Covers all promoted artifact builders, helpers, and edge cases.
-# The full suite (777 tests) is for CI/release.
+# The full suite is for CI/release.
 #
-# Typical wall time: ~5 min (direct tests, isolated tree copies).
-# Full suite: ~10-15 min (includes gate prewarm pipeline).
+# Typical wall time: several minutes (direct tests, isolated tree copies).
+# Full suite: longer (includes gate prewarm pipeline).
 
 set -euo pipefail
 
-cd "$(git rev-parse --show-toplevel)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$PROJECT_ROOT"
 
 UV="uv"
-PYTEST_AI="projects/templates/template_active_inference/tests"
+PYTEST_AI="tests"
 
 echo "=== template_active_inference: fast direct-only run ==="
 echo "Gate prewarm: NOT triggered (test_*_direct.py override)"
-echo "251 tests expected (~5 min)"
 echo ""
 
 "$UV" run pytest "$PYTEST_AI" \

@@ -1,7 +1,7 @@
 # LaTeX Preamble
 
 The fenced `latex` block below is extracted by the renderer
-(`infrastructure/rendering/_pdf_latex_helpers.py::extract_preamble`) and injected
+(`src/manuscript/render_helpers.py::extract_preamble`) and injected
 before `\begin{document}`. Keep it to package loads and macro definitions only.
 
 **Typography is config-driven.** Page margins live in

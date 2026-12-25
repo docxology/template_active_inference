@@ -8,6 +8,7 @@ from pathlib import Path
 
 from gates.documentation_contract import (
     check_documentation_contract,
+    check_documented_command_paths,
     check_historical_test_evidence,
     check_hydrated_output_links,
     check_markdown_links,
@@ -130,6 +131,30 @@ def test_documentation_contract_rejects_stale_root_shaped_project_commands(tmp_p
     issues = check_project_local_commands(tmp_path)
 
     assert [issue.code for issue in issues] == ["root-directory-uv-run"]
+
+
+def test_documentation_contract_rejects_unresolved_fenced_command_paths(tmp_path: Path) -> None:
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    (scripts / "compose_manuscript.py").write_text("", encoding="utf-8")
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    doc = manuscript / "AGENTS.md"
+
+    doc.write_text("```bash\nuv run python ../scripts/compose_manuscript.py\n```\n", encoding="utf-8")
+    issues = check_documented_command_paths(tmp_path)
+    assert [(issue.code, issue.target) for issue in issues] == [
+        ("documented-command-path-missing", "../scripts/compose_manuscript.py")
+    ]
+
+    doc.write_text("```bash\nuv run python scripts/compose_manuscript.py\n```\n", encoding="utf-8")
+    assert check_documented_command_paths(tmp_path) == []
+
+    doc.write_text(
+        "From the template repository root:\n\n```bash\nuv run python projects/templates/template_active_inference/scripts/compose_manuscript.py\n```\n",
+        encoding="utf-8",
+    )
+    assert check_documented_command_paths(tmp_path) == []
 
 
 def test_documentation_contract_requires_labeled_historical_counts(tmp_path: Path) -> None:
