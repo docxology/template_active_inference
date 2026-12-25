@@ -27,6 +27,29 @@ jobs:
       - name: Install locked development environment
         run: uv sync --locked --extra dev
 
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Validate pinned Lean gate
+        run: |
+          uv run python - <<'PY'
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("src").resolve()))
+          from gates.lean import build_lean, lean_axioms_clean
+
+          code, message = build_lean(Path("."))
+          print(message)
+          if code != 0:
+              raise SystemExit(code)
+          ok, message = lean_axioms_clean(Path("."))
+          print(message)
+          raise SystemExit(0 if ok else 1)
+          PY
+
       - name: Validate sheaf composition
         run: uv run python scripts/compose_manuscript.py --validate-only --strict
 

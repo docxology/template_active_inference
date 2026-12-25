@@ -5,7 +5,7 @@ wall-time cost. Use the fast dev loop to skip it entirely:
 
     uv run bash scripts/run_ai_direct_fast.sh
 
-That runs only the test_*_direct.py family (105+ tests, ~25-40s).
+That runs only the test_*_direct.py family (no gate prewarm, no pinned counts).
 The full release profile keeps the real-tree artifact and publication gates
 explicitly marked as slow; it remains the lane to run before release.
 """

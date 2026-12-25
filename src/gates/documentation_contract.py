@@ -35,6 +35,13 @@ FORWARD_EVIDENCE_COMMAND = "uv run pytest tests/ --cov=src --cov-fail-under=90"
 FORWARD_EVIDENCE_POINTER = "COUNTS.md"
 FORWARD_EVIDENCE_SEAL = "not pinned here"
 LEGACY_EVIDENCE_RE = re.compile(r"(153-test|92\.03%|348 tests|364 tests|90\.70%)")
+FENCED_CODE_RE = re.compile(r"(?ms)^[ \t]*```[^\n]*\n(.*?)^[ \t]*```[ \t]*$")
+MONOREPO_CONTEXT_RE = re.compile(
+    r"template repository root|canonical monorepo root|public monorepo|template-root|monorepo root"
+    r"|--project templates/|projects/templates/",
+    re.IGNORECASE,
+)
+PROJECT_DIR_NAMES = frozenset({"tests", "scripts", "src", "docs", "lean"})
 FORBIDDEN_COMMAND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "root-directory-uv-run",
@@ -304,6 +311,103 @@ def check_project_local_commands(project_root: Path) -> list[DocumentationIssue]
     return issues
 
 
+def _command_arguments(line: str) -> str | None:
+    """Return the arguments after a documented Python/pytest/bash command."""
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
+        return None
+    if stripped.startswith("uv run "):
+        tokens = stripped.split()
+        index = 2
+        while index < len(tokens) and tokens[index].startswith("-"):
+            if tokens[index] in {"--extra", "--with", "--group", "--directory", "--python"}:
+                index += 2
+            else:
+                index += 1
+        if index >= len(tokens) or tokens[index] not in {"python", "pytest", "bash"}:
+            return None
+        return " ".join(tokens[index + 1 :])
+    for prefix in (".venv/bin/python ", "python ", "python3 "):
+        if stripped.startswith(prefix):
+            return stripped[len(prefix) :]
+    return None
+
+
+def _first_command_path(arguments: str) -> str | None:
+    """Return the first path-like argument, skipping flags and module selectors."""
+    tokens = arguments.split()
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token == "-c":
+            return None
+        if token == "-m":
+            index += 2
+            continue
+        if token.startswith("-"):
+            index += 1
+            continue
+        return token.strip("'\"").split("::", 1)[0].rstrip(",;")
+    return None
+
+
+def _looks_like_project_path(token: str) -> bool:
+    if not token or token.startswith("-") or token.endswith("\\") or re.match(r"^[a-z][a-z0-9+.-]*:", token):
+        return False
+    if any(character in token for character in "$<>*{}"):
+        return False
+    return "/" in token or token in PROJECT_DIR_NAMES
+
+
+def _resolves_within(candidate: Path, root: Path) -> bool:
+    try:
+        candidate.resolve().relative_to(root)
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def check_documented_command_paths(project_root: Path) -> list[DocumentationIssue]:
+    """Reject fenced command paths that resolve to missing project files."""
+    root = Path(project_root).resolve()
+    issues: list[DocumentationIssue] = []
+    for path in _iter_files(root, extensions={".md"}, skip_parts={*SKIP_PARTS, "output"}):
+        text = _read_text_if_present(path)
+        if text is None:
+            continue
+        rel = path.relative_to(root).as_posix()
+        previous_end = 0
+        for fence in FENCED_CODE_RE.finditer(text):
+            body = fence.group(1)
+            prefix = text[max(previous_end, fence.start() - 300) : fence.start()]
+            paragraphs = [paragraph.strip() for paragraph in re.split(r"\n\s*\n", prefix) if paragraph.strip()]
+            context = paragraphs[-1] if paragraphs else ""
+            previous_end = fence.end()
+            if MONOREPO_CONTEXT_RE.search(context) or MONOREPO_CONTEXT_RE.search(body):
+                continue
+            for line_offset, line in enumerate(body.splitlines()):
+                arguments = _command_arguments(line)
+                if arguments is None:
+                    continue
+                token = _first_command_path(arguments)
+                if token is None or not _looks_like_project_path(token):
+                    continue
+                candidates = [root / token]
+                if path.parent != root:
+                    candidates.append(path.parent / token)
+                if any(_resolves_within(candidate, root) and candidate.exists() for candidate in candidates):
+                    continue
+                issues.append(
+                    DocumentationIssue(
+                        code="documented-command-path-missing",
+                        path=f"{rel}:{_line_number(text, fence.start(1)) + line_offset}",
+                        message="documented command path does not resolve from the repository root or document directory",
+                        target=token,
+                    )
+                )
+    return issues
+
+
 def _paragraphs(text: str) -> list[str]:
     return [paragraph.strip() for paragraph in re.split(r"\n\s*\n", text) if paragraph.strip()]
 
@@ -449,6 +553,7 @@ def check_documentation_contract(project_root: Path) -> list[DocumentationIssue]
         check_hydrated_output_links,
         check_readme_agents_pairs,
         check_project_local_commands,
+        check_documented_command_paths,
         check_historical_test_evidence,
         check_reference_signposts,
     ):
