@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
 
       - name: Install uv and Python 3.14
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
           enable-cache: true
@@ -28,8 +28,16 @@ jobs:
         run: uv sync --locked --extra dev
 
       - name: Install pinned Lean toolchain
+        env:
+          ELAN_INSTALLER_COMMIT: 36ddaff586712bd1b667caf5ee2a55137eb5a89a # leanprover/elan v4.5.0
+          ELAN_INSTALLER_SHA256: a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53
+          LEAN_TOOLCHAIN: leanprover/lean4:v4.35.0 # keep in sync with lean/lean-toolchain
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          test "$(tr -d '[:space:]' < lean/lean-toolchain)" = "$LEAN_TOOLCHAIN"
+          curl -sSfL -o "$RUNNER_TEMP/elan-init.sh" \
+            "https://raw.githubusercontent.com/leanprover/elan/${ELAN_INSTALLER_COMMIT}/elan-init.sh"
+          echo "${ELAN_INSTALLER_SHA256}  ${RUNNER_TEMP}/elan-init.sh" | sha256sum -c -
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain "$LEAN_TOOLCHAIN"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Validate pinned Lean gate

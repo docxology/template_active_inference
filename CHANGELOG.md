@@ -6,6 +6,10 @@ All notable changes to `template_active_inference` are documented here. The form
 
 ## [Unreleased]
 
+### Security
+
+- Pin `actions/checkout` and `astral-sh/setup-uv` to commit SHAs, pin the elan installer to leanprover/elan v4.5.0 with SHA-256 verification, assert `lean/lean-toolchain` matches the installed Lean toolchain, and add Dependabot for GitHub Actions.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
