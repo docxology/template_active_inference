@@ -20,3 +20,5 @@ __all__ = [
     "write_invariants_report",
     "write_parameter_sweep",
 ]
+
+__version__ = "0.4.0"

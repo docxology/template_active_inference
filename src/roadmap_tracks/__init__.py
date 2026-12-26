@@ -61,3 +61,5 @@ __all__ = [
     "write_toy_sweep_artifacts",
     "write_visualization_quality_audit",
 ]
+
+__version__ = "0.4.0"

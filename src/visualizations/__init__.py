@@ -13,3 +13,5 @@ __all__ = [
     "generate_all_figures",
     "run_figure",
 ]
+
+__version__ = "0.4.0"
