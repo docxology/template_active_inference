@@ -1,4 +1,4 @@
-# Verification — compliance-template_active_inference
+# Verification — template_active_inference
 
 Run these checks from a clean checkout:
 

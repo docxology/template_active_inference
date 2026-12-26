@@ -7,7 +7,7 @@
     "all_copied_outputs_match": false,
     "all_copied_outputs_match_or_deferred": true,
     "all_required_sources_present": true,
-    "copied_root": "output/templates/compliance-template_active_inference",
+    "copied_root": "output/templates/template_active_inference",
     "copied_root_exists": false,
     "parity_authority": "stage_05_copy",
     "pre_copy_stage": true,

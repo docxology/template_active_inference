@@ -1,4 +1,4 @@
-# Documentation index — compliance-template_active_inference
+# Documentation index — template_active_inference
 
 | Document | Purpose |
 | --- | --- |

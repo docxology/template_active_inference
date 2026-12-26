@@ -2760,7 +2760,7 @@
       ],
       "source_exists": true,
       "source_hash_fresh": true,
-      "source_sha256": "8c2eadfa58a89ea5b1e8137e5a54af4a7407659d5b292d9f0ee8bc4d649b5873",
+      "source_sha256": "adf97e152aefe2c45a8e37a48088391745567321e4501a9e6bf259add76df873",
       "validation_gates": [
         "validate_manuscript",
         "validate_outputs"

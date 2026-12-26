@@ -917,8 +917,8 @@
       "hash_authority": "this_record",
       "path": "output/reports/release_bundle_manifest.json",
       "producer": "generate_sheaf_tracks.py",
-      "sha256": "8c2eadfa58a89ea5b1e8137e5a54af4a7407659d5b292d9f0ee8bc4d649b5873",
-      "size_bytes": 31394,
+      "sha256": "adf97e152aefe2c45a8e37a48088391745567321e4501a9e6bf259add76df873",
+      "size_bytes": 31383,
       "source_input_sha256": "c695338c6b5436e3eb8380456524747ec192c66a9f40aeea4e5bcba2161807c9"
     },
     "output/reports/release_notes_evidence.json": {
@@ -1138,7 +1138,7 @@
           "exists": true,
           "hash_cycle_excluded": false,
           "producer": "generate_sheaf_tracks.py",
-          "sha256": "8c2eadfa58a89ea5b1e8137e5a54af4a7407659d5b292d9f0ee8bc4d649b5873"
+          "sha256": "adf97e152aefe2c45a8e37a48088391745567321e4501a9e6bf259add76df873"
         },
         {
           "artifact": "output/reports/artifact_diffoscope.json",
@@ -1190,7 +1190,7 @@
           "sha256": "dd0a25fe2b77a682c714aefd08505baf58f703fa95814f3d0ccd5a0789561136"
         }
       ],
-      "bundle_hash": "cbc1c9989d8005a3beef8d01b0ab3b98db8600906b84214483ceb55a521fbca5",
+      "bundle_hash": "7d7951b1df8e2b64530a92c3cf9e1c9a038a8f3813d8a7a596943b7ab2e1da72",
       "bundle_id": "semantic_audit",
       "complete": true,
       "missing": []
@@ -2450,7 +2450,7 @@
     },
     {
       "artifact": "output/reports/release_bundle_manifest.json",
-      "artifact_hash": "8c2eadfa58a89ea5b1e8137e5a54af4a7407659d5b292d9f0ee8bc4d649b5873",
+      "artifact_hash": "adf97e152aefe2c45a8e37a48088391745567321e4501a9e6bf259add76df873",
       "complete": true,
       "config_digest": "2b889b3aeced8c9dac883bc39804b675796d519bc248f284b7c488305255d870",
       "input_artifact_lineage": [
@@ -4688,8 +4688,8 @@
       "path": "output/reports/release_bundle_manifest.json",
       "producer": "generate_sheaf_tracks.py",
       "producer_configured": true,
-      "sha256": "8c2eadfa58a89ea5b1e8137e5a54af4a7407659d5b292d9f0ee8bc4d649b5873",
-      "size_bytes": 31394,
+      "sha256": "adf97e152aefe2c45a8e37a48088391745567321e4501a9e6bf259add76df873",
+      "size_bytes": 31383,
       "source_input_sha256": "c695338c6b5436e3eb8380456524747ec192c66a9f40aeea4e5bcba2161807c9",
       "validation_gates": [
         "validate_outputs",

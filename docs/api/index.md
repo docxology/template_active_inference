@@ -1,4 +1,4 @@
-# API index — compliance-template_active_inference
+# API index — template_active_inference
 
 Generated-by-hand starting point; refine with the repository's real public API.
 
