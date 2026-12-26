@@ -149,7 +149,7 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the checker from the canonical template repository root against one repository or a directory of checkouts:
 
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
