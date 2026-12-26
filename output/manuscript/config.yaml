@@ -87,3 +87,7 @@ sheaf:
   composer: scripts/compose_manuscript.py
   figures_config: figures.yaml
   # Row/section counts are registry-backed (structural_counts); do not hard-code here.
+
+files:
+  - "standard_overview.md"
+  - "99_references.md"
