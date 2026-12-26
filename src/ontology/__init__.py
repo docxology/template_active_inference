@@ -15,3 +15,5 @@ __all__ = [
     "validate_all_gnn_ontology",
     "validate_gnn_ontology",
 ]
+
+__version__ = "0.4.0"

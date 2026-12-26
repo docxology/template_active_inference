@@ -15,3 +15,5 @@ __all__ = [
     "parse_gnn_file",
     "parity_gaps",
 ]
+
+__version__ = "0.4.0"

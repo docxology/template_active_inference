@@ -28,3 +28,5 @@ __all__ = [
     "run_invariants",
     "symmetric_mean_field_prior",
 ]
+
+__version__ = "0.4.0"

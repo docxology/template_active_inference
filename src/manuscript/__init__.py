@@ -9,3 +9,5 @@ __all__ = [
     "generate_variables",
     "load_manifest",
 ]
+
+__version__ = "0.4.0"

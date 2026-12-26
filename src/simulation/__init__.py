@@ -12,3 +12,5 @@ __all__ = [
     "run_and_persist",
     "run_si_tmaze",
 ]
+
+__version__ = "0.4.0"

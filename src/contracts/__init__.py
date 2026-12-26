@@ -13,3 +13,5 @@ __all__ = [
     "REQUIRED_GATE_ARTIFACTS",
     "VARIABLE_ARTIFACTS",
 ]
+
+__version__ = "0.4.0"

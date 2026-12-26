@@ -21,3 +21,5 @@ __all__ = [
     "validate_validation_spine",
     "write_validation_spine_artifacts",
 ]
+
+__version__ = "0.4.0"
