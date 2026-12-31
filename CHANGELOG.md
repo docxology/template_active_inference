@@ -6,6 +6,12 @@ All notable changes to `template_active_inference` are documented here. The form
 
 ## [Unreleased]
 
+### Fixed
+
+- Omit the previous release date from the citation for the unreleased version.
+- Check every stored source binding and reject metadata-only drift. Add a
+  post-render suite for PDF and HTML, including captions and citation groups.
+
 ### Security
 
 - Pin `actions/checkout` and `astral-sh/setup-uv` to commit SHAs, pin the elan installer to leanprover/elan v4.5.0 with SHA-256 verification, assert `lean/lean-toolchain` matches the installed Lean toolchain, and add Dependabot for GitHub Actions.

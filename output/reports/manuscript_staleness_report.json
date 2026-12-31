@@ -1025,7 +1025,7 @@
       "token": "si_observation_diversity"
     },
     {
-      "expected": "-0.0000",
+      "expected": "0.0000",
       "fresh": true,
       "resolved_path": "output/manuscript/12_results_si_tmaze.md",
       "section": "docs/manuscript/12_results_si_tmaze.md",

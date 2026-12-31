@@ -141,6 +141,7 @@ def test_fingerprint_tracks_generation_source_bytes(copied_root: Path) -> None:
 def test_generation_source_hash_ignores_only_direct_src_installation_metadata(tmp_path: Path) -> None:
     """Local setuptools metadata cannot change the authored-source binding."""
     authored_paths = (
+        tmp_path / "pyproject.toml",
         tmp_path / "src" / "authored.py",
         tmp_path / "lean" / "lean-toolchain",
         tmp_path / "data" / "authored.egg-info" / "witness.txt",

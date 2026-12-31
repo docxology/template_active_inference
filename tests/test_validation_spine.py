@@ -32,6 +32,46 @@ def test_artifact_provenance_binds_exact_source_inputs(project_root: Path) -> No
     assert {record["source_input_sha256"] for record in provenance["artifacts"].values()} == {expected}
 
 
+def test_committed_provenance_binds_every_row_to_current_sources() -> None:
+    """Read the delivered snapshot directly, before any disposable producer can repair it."""
+    from roadmap_tracks.fixed_point import _source_input_sha256
+
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "output/data/artifact_provenance.json").read_bytes())
+    expected = _source_input_sha256(root)
+    artifacts = payload["artifacts"]
+    assert artifacts and payload["all_source_inputs_bound"] is True
+    assert {record["source_input_sha256"] for record in artifacts.values()} == {expected}
+    for key in ("rows", "field_provenance_rows"):
+        rows = payload[key]
+        assert sorted(row["artifact"] for row in rows) == sorted(artifacts)
+        assert {row["source_input_sha256"] for row in rows} == {expected}, key
+
+
+def test_project_url_change_invalidates_saved_provenance(project_root: Path) -> None:
+    """Edit only package metadata in the disposable tree, leaving the evidence untouched."""
+    import tomllib
+
+    from validation_spine import validate_artifact_provenance
+
+    package = project_root / "pyproject.toml"
+    original = package.read_bytes()
+    url = tomllib.loads(original.decode("utf-8"))["project"]["urls"]["Repository"].encode("utf-8")
+    assert original.count(url) == 1
+    evidence = project_root / "output/data/artifact_provenance.json"
+    saved = evidence.read_bytes()
+    assert not validate_artifact_provenance(project_root)
+    try:
+        package.write_bytes(original.replace(url, url + b"/metadata-control"))
+        problems = validate_artifact_provenance(project_root)
+        assert any("source input digest mismatch" in problem for problem in problems)
+        assert any("all_source_inputs_bound" in problem for problem in problems)
+    finally:
+        package.write_bytes(original)
+    assert evidence.read_bytes() == saved
+    assert not validate_artifact_provenance(project_root)
+
+
 def test_validation_spine_rejects_symlinked_source_inputs(tmp_path: Path) -> None:
     from validation_spine import artifacts
 
