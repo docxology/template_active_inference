@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
+
+import yaml
 
 from gates.documentation_contract import (
     check_documentation_contract,
@@ -15,6 +18,18 @@ from gates.documentation_contract import (
     check_project_local_commands,
     check_readme_agents_pairs,
 )
+
+
+def test_citation_matches_the_declared_release_status() -> None:
+    root = Path(__file__).resolve().parents[1]
+    citation = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    config = yaml.safe_load((root / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+    package = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    assert citation["version"] == package["project"]["version"]
+    publication = config["publication"]
+    if publication["release_status"] == "unreleased":
+        assert citation["version"] == publication["intended_version"]
+        assert "date-released" not in citation
 
 
 def test_rendering_reproducibility_reference_is_signposted() -> None:

@@ -43,7 +43,7 @@
       "step": 0
     },
     {
-      "belief_entropy": 2.8631110016483777e-11,
+      "belief_entropy": 2.8631110016483758e-11,
       "bin": "low_entropy",
       "distribution": [
         1.0,
