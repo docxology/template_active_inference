@@ -53,7 +53,11 @@ generation never persists a competing raw-token registry.
 
 ## Producer order
 
-Run producers in this order when refreshing the full reproducible surface:
+The source digest covers `pyproject.toml` in full, including project URLs,
+and the project tests. Even metadata-only edits can invalidate
+`output/data/artifact_provenance.json`. Finish the source changes before
+regenerating the tracked outputs. Run the following producers in order from
+the prepared project root.
 
 ```bash
 uv run python scripts/compose_manuscript.py
@@ -79,6 +83,49 @@ proof-extraction, state-space, causal-ablation, license, release-note,
 proof-dependency, transition-table, ablation-sensitivity, release-attestation,
 artifact-contract, track-improvement, blocked-scope, section-status, render-log,
 and visualization quality artifacts.
+
+Use `uv run python scripts/run_full_verification.py --profile release` for
+the release pass, including the repeated figure, composition and hydration
+steps that settle the final inputs before and after coverage.
+
+Check the refreshed tree with `uv run python scripts/validate_outputs.py`
+before running the coverage gate. Include the producer changes and their
+regenerated evidence together. Editing digest fields or rebuilding only a
+disposable pytest copy cannot refresh the tracked evidence.
+
+## Native manuscript verification
+
+For `P4-AI-MANUSCRIPT-1`, use the canonical Template repository root with
+the exact candidate under `projects/templates/template_active_inference/`.
+Prepare the declared scientific dependencies, Lean, Pandoc, pandoc-crossref
+and XeLaTeX before running the native stages.
+
+```bash
+uv run --no-sync --offline python scripts/pipeline/stage_02_analysis.py --project templates/template_active_inference
+uv run --no-sync --offline python scripts/pipeline/stage_03_render.py --project templates/template_active_inference
+uv run --no-sync --offline python scripts/pipeline/stage_04_validate.py --project templates/template_active_inference
+```
+
+After validation, run `.venv/bin/python -m pytest -q tests/gates/native_manuscript.py`
+from the project root using the prepared project environment. This explicit
+post-render suite checks the delivered PDF and HTML against the artifact
+manifest, text extraction, numbered source and hydrated sections, registered
+images and full-size links, captions, accessible descriptions and citation
+groups. It includes missing-format, incorrect-image, stale-value and swapped
+citation controls. Run it separately because the normal test suite precedes
+native rendering.
+
+Inspect every enabled format in `docs/manuscript/config.yaml` (PDF and HTML).
+Compare rendered equations, citations and bibliography entries to the source,
+and check every simulation and track figure, caption and accessible description
+against the registry. Compare injected statistics to the same run's variable
+snapshot and source data. Record the input revision, tool versions, output
+hashes, validation reports and page or section locations for these checks.
+
+In separate disposable copies confirm that stale variables, unresolved tokens,
+missing figures or formats, wrong citations and visuals from a different
+source each fail inspection. Keep the backlog row open until it links to
+current evidence for both the positive checks and these controls.
 
 ## Figure rendering contract
 
