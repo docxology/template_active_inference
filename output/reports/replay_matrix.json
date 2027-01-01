@@ -386,12 +386,12 @@
         "output/reports/artifact_diffoscope.json": "168923871f5bd9900c65064a19cdf03ad3b8d3e6484341ba8ac61f6ebd3c8fc8",
         "output/reports/artifact_license_audit.json": "e3bb1fa9bb7a21782048e79f414928873bad7750750d3001c24a6ce80b93769d",
         "output/reports/claim_evidence_audit.json": "2cd984d4c29a571e5f7779824946897a10cb142a6a902dd0ed666dd8a88a14a6",
-        "output/reports/figure_hash_manifest.json": "26bea322299d057eb6bf8e9fb02ac002720404c781238f83816af6f4a5eb09bc",
+        "output/reports/figure_hash_manifest.json": "0dda3a5edfc8582d5644731d41c5e166b4fb748df197e223e4a8c91c9db35fa7",
         "output/reports/producer_completeness.json": "b599fad7d9b546d3f98a0d77f3efd2cc9c27d1d59ea3ba4338a41d329ad127b4",
         "output/reports/release_notes_evidence.json": "3b5af3ab9c0c215c392aa191a0b8aa9730ebac0bfde3845f68e61d0fa7d3491e",
         "output/reports/scope_boundary_audit.json": "178246924d4af6ddde249a4b7a9219e476008005e0ce0f3c3a4f032a91cdbf12",
         "output/reports/stale_artifact_report.json": "61f9d9c1e9d364ff9f8d18fb7bd8ee4cdad602357c7ec3e03be199589d361435",
-        "output/reports/visualization_quality_audit.json": "64263581b45d52f7ad95bc25925a343aed87ad9d13856f824da533311d06716f"
+        "output/reports/visualization_quality_audit.json": "006801562b56e5bab0d444baaeb812e0dea731b91854c4646f32b7c22e9b0abc"
       },
       "producer_script": "generate_integration_audit.py",
       "replay_method": "artifact_fingerprint"
@@ -474,8 +474,8 @@
         "output/reports/blocked_scope_manifest.json": "b1198f578ac61f5f75a1da8eae54fc22d6241ad10023c848b0b94ef11433d022",
         "output/reports/counterexample_matrix.json": "75f80abc1e2c8cb1053f637727b2fd3f161831b6f39e48bec76c399b2df7c3a2",
         "output/reports/model_checking_witnesses.json": "b46a37c57334270ce00fae37b89657b1f2a9bde11dadb5e06aa6a294bcc34eef",
-        "output/reports/release_attestation.json": "e96f79627ab8043ae5b485f7cf8d59494146741b27b71c4ce14cfb08d0f35cdc",
-        "output/reports/release_bundle_manifest.json": "34d75a02ee6dcbb4764dfe2374949a50fcccdc5bac0b9c3b5436021cb7ccbb3e",
+        "output/reports/release_attestation.json": "ce2ba83cf721ec502136430116dd392a008e92aff05a0e20e65f0e30a2fe1f4e",
+        "output/reports/release_bundle_manifest.json": "a9042537b81e1ee51fdea00e889902303c214aa35813347597a7eeb13a0b2f45",
         "output/reports/security_posture_audit.json": "9b0d156b28b7c4e9a8fe9b66bb23f77bb4c43c7a9dc0311dbeb61c0f2a1f9a2d",
         "output/reports/sheaf_render_log.json": "c296477cf253c1e9181c36835cc0b13ea1fa214416f2210664ac7658e0425ad6"
       },

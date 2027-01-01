@@ -16,6 +16,7 @@ the git-tracked project tree.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
@@ -100,6 +101,35 @@ def test_load_yaml_and_read_yaml_helpers(tmp_path: Path) -> None:
     good.write_text("name: active_inference\nvalue: 42\n", encoding="utf-8")
     assert load_yaml(good) == {"name": "active_inference", "value": 42}
     assert read_yaml(good) == {"name": "active_inference", "value": 42}
+
+
+def test_json_cache_invalidates_on_same_size_restored_mtime_rewrite(tmp_path: Path) -> None:
+    """A same-size rewrite with restored mtime must miss the memoized JSON parse."""
+    path = tmp_path / "state.json"
+    path.write_text('{"value": "one"}\n', encoding="utf-8")
+    before = path.stat()
+    assert load_json(path) == {"value": "one"}
+
+    path.write_text('{"value": "two"}\n', encoding="utf-8")
+    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+    assert path.stat().st_size == before.st_size
+    assert path.stat().st_mtime_ns == before.st_mtime_ns
+    assert load_json(path) == {"value": "two"}
+
+
+def test_json_and_yaml_loaders_return_independent_mutables(tmp_path: Path) -> None:
+    """Mutating a returned payload must not poison the next cached read."""
+    json_path = tmp_path / "payload.json"
+    json_path.write_text('{"nested": {"value": 1}}', encoding="utf-8")
+    loaded_json = load_json(json_path)
+    loaded_json["nested"]["value"] = 99
+    assert load_json(json_path) == {"nested": {"value": 1}}
+
+    yaml_path = tmp_path / "payload.yaml"
+    yaml_path.write_text("nested:\n  value: 2\n", encoding="utf-8")
+    loaded_yaml = load_yaml(yaml_path)
+    loaded_yaml["nested"]["value"] = 99
+    assert load_yaml(yaml_path) == {"nested": {"value": 2}}
 
 
 # ---------------------------------------------------------------------------

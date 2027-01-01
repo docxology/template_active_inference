@@ -1,0 +1,605 @@
+{
+  "artifacts": {
+    "combined_html": "output/web/index.html",
+    "combined_pdf": "output/pdf/template_active_inference_combined.pdf",
+    "figure_registry": "output/figures/figure_registry.json",
+    "hydrated_manuscript_variables": "output/data/manuscript_variables.json",
+    "negative_control_results_in_work_copy": "../negative_controls/results.json",
+    "post_render_suite": "tests/gates/native_manuscript.py",
+    "rendered_provenance_receipt": "output/reports/rendered_provenance.json",
+    "validation_report": "output/reports/validation_report.json"
+  },
+  "citations": {
+    "bibliography_entries": 16,
+    "citation_target_check": "tests/gates/native_manuscript.py::test_html_citations_and_reference_targets_match_the_source passed",
+    "html_citation_groups": 22,
+    "html_reference_ids": 16
+  },
+  "configurable_inputs_and_accessibility": {
+    "config_yaml_vs_example_missing_top_level_sections": [],
+    "config_yaml_vs_example_note": "config.yaml.example now carries every config top-level section and placeholder-safe publication keys; metadata.geometry remains optional-comment parity",
+    "html_data_fig_alt": 23,
+    "html_figure_alt_text": 26,
+    "html_full_size_links": 30,
+    "html_language": "en",
+    "preamble_declarations_explicit": [
+      "listings",
+      "theorem",
+      "remark",
+      "example"
+    ]
+  },
+  "date": "2027-01-01",
+  "declared_formats": {
+    "html": true,
+    "pdf": true,
+    "slides": false
+  },
+  "figures_and_captions": {
+    "html_data_fig_alt": 23,
+    "html_figure_ids": 23,
+    "html_full_size_links": 30,
+    "registry_caption_alt_match": "tests/gates/native_manuscript.py::test_html_uses_registered_figures_descriptions_and_caption_values passed",
+    "registry_count": 23
+  },
+  "html_verification": {
+    "citation_groups": 22,
+    "equation_ids": [
+      "eq:appendix_track_count",
+      "eq:coverage_cell",
+      "eq:entangled_joint",
+      "eq:imrad_chain"
+    ],
+    "figure_ids": 23,
+    "full_size_links": 30,
+    "img_alt_attributes": 26,
+    "img_data_fig_alt": 23,
+    "language": "en",
+    "reference_ids": [
+      "ref-bosca2026localglobal",
+      "ref-buckley2017mathreview",
+      "ref-champion2021branching",
+      "ref-curry2014sheaves",
+      "ref-dacosta2020discrete",
+      "ref-dacosta2023reward",
+      "ref-friston2010fep",
+      "ref-friston2021sophisticated",
+      "ref-gershman2019fepbrain",
+      "ref-gnn2023",
+      "ref-hodson2023sophisticatedlearning",
+      "ref-nuijten2026efeplanning",
+      "ref-parr2022active",
+      "ref-pymdp2024",
+      "ref-robinson2014topological",
+      "ref-smith2022tutorial"
+    ],
+    "section_ids": [
+      "sec:abstract",
+      "sec:appendix_full_sheaf",
+      "sec:conclusion",
+      "sec:discussion_outlook",
+      "sec:intro_contributions",
+      "sec:intro_motivation",
+      "sec:methods_analytical",
+      "sec:methods_lean",
+      "sec:methods_pymdp",
+      "sec:methods_sheaf",
+      "sec:results_free_energy",
+      "sec:results_invariants",
+      "sec:results_mi_sweep",
+      "sec:results_si_tmaze",
+      "sec:sheaf_coverage"
+    ],
+    "unresolved_tokens": []
+  },
+  "injected_statistics": {
+    "composed_source_unique_tokens": 180,
+    "hydration_binding_check": "tests/gates/native_manuscript.py::test_every_hydrated_section_matches_same_run_inputs passed (recomputes variables from same-run outputs)",
+    "spot_checks": {
+      "analytical_equation_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 7
+      },
+      "appendix_sheaf_track_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 33
+      },
+      "composed_section_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 12
+      },
+      "counterexample_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 25
+      },
+      "invariants_passed": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 12
+      },
+      "invariants_total": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 12
+      },
+      "sheaf_law_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 6
+      },
+      "sheaf_track_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 34
+      },
+      "si_tmaze_steps": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 2
+      },
+      "theorem_traceability_row_count": {
+        "in_html": true,
+        "in_pdf_text": true,
+        "value": 17
+      }
+    },
+    "variable_count": 218
+  },
+  "mathematical_notation": {
+    "appendix_track_count_equation_uses_variable": true,
+    "display_equations_numbered_in_html": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)"
+    ],
+    "html_equation_ids": [
+      "eq:appendix_track_count",
+      "eq:coverage_cell",
+      "eq:entangled_joint",
+      "eq:imrad_chain"
+    ],
+    "source_equation_labels": [
+      "eq:appendix_track_count",
+      "eq:coverage_cell",
+      "eq:entangled_joint",
+      "eq:imrad_chain"
+    ]
+  },
+  "native_stages": {
+    "stage_02_analysis": {
+      "command": "uv run --no-sync --offline python scripts/pipeline/stage_02_analysis.py --project templates/template_active_inference",
+      "exit_code": 0,
+      "key_read_custody": {
+        "analysis:scripts/generate_sheaf_tracks.py": {
+          "complete": true,
+          "metadata_ceiling_bytes": 4194304,
+          "read_receipt_bytes": 1732678,
+          "read_records": 1787,
+          "stage_key": "analysis:scripts/generate_sheaf_tracks.py"
+        },
+        "hydration:scripts/z_generate_manuscript_variables.py": {
+          "complete": true,
+          "metadata_ceiling_bytes": 4194304,
+          "read_receipt_bytes": 1734900,
+          "read_records": 1789,
+          "stage_key": "hydration:scripts/z_generate_manuscript_variables.py"
+        }
+      },
+      "scripts_completed": "13/13"
+    },
+    "stage_03_render": {
+      "command": "uv run --no-sync --offline python scripts/pipeline/stage_03_render.py --project templates/template_active_inference",
+      "exit_code": 0,
+      "pdf_figures_found": "33/33",
+      "pdf_pages": 63,
+      "preamble_warning": false
+    },
+    "stage_04_validate": {
+      "command": "uv run --no-sync --offline python scripts/pipeline/stage_04_validate.py --project templates/template_active_inference",
+      "exit_code": 0,
+      "rendered_provenance_fingerprints": {
+        "config": {
+          "file_count": 30,
+          "sha256": "2cb77a00cf3e3a27ec9ae55ced99da4a9961b3a5cf2c8f5eaaabbbedb04a62d3"
+        },
+        "output": {
+          "file_count": 168,
+          "sha256": "35bf3b5e8d465592660db77b39ee0c296de06170a1c32b6a76c318a41378e9da"
+        },
+        "source": {
+          "file_count": 299,
+          "sha256": "d46e938c3c4436690a5ad6ec4f4a4165a6d09de84d0c47eb641c7d8171d5d630"
+        },
+        "stage": {
+          "file_count": 1883,
+          "sha256": "fc44a8d57f0937bdad8ce2690cfa9102fcd8034703d19de157960f33f0755327"
+        }
+      },
+      "validation_checks": {
+        "Artifact manifest": true,
+        "Enabled render outputs": true,
+        "Evidence registry": true,
+        "Figure registry": true,
+        "Markdown validation": true,
+        "Output structure": true,
+        "PDF validation": true,
+        "Project design overlays": true,
+        "Transmission bookends": true
+      },
+      "validation_summary": {
+        "all_passed": true,
+        "failed": 0,
+        "figure_issues_count": 0,
+        "passed": 9,
+        "total_checks": 9
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "control": "stale_variables",
+      "diagnostic": "E   AssertionError: 00_00_sheaf_coverage.md",
+      "failed_closed": true,
+      "mutation": "manuscript_variables.json sheaf_track_count 34 -> 99",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_every_hydrated_section_matches_same_run_inputs"
+    },
+    {
+      "control": "unresolved_content",
+      "diagnostic": "E   assert not <re.Match object; span=(243186, 243206), match='{{unresolved_token}}'>",
+      "failed_closed": true,
+      "mutation": "index.html inject {{unresolved_token}} and refresh manifest entry",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_declared_formats_are_present_and_bound"
+    },
+    {
+      "control": "missing_format",
+      "diagnostic": "E   AssertionError: missing or redirected format: negative_controls/missing_format/output/web/index.html",
+      "failed_closed": true,
+      "mutation": "delete output/web/index.html",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_declared_formats_are_present_and_bound"
+    },
+    {
+      "control": "missing_figure",
+      "diagnostic": "E   AssertionError: missing or redirected format: negative_controls/missing_figure/output/figures/free_energy_curve.png",
+      "failed_closed": true,
+      "mutation": "delete output/figures/free_energy_curve.png",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_html_uses_registered_figures_descriptions_and_caption_values"
+    },
+    {
+      "control": "wrong_source_visual",
+      "diagnostic": "E   AssertionError: wrong image for fig:si_belief_entropy_curve",
+      "failed_closed": true,
+      "mutation": "index.html fig:si_belief_entropy_curve img src -> si_tmaze_actions.png",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_html_uses_registered_figures_descriptions_and_caption_values"
+    },
+    {
+      "control": "stale_caption_statistic",
+      "diagnostic": "E   AssertionError: caption for fig:si_belief_entropy_curve",
+      "failed_closed": true,
+      "mutation": "index.html fig:si_belief_entropy_curve caption mean 0.0000 -> 99999.1234",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_html_uses_registered_figures_descriptions_and_caption_values"
+    },
+    {
+      "control": "wrong_citation",
+      "diagnostic": "E   AssertionError: citation targets differ from cited keys",
+      "failed_closed": true,
+      "mutation": "index.html Friston citation href -> #ref-pymdp2024",
+      "returncode": 1,
+      "selector": "tests/gates/native_manuscript.py::test_html_citations_and_reference_targets_match_the_source"
+    }
+  ],
+  "outputs": {
+    "output/data/manuscript_variables.json": {
+      "sha256": "fe3a9f34f6eb8cd2408d2d87e92bb4c2c65d6725b9f960e9128d578da3f912b1",
+      "size_bytes": 8655
+    },
+    "output/figures/figure_registry.json": {
+      "sha256": "92ec287373618cbef6d1495655ce460452fbb3805806c25ba0bb4f3ebbdb52c7",
+      "size_bytes": 22591
+    },
+    "output/pdf/template_active_inference_combined.pdf": {
+      "sha256": "81e33b69c947dcb7371f3a43e2fcd3eb4d32b7319ed3219162b988fd2759c41e",
+      "size_bytes": 3993983
+    },
+    "output/reports/artifact_manifest.json": {
+      "sha256": "faf797ae988b96e5aafdffeb46b5bd756ca47846445b6ba211fa9c5a260a0525",
+      "size_bytes": 54640
+    },
+    "output/reports/evidence_registry.json": {
+      "sha256": "1a62228eba34b250c379002f17dbfe94d5bd99d1a9fd93d1c8c4055feecf89d6",
+      "size_bytes": 84966
+    },
+    "output/reports/manuscript_composition.json": {
+      "sha256": "4ad439ef7becb7dd03ea6e2e33234d970720ecb167bf7787ad61c19e0848c738",
+      "size_bytes": 4385
+    },
+    "output/reports/rendered_provenance.json": {
+      "sha256": "a4e2399830bfc231f48fdf555cdf25402a0fe0e4774fe16f2f4fff81707539b0",
+      "size_bytes": 7554
+    },
+    "output/reports/validation_report.json": {
+      "sha256": "62752792f82d79bdfd4e0e8e8fd53972fc557dabf3e804c84f2bbf684edbb5db",
+      "size_bytes": 15442
+    },
+    "output/reports/validation_report.md": {
+      "sha256": "45f45d411fba82975052cb26d87d4d1e7f9f633d04a2394c846be04ab530214b",
+      "size_bytes": 361
+    },
+    "output/web/_combined_manuscript.md": {
+      "sha256": "07a8155370fed9b3ab129a58a489c6a789de0cf4079f45f7a088876f8bfeac08",
+      "size_bytes": 142658
+    },
+    "output/web/index.html": {
+      "sha256": "76b7c68e417f13abfcb9a973cbb50076aa6f6ab3412d3c88044204ba65f01334",
+      "size_bytes": 243587
+    }
+  },
+  "pdf_verification": {
+    "equation_number_pages": {
+      "1": [
+        8,
+        10
+      ],
+      "2": [
+        15,
+        61
+      ],
+      "3": [
+        15,
+        61
+      ],
+      "4": [
+        50
+      ]
+    },
+    "figure_caption_range": {
+      "first": true,
+      "last": true
+    },
+    "pages": 63,
+    "reference_section_pages": [
+      3,
+      61
+    ],
+    "section_page_locations": [
+      {
+        "all_pages": [
+          2,
+          4
+        ],
+        "file": "00_00_sheaf_coverage.md",
+        "first_body_page": null,
+        "title": "Sheaf Track Coverage"
+      },
+      {
+        "all_pages": [
+          2,
+          5
+        ],
+        "file": "00_abstract.md",
+        "first_body_page": 5,
+        "title": "Abstract"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          6,
+          25
+        ],
+        "file": "02_intro_motivation.md",
+        "first_body_page": 6,
+        "title": "Motivation and scope"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          7,
+          25,
+          26
+        ],
+        "file": "03_intro_contributions.md",
+        "first_body_page": 7,
+        "title": "Contributions"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          8,
+          25
+        ],
+        "file": "05_methods_analytical.md",
+        "first_body_page": 8,
+        "title": "Bernoulli\u2013Ising analytical model"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          10,
+          25
+        ],
+        "file": "06_methods_pymdp.md",
+        "first_body_page": 10,
+        "title": "pymdp simulation harness"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          12,
+          25
+        ],
+        "file": "07_methods_lean.md",
+        "first_body_page": 12,
+        "title": "Lean formalization boundary"
+      },
+      {
+        "all_pages": [
+          2,
+          4,
+          14,
+          25
+        ],
+        "file": "08_methods_sheaf.md",
+        "first_body_page": 14,
+        "title": "Sheaf composition"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          41
+        ],
+        "file": "10_results_mi_sweep.md",
+        "first_body_page": 25,
+        "title": "Mutual-information parameter sweep"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          42
+        ],
+        "file": "11_results_free_energy.md",
+        "first_body_page": 25,
+        "title": "Free-energy decomposition"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          43
+        ],
+        "file": "12_results_si_tmaze.md",
+        "first_body_page": 25,
+        "title": "T-maze active-inference rollout"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          47
+        ],
+        "file": "13_results_invariants.md",
+        "first_body_page": 25,
+        "title": "Validation invariants"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          49
+        ],
+        "file": "15_discussion_outlook.md",
+        "first_body_page": 25,
+        "title": "Limitations and outlook"
+      },
+      {
+        "all_pages": [
+          3,
+          4,
+          25,
+          50
+        ],
+        "file": "16_appendix_full_sheaf.md",
+        "first_body_page": 25,
+        "title": "Appendix: full track coverage"
+      },
+      {
+        "all_pages": [
+          3,
+          59
+        ],
+        "file": "17_conclusion.md",
+        "first_body_page": 59,
+        "title": "Conclusion"
+      },
+      {
+        "all_pages": [
+          3,
+          61
+        ],
+        "file": "99_references.md",
+        "first_body_page": 61,
+        "title": "References"
+      }
+    ],
+    "token_matches": []
+  },
+  "post_render_suite": {
+    "command": ".venv/bin/python -m pytest -q tests/gates/native_manuscript.py -p no:cacheprovider",
+    "returncode": 0,
+    "summary": "============================== 6 passed in 1.22s ==============================="
+  },
+  "python_packages": {
+    "inferactively-pymdp": "1.0.5",
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "pypdf": "7.4.2",
+    "pytest": "9.2.0",
+    "pyyaml": "6.0.4",
+    "scipy": "1.18.1"
+  },
+  "revision": {
+    "candidate_scope": "temp copy only; source changes and regenerated outputs accompany the candidate patch",
+    "canonical_base_commit": "2bef1fa7a756e01998f6d6295f33b26bd1e88537",
+    "parent_template_reference_commit": "631b799100c7741327ba198d03464535e8adb613",
+    "source_date_epoch": "1798756953"
+  },
+  "row": "P4-AI-MANUSCRIPT-1",
+  "schema_version": "template-active-inference-manuscript-acceptance-evidence/1",
+  "status": "closed-with-receipts",
+  "supporting_checks": {
+    "compose_validate_only_strict": "passed",
+    "documentation_contract": "passed",
+    "focused_tests": "89 passed",
+    "method_inventory": "current",
+    "validate_outputs": "passed"
+  },
+  "tool_versions": {
+    "pandoc": "pandoc 3.15",
+    "pandoc-crossref": "pandoc-crossref v0.3.27 git commit UNKNOWN (UNKNOWN) built with Pandoc v3.15, pandoc-types v1.24 and GHC 9.14.1",
+    "pdftotext": "pdftotext version 26.12.0",
+    "python": "Python 3.14.10",
+    "qpdf": "qpdf version 12.4.4",
+    "uv": "uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)"
+  },
+  "verified_gap_repaired": {
+    "additional_repairs": [
+      "explicit LaTeX theorem/listings preamble declarations",
+      "config.yaml.example parity with config.yaml top-level and publication keys",
+      "method inventory and outputs regenerated from final source"
+    ],
+    "after": {
+      "complete": true,
+      "metadata_ceiling_bytes": 4194304,
+      "read_receipt_bytes": 1732678,
+      "read_records": 1787,
+      "stage_key": "analysis:scripts/generate_sheaf_tracks.py"
+    },
+    "gap": "clean stage_02 run blocked generate_sheaf_tracks.py with read-custody metadata ceiling (6141 reads, 209899732 returned bytes, >4 MiB metadata receipt)",
+    "repair": "signature-keyed JSON/YAML read memoization in src/template_active_inference/{json_io,yaml_io}.py (ctime_ns+inode+size+mtime_ns key; deep-copied results; rewrite invalidation tests)"
+  }
+}
