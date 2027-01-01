@@ -127,6 +127,19 @@ missing figures or formats, wrong citations and visuals from a different
 source each fail inspection. Keep the backlog row open until it links to
 current evidence for both the positive checks and these controls.
 
+### Dated acceptance evidence (2027-01-01)
+
+The row's positive and negative checks are recorded in
+[`manuscript-acceptance-evidence.json`](manuscript-acceptance-evidence.json).
+That receipt binds the base project revision, parent Template revisions, native
+tool versions, stage exit codes, PDF/HTML hashes, validation and
+rendered-provenance receipts, page/section locations, figure and citation
+inventories, injected-statistics checks, the six-check post-render suite, and
+the seven disposable-copy negative controls (stale variables, unresolved
+content, missing format, missing figure, wrong-source visual, stale caption
+statistic, and wrong citation target). All checks passed on the recorded
+revision; every negative control failed closed with its expected diagnostic.
+
 ## Figure rendering contract
 
 Every figure id must exist in `figures.yaml`, have a generator in

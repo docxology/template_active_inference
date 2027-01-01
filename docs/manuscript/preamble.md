@@ -18,4 +18,9 @@ pandoc-emitted `geometry` package. Global font size is set here via the class-ag
 % baselineskip is the OPTIONAL bracketed arg; a second brace would print as text.
 \usepackage{fontsize}
 \changefontsize[12pt]{10pt}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 ```

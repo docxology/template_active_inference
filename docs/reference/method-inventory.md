@@ -2,7 +2,7 @@
 
 Generated documentation coverage for every Python `def` and `class` under `src/` and `scripts/`. Entries marked `inventory fallback` have no inline docstring yet, but remain documented here by path, line, kind, and qualified name.
 
-Total documented definitions: 910
+Total documented definitions: 913
 
 ## `src/analytical/bernoulli_toy.py`
 
@@ -1279,19 +1279,22 @@ Total documented definitions: 910
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 10 | `function` | `json_payloads_equal` | docstring | Return type-strict equality for two JSON-serializable values. |
-| 38 | `function` | `load_json` | docstring | Load a JSON object from ``path``; return ``{}`` when missing or invalid. |
-| 49 | `function` | `load_json_strict` | docstring | Load a JSON object from ``path``, failing loudly on malformed content. |
-| 67 | `function` | `read_json` | docstring | Alias for :func:`load_json`. |
-| 72 | `function` | `write_json` | docstring | Write ``payload`` as sorted JSON and return ``path``. |
+| 12 | `function` | `json_payloads_equal` | docstring | Return type-strict equality for two JSON-serializable values. |
+| 40 | `function` | `_stat_signature` | docstring | Return native file identity used to invalidate the read cache safely. |
+| 55 | `function` | `_parse_json_cached` | docstring | Parse one observed file state; the signature is part of the cache key. |
+| 75 | `function` | `_load_json` | inventory fallback | Inventory fallback for function `_load_json` defined at `src/template_active_inference/json_io.py:75`. |
+| 86 | `function` | `load_json` | docstring | Load a JSON object from ``path``; return ``{}`` when missing or invalid. |
+| 91 | `function` | `load_json_strict` | docstring | Load a JSON object from ``path``, failing loudly on malformed content. |
+| 103 | `function` | `read_json` | docstring | Alias for :func:`load_json`. |
+| 108 | `function` | `write_json` | docstring | Write ``payload`` as sorted JSON and return ``path``. |
 
 ## `src/template_active_inference/yaml_io.py`
 
 | line | kind | name | documentation source | summary |
 | ---: | --- | --- | --- | --- |
-| 14 | `function` | `_parse_yaml_cached` | docstring | Parse exact YAML bytes, memoized on (path, content). |
-| 26 | `function` | `load_yaml` | docstring | Load a YAML mapping from ``path``; return ``{}`` when missing or invalid. |
-| 39 | `function` | `read_yaml` | docstring | Alias for :func:`load_yaml`. |
+| 15 | `function` | `_parse_yaml_cached` | docstring | Parse one observed file state; signature participation invalidates on rewrite. |
+| 34 | `function` | `load_yaml` | docstring | Load a YAML mapping from ``path``; return ``{}`` when missing or invalid. |
+| 43 | `function` | `read_yaml` | docstring | Alias for :func:`load_yaml`. |
 
 ## `src/validation_spine/artifacts.py`
 

@@ -1,17 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>12_results_si_tmaze.md.web</title>
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="Sheaf-Composed Manuscript with pymdp Sophisticated Inference" />
+  <title>Active Inference Multi-Track Exemplar</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,30 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,8 +72,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -111,7 +100,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -128,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -154,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -171,12 +187,168 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
   fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
   dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scale",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
 });
 window.normalizeTemplateMathJaxAria = function () {
   document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
@@ -188,14 +360,46 @@ window.normalizeTemplateMathJaxAria = function () {
 };
 window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
     window.MathJax.startup.defaultReady();
-    window.MathJax.startup.promise.then(window.normalizeTemplateMathJaxAria);
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
   }
 });
 </script>
-<script defer=""
-  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
-  type="text/javascript" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -226,6 +430,56 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
 .theorem-box.definition { border-left-style: dashed; }
 .theorem-box > p:first-child { margin-top: 0; }
 .theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -243,7 +497,16 @@ body {
   padding: 20px;
   background-color: #f8f8f8;
   color: #1a1a1a;
-  overflow-x: visible;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
 }
 
 .skip-link {
@@ -279,6 +542,19 @@ body {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -286,6 +562,13 @@ body {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -297,10 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -308,13 +599,82 @@ pre {
   color: #ecf0f1;
   padding: 15px;
   border-radius: 5px;
-  overflow-x: auto;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 0;
+  width: 100%;
 }
 
 figure {
@@ -323,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -333,11 +697,30 @@ th {
   color: white;
 }
 
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -392,12 +775,27 @@ a:focus-visible {
   font-size: 1.1em;
 }
 
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
 mjx-container[display="true"] {
   display: block;
   max-width: 100%;
   overflow-x: auto;
-  overflow-y: hidden;
   padding-bottom: 0.25rem;
+}
+
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
 }
 
 .figure {
@@ -408,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -431,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -445,6 +842,8 @@ mjx-container[display="true"] {
 }
 
 @media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
   .figure-full-size-link {
     left: 50%;
     max-width: none;
@@ -461,196 +860,57 @@ mjx-container[display="true"] {
   text-align: center;
 }
 
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 </style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:results_si_tmaze">T-maze active-inference rollout</h1>
+<h1 data-number="11" id="sec:results_si_tmaze"><span class="header-section-number">11</span> T-maze active-inference rollout</h1>
 <!-- sheaf-track:prose -->
-<p>The pymdp harness rolls out a T-maze active-inference agent in
-<code>state_inference</code> mode with planning horizon 2. The default
-<code>state_inference</code> mode is belief filtering with a
-goal-seeking action rule; sophisticated policy inference (an
-expected-free-energy policy posterior) is selectable via
-<code>mode: policy_inference</code> (<span class="citation"
-data-cites="sec:methods_pymdp">[@sec:methods_pymdp]</span>). Summary
-metrics land in <code>output/data/si_tmaze_summary.json</code>.</p>
-<p>Steps recorded: 2. Mean belief entropy: 0.3251. Belief entropy over
-the rollout is traced in <span class="citation"
-data-cites="fig:si_belief_entropy_curve">[@fig:si_belief_entropy_curve]</span>;
-the paired observation and action indices are in <span class="citation"
-data-cites="fig:si_obs_action_trace">[@fig:si_obs_action_trace]</span>.
-<code>output/data/analysis_statistics.json</code> now records the trace
-as a small statistical object rather than a caption-only trace: action
-switches 1 times (rate 1.000 over adjacent steps), observation diversity
-is 1, entropy drop is 0.0000 nats from first to terminal step, and the
-saved trace/summary step counts agree: <code>true</code> with finite
-entropy values <code>true</code>. The default
-<code>state_inference</code> mode runs pymdp <code>infer_states</code>
-and <strong>reports</strong> the resulting posterior (belief entropy and
-the state-1 marginal), but the action is chosen by an open-loop scripted
-rule on the observation index — not by the posterior — so the inferred
-belief here is observed, not acted on. Under the toy transition model,
-expected-free-energy policy inference reaches the goal in 1 of its rows
-versus 2 for the scripted state-inference rule: no behavioral advantage
-on this two-state, horizon-2 maze, which is the measured content of the
-deliberately-too-small claim.</p>
-<p>Policy-comparison rows: 4 across state-inference and policy-inference
-modes; goal-reaching rows: 3. These rows are internal toy consistency
-checks under finite-horizon discrete active-inference assumptions
-[friston2021sophisticated; dacosta2023reward], not comparisons against
-external behavioral datasets. Graph-world extension rows: 4 over 4
-nodes, with goal-reached flag 1.</p>
-<p>The expected free energy that scores those policies decomposes in
-closed form (<span class="citation"
-data-cites="fig:efe_decomposition">[@fig:efe_decomposition]</span>).
-Across the 4 length-2 policies on the T-maze generative model, the
-expected-free-energy-minimising policy is <code>00</code> with <span
-class="math inline">\(G\)</span> = 2.2539 nats, splitting into risk
-1.6037 (the pragmatic deviation of predicted outcomes from preferences)
-and ambiguity 0.6502 (the expected likelihood entropy) nats. The same
-<span class="math inline">\(G\)</span> splits equivalently into
-pragmatic value -2.2539 (expected log-preference) and epistemic value
-0.0000 (state-outcome mutual information) nats — the term that drives
-information-seeking. The two forms are exactly equal: risk + ambiguity +
-pragmatic + epistemic vanishes to within 0.0e+00 across every policy,
-the action-selection twin of the analytical free-energy decomposition
-identity (<span class="citation"
-data-cites="sec:results_free_energy">[@sec:results_free_energy]</span>).</p>
-<p>Precision controls how sharply that expected free energy is acted on:
-the policy posterior is the softmax-weighted <span
-class="math inline">\(q(\pi) \propto \exp(-\gamma\,G(\pi))\)</span>, and
-sweeping the inverse temperature <span
-class="math inline">\(\gamma\)</span> across 33 grid points up to 16
-sharpens it monotonically (<span class="citation"
-data-cites="fig:precision_sweep">[@fig:precision_sweep]</span>).
-Posterior entropy falls from <span class="math inline">\(\ln 4\)</span>
-at <span class="math inline">\(\gamma\)</span>=0 to 1.1458 nats at <span
-class="math inline">\(\gamma\)</span>=1, then saturates at the floor
-0.6931 nats rather than reaching zero: the absorbing goal makes the
-second action irrelevant once reached, so 2 policies tie at the
-expected-free-energy minimum and precision concentrates mass on that
-optimal <em>set</em>, not a single policy. By that honest criterion
-selection becomes effectively deterministic — optimal-set mass exceeding
-0.99 — at <span class="math inline">\(\gamma\)</span>=3.</p>
-<p>The minimal two-state maze above is, by construction, too small for
-information-seeking to matter: the reward location is observable from
-the start, so a greedy pragmatic rule and an expected-free-energy rule
-reach the goal equally often. The cue-then-reward variant (<span
-class="citation"
-data-cites="fig:cue_tmaze_advantage">[@fig:cue_tmaze_advantage]</span>)
-removes that degeneracy. Across 8 joint position-by-context states the
-reward location is an uninformative latent (50/50 at the start) that is
-hidden until the agent visits a CUE location, at which point a single
-sample resolves it: the cue carries 0.6931 nats of information (<span
-class="math inline">\(= \ln 2\)</span>, the entropy of the unknown
-context). An agent that samples the cue and then takes the contingent
-arm reaches reward with expected log-preference -0.0538 nats, against
--4.0538 nats for a greedy agent that commits to an arm before sampling —
-a measured behavioural advantage of 4.0000 nats that vanishes only if
-epistemic value is removed from the objective. The advantage is
-sophisticated, not flat: the closed-form flat decomposition of <span
-class="citation"
-data-cites="sec:results_si_tmaze">[@sec:results_si_tmaze]</span> scores
-the cue-first and greedy policies as identical because it propagates
-beliefs through the transition model without conditioning them on the
-cue observation. Resolving the latent therefore requires an
-observation-conditioned (sophisticated-inference) evaluation, and under
-that evaluation cue-sampling is strictly necessary rather than merely
-available.</p>
-<p>Planning is only half of the generative loop: the agent must also
-<em>learn</em> its likelihood. Placing a Dirichlet prior over each
-column of <span class="math inline">\(A\)</span> and accumulating
-observation-state counts <span class="math inline">\(c\)</span> gives
-the conjugate update <span class="math inline">\(pA \leftarrow pA +
-c\)</span> with expected likelihood <span class="math inline">\(E[A] =
-pA / \sum_o pA\)</span> (<span class="citation"
-data-cites="fig:dirichlet_convergence">[@fig:dirichlet_convergence]</span>).
-Driven by a fixed, sampling-free expected-count stream, <span
-class="math inline">\(\mathrm{KL}(A_{\text{true}} \,\|\,
-A_{\text{learned}})\)</span> falls monotonically from 0.7361 nats at the
-uniform prior to 1.29e-03 nats, reaching the convergence tolerance at
-update step 3. The learned likelihood converges to the true generative
-model in closed form, the inference-side twin of the EFE planning
-decomposition above.</p>
+<p>The pymdp harness rolls out a T-maze active-inference agent in <code>state_inference</code> mode with planning horizon 2. The default <code>state_inference</code> mode is belief filtering with a goal-seeking action rule; sophisticated policy inference (an expected-free-energy policy posterior) is selectable via <code>mode: policy_inference</code> (sec. <a href="manuscript__06_methods_pymdp.html#sec:methods_pymdp">6</a>). Summary metrics land in <code>output/data/si_tmaze_summary.json</code>.</p>
+<p>Steps recorded: 2. Mean belief entropy: 0. Belief entropy over the rollout is traced in fig. <a href="#fig:si_belief_entropy_curve">18</a>; the paired observation and action indices are in fig. <a href="#fig:si_obs_action_trace">19</a>. <code>output/data/analysis_statistics.json</code> now records the trace as a small statistical object rather than a caption-only trace: action switches 1 times (rate 1.000 over adjacent steps), observation diversity is 1, entropy drop is 0.0000 nats from first to terminal step, and the saved trace/summary step counts agree: <code>true</code> with finite entropy values <code>true</code>. The default <code>state_inference</code> mode runs pymdp <code>infer_states</code> and <strong>reports</strong> the resulting posterior (belief entropy and the state-1 marginal), but the action is chosen by an open-loop scripted rule on the observation index — not by the posterior — so the inferred belief here is observed, not acted on. Under the toy transition model, expected-free-energy policy inference reaches the goal in 1 of its rows versus 2 for the scripted state-inference rule: no behavioral advantage on this two-state, horizon-2 maze, which is the measured content of the deliberately-too-small claim.</p>
+<p>Policy-comparison rows: 4 across state-inference and policy-inference modes; goal-reaching rows: 3. These rows are internal toy consistency checks under finite-horizon discrete active-inference assumptions <span class="citation" data-cites="friston2021sophisticated dacosta2023reward">(<a href="index.html#ref-friston2021sophisticated" role="doc-biblioref">Friston et al. 2021</a>; <a href="index.html#ref-dacosta2023reward" role="doc-biblioref">Da Costa et al. 2023</a>)</span>, not comparisons against external behavioral datasets. Graph-world extension rows: 4 over 4 nodes, with goal-reached flag 1.</p>
+<p>The expected free energy that scores those policies decomposes in closed form (fig. <a href="#fig:efe_decomposition">15</a>). Across the 4 length-2 policies on the T-maze generative model, the expected-free-energy-minimising policy is <code>00</code> with <span class="math inline">\(G\)</span> = 2.2539 nats, splitting into risk 1.6037 (the pragmatic deviation of predicted outcomes from preferences) and ambiguity 0.6502 (the expected likelihood entropy) nats. The same <span class="math inline">\(G\)</span> splits equivalently into pragmatic value -2.2539 (expected log-preference) and epistemic value 0.0000 (state-outcome mutual information) nats — the term that drives information-seeking. The two forms are exactly equal: risk + ambiguity + pragmatic + epistemic vanishes to within 0.0e+00 across every policy, the action-selection twin of the analytical free-energy decomposition identity (sec. <a href="manuscript__11_results_free_energy.html#sec:results_free_energy">10</a>).</p>
+<p>Precision controls how sharply that expected free energy is acted on: the policy posterior is the softmax-weighted <span class="math inline">\(q(\pi) \propto \exp(-\gamma\,G(\pi))\)</span>, and sweeping the inverse temperature <span class="math inline">\(\gamma\)</span> across 33 grid points up to 16 sharpens it monotonically (fig. <a href="#fig:precision_sweep">16</a>). Posterior entropy falls from <span class="math inline">\(\ln 4\)</span> at <span class="math inline">\(\gamma\)</span>=0 to 1.1458 nats at <span class="math inline">\(\gamma\)</span>=1, then saturates at the floor 0.6931 nats rather than reaching zero: the absorbing goal makes the second action irrelevant once reached, so 2 policies tie at the expected-free-energy minimum and precision concentrates mass on that optimal <em>set</em>, not a single policy. By that honest criterion selection becomes effectively deterministic — optimal-set mass exceeding 0.99 — at <span class="math inline">\(\gamma\)</span>=3.</p>
+<p>The minimal two-state maze above is, by construction, too small for information-seeking to matter: the reward location is observable from the start, so a greedy pragmatic rule and an expected-free-energy rule reach the goal equally often. The cue-then-reward variant (fig. <a href="#fig:cue_tmaze_advantage">14</a>) removes that degeneracy. Across 8 joint position-by-context states the reward location is an uninformative latent (50/50 at the start) that is hidden until the agent visits a CUE location, at which point a single sample resolves it: the cue carries 0.6931 nats of information (<span class="math inline">\(= \ln 2\)</span>, the entropy of the unknown context). An agent that samples the cue and then takes the contingent arm reaches reward with expected log-preference -0.0538 nats, against -4.0538 nats for a greedy agent that commits to an arm before sampling — a measured behavioural advantage of 4.0000 nats that vanishes only if epistemic value is removed from the objective. The advantage is sophisticated, not flat: the closed-form flat decomposition of sec. <a href="#sec:results_si_tmaze">11</a> scores the cue-first and greedy policies as identical because it propagates beliefs through the transition model without conditioning them on the cue observation. Resolving the latent therefore requires an observation-conditioned (sophisticated-inference) evaluation, and under that evaluation cue-sampling is strictly necessary rather than merely available.</p>
+<p>Planning is only half of the generative loop: the agent must also <em>learn</em> its likelihood. Placing a Dirichlet prior over each column of <span class="math inline">\(A\)</span> and accumulating observation-state counts <span class="math inline">\(c\)</span> gives the conjugate update <span class="math inline">\(pA \leftarrow pA + c\)</span> with expected likelihood <span class="math inline">\(E[A] = pA / \sum_o pA\)</span> (fig. <a href="#fig:dirichlet_convergence">17</a>). Driven by a fixed, sampling-free expected-count stream, <span class="math inline">\(\mathrm{KL}(A_{\text{true}} \,\|\, A_{\text{learned}})\)</span> falls monotonically from 0.7361 nats at the uniform prior to 1.29e-03 nats, reaching the convergence tolerance at update step 3. The learned likelihood converges to the true generative model in closed form, the inference-side twin of the EFE planning decomposition above.</p>
 <!-- sheaf-track:pymdp -->
-<p>Rollout trace: <code>output/data/si_tmaze_trace.json</code>. JSONL
-run log: <code>output/logs/pymdp_runs.jsonl</code>.</p>
+<p>Rollout trace: <code>output/data/si_tmaze_trace.json</code>. JSONL run log: <code>output/logs/pymdp_runs.jsonl</code>.</p>
 <!-- sheaf-track:visualization -->
 <figure id="fig:cue_tmaze_advantage">
-<a class="figure-full-size-link" href="../figures/cue_tmaze_advantage.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/cue_tmaze_advantage.png" style="width:95.0%"
-data-fig-alt="Two-panel bar chart for the cue-then-reward T-maze. The left panel shows the cue information gain I(context; observation) in nats and the expected reward log-preference for an epistemic agent that samples the cue versus a greedy agent that commits to an arm, demonstrating a positive behavioural advantage for cue-sampling. The right panel shows the flat Expected Free Energy of the cue-first and greedy policies, which are identical, illustrating that flat EFE propagation cannot reward cue-sampling and the sophisticated observation- conditioned evaluator is required."
-alt="Cue-then-reward T-maze where epistemic value is strictly necessary." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Cue-then-reward T-maze where epistemic
-value is strictly necessary. Left: the cue carries 0.6931 nats of
-information and the cue-sampling agent reaches reward with a measured
-advantage of 4.0000 nats over a greedy agent. Right: flat Expected Free
-Energy scores the cue-first and greedy policies identically (identical),
-so the sophisticated observation- conditioned evaluator is what makes
-information-seeking required. Closed form (no sampling).</figcaption>
+<a class="figure-full-size-link" href="../figures/cue_tmaze_advantage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Cue-then-reward T-maze where epistemic value is strictly necessary."><img src="../figures/cue_tmaze_advantage.png" style="width:95.0%" data-fig-alt="Two-panel bar chart for the cue-then-reward T-maze. The left panel shows the cue information gain I(context; observation) in nats and the expected reward log-preference for an epistemic agent that samples the cue versus a greedy agent that commits to an arm, demonstrating a positive behavioural advantage for cue-sampling. The right panel shows the flat Expected Free Energy of the cue-first and greedy policies, which are identical, illustrating that flat EFE propagation cannot reward cue-sampling and the sophisticated observation- conditioned evaluator is required." alt="Two-panel bar chart for the cue-then-reward T-maze. The left panel shows the cue information gain I(context; observation) in nats and the expected reward log-preference for an epistemic agent that samples the cue versus a greedy agent that commits to an arm, demonstrating a positive behavioural advantage for cue-sampling. The right panel shows the flat Expected Free Energy of the cue-first and greedy policies, which are identical, illustrating that flat EFE propagation cannot reward cue-sampling and the sophisticated observation- conditioned evaluator is required." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 14: Cue-then-reward T-maze where epistemic value is strictly necessary. Left: the cue carries 0.6931 nats of information and the cue-sampling agent reaches reward with a measured advantage of 4.0000 nats over a greedy agent. Right: flat Expected Free Energy scores the cue-first and greedy policies identically (identical), so the sophisticated observation- conditioned evaluator is what makes information-seeking required. Closed form (no sampling).</figcaption>
 </figure>
 <figure id="fig:efe_decomposition">
-<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/efe_decomposition.png" style="width:95.0%"
-data-fig-alt="Two-panel bar chart of the Expected Free Energy term decomposition across the four length-two T-maze policies (action sequences 00, 01, 10, 11). The left panel stacks risk (pragmatic deviation, the KL of policy-predicted outcomes from preferences) below ambiguity (epistemic, the expected likelihood entropy) so each bar&#39;s height is the Expected Free Energy G(pi); the goal-seeking policy with minimum G is marked. The right panel shows the equal-and-opposite pragmatic value (expected log-preference) and epistemic value (state-outcome mutual information) per policy, with a zero reference line, illustrating the exact identity G(pi) = -(pragmatic + epistemic)."
-alt="Closed-form Expected Free Energy decomposition over the finite T-maze policies." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Closed-form Expected Free Energy
-decomposition over the finite T-maze policies. Left: <span
-class="math inline">\(G(\pi)\)</span> = risk + ambiguity (stacked), with
-the goal-seeking minimiser marked. Right: the pragmatic and epistemic
-values, which sum to <span class="math inline">\(-G(\pi)\)</span>. Both
-forms are computed in closed form (no sampling) and satisfy risk +
-ambiguity + pragmatic + epistemic = 0 to machine precision.</figcaption>
+<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Closed-form Expected Free Energy decomposition over the finite T-maze policies."><img src="../figures/efe_decomposition.png" style="width:95.0%" data-fig-alt="Two-panel bar chart of the Expected Free Energy term decomposition across the four length-two T-maze policies (action sequences 00, 01, 10, 11). The left panel stacks risk (pragmatic deviation, the KL of policy-predicted outcomes from preferences) below ambiguity (epistemic, the expected likelihood entropy) so each bar&#39;s height is the Expected Free Energy G(pi); the goal-seeking policy with minimum G is marked. The right panel shows the equal-and-opposite pragmatic value (expected log-preference) and epistemic value (state-outcome mutual information) per policy, with a zero reference line, illustrating the exact identity G(pi) = -(pragmatic + epistemic)." alt="Two-panel bar chart of the Expected Free Energy term decomposition across the four length-two T-maze policies (action sequences 00, 01, 10, 11). The left panel stacks risk (pragmatic deviation, the KL of policy-predicted outcomes from preferences) below ambiguity (epistemic, the expected likelihood entropy) so each bar&#x27;s height is the Expected Free Energy G(pi); the goal-seeking policy with minimum G is marked. The right panel shows the equal-and-opposite pragmatic value (expected log-preference) and epistemic value (state-outcome mutual information) per policy, with a zero reference line, illustrating the exact identity G(pi) = -(pragmatic + epistemic)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 15: Closed-form Expected Free Energy decomposition over the finite T-maze policies. Left: <span class="math inline">\(G(\pi)\)</span> = risk + ambiguity (stacked), with the goal-seeking minimiser marked. Right: the pragmatic and epistemic values, which sum to <span class="math inline">\(-G(\pi)\)</span>. Both forms are computed in closed form (no sampling) and satisfy risk + ambiguity + pragmatic + epistemic = 0 to machine precision.</figcaption>
 </figure>
 <figure id="fig:precision_sweep">
-<a class="figure-full-size-link" href="../figures/precision_sweep.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/precision_sweep.png" style="width:90.0%"
-data-fig-alt="Dual-axis line plot of how the T-maze policy posterior q(pi) = softmax(-gamma G) sharpens as the precision gamma increases from 0 to 16. The left axis plots the Shannon entropy of the posterior in nats, decreasing from ln 4 at gamma=0 and saturating at the ln(|optimal set|) floor (a dashed reference line) because two policies tie at the expected-free-energy minimum. The right axis plots the probability mass placed on the expected-free-energy optimal policy set, rising from 0.5 toward 1 and crossing the selection threshold; the precision at which it crosses is marked."
-alt="Precision sweep over the closed-form T-maze policy posterior q(pi)proptoexp(-gamma G) across 33 grid points up to gamma =16." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Precision sweep over the closed-form
-T-maze policy posterior <span
-class="math inline">\(q(\pi)\propto\exp(-\gamma G)\)</span> across 33
-grid points up to <span class="math inline">\(\gamma\)</span>=16.
-Entropy falls from <span class="math inline">\(\ln 4\)</span> to the
-<span class="math inline">\(\ln|\Pi^\star|\)</span> floor (2 tied
-optima, second action irrelevant under the absorbing goal); the
-optimal-set mass crosses 0.99 at <span
-class="math inline">\(\gamma\)</span>=3. Entropy at <span
-class="math inline">\(\gamma\)</span>=1 is 1.1458 nats. Computed in
-closed form (no sampling).</figcaption>
+<a class="figure-full-size-link" href="../figures/precision_sweep.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Precision sweep over the closed-form T-maze policy posterior q(\pi)\propto\exp(-\gamma G)…"><img src="../figures/precision_sweep.png" style="width:90.0%" data-fig-alt="Dual-axis line plot of how the T-maze policy posterior q(pi) = softmax(-gamma G) sharpens as the precision gamma increases from 0 to 16. The left axis plots the Shannon entropy of the posterior in nats, decreasing from ln 4 at gamma=0 and saturating at the ln(|optimal set|) floor (a dashed reference line) because two policies tie at the expected-free-energy minimum. The right axis plots the probability mass placed on the expected-free-energy optimal policy set, rising from 0.5 toward 1 and crossing the selection threshold; the precision at which it crosses is marked." alt="Dual-axis line plot of how the T-maze policy posterior q(pi) = softmax(-gamma G) sharpens as the precision gamma increases from 0 to 16. The left axis plots the Shannon entropy of the posterior in nats, decreasing from ln 4 at gamma=0 and saturating at the ln(|optimal set|) floor (a dashed reference line) because two policies tie at the expected-free-energy minimum. The right axis plots the probability mass placed on the expected-free-energy optimal policy set, rising from 0.5 toward 1 and crossing the selection threshold; the precision at which it crosses is marked." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 16: Precision sweep over the closed-form T-maze policy posterior <span class="math inline">\(q(\pi)\propto\exp(-\gamma G)\)</span> across 33 grid points up to <span class="math inline">\(\gamma\)</span>=16. Entropy falls from <span class="math inline">\(\ln 4\)</span> toward its lower bound of <span class="math inline">\(\ln|\Pi^\star|\)</span>. The absorbing goal makes the second action irrelevant, leaving 2 tied optima. The optimal-set mass crosses 0.99 at <span class="math inline">\(\gamma\)</span>=3. Entropy at <span class="math inline">\(\gamma\)</span>=1 is 1.1458 nats. Computed in closed form (no sampling).</figcaption>
 </figure>
 <figure id="fig:dirichlet_convergence">
-<a class="figure-full-size-link" href="../figures/dirichlet_convergence.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/dirichlet_convergence.png" style="width:85.0%"
-data-fig-alt="Single-panel semilog line chart of the Kullback-Leibler divergence from the true T-maze likelihood matrix A to the Dirichlet-learned expected likelihood, plotted against the update step. The divergence starts large at the uniform prior and falls monotonically toward zero as deterministic observation-state counts accumulate, crossing a dashed convergence-tolerance reference line; the first step below tolerance is marked. The curve is computed in closed form from a fixed expected-count stream (no sampling)."
-alt="Dirichlet model learning: KL (A_texttrue \,\|\, A_textlearned) versus concentration-update step." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Dirichlet model learning: KL<span
-class="math inline">\((A_{\text{true}} \,\|\,
-A_{\text{learned}})\)</span> versus concentration-update step. The
-expected likelihood <span class="math inline">\(E[A] = pA / \sum_o
-pA\)</span> converges monotonically to the true generative likelihood;
-the run reaches the convergence tolerance at step 3 with final KL
-1.29e-03 nats. Deterministic (no sampling), so the curve is
-byte-reproducible.</figcaption>
+<a class="figure-full-size-link" href="../figures/dirichlet_convergence.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Dirichlet model learning: KL (A_{\text{true}} \,\|\, A_{\text{learned}}) versus…"><img src="../figures/dirichlet_convergence.png" style="width:85.0%" data-fig-alt="Single-panel semilog line chart of the Kullback-Leibler divergence from the true T-maze likelihood matrix A to the Dirichlet-learned expected likelihood, plotted against the update step. The divergence starts large at the uniform prior and falls monotonically toward zero as deterministic observation-state counts accumulate, crossing a dashed convergence-tolerance reference line; the first step below tolerance is marked. The curve is computed in closed form from a fixed expected-count stream (no sampling)." alt="Single-panel semilog line chart of the Kullback-Leibler divergence from the true T-maze likelihood matrix A to the Dirichlet-learned expected likelihood, plotted against the update step. The divergence starts large at the uniform prior and falls monotonically toward zero as deterministic observation-state counts accumulate, crossing a dashed convergence-tolerance reference line; the first step below tolerance is marked. The curve is computed in closed form from a fixed expected-count stream (no sampling)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 17: Dirichlet model learning: KL<span class="math inline">\((A_{\text{true}} \,\|\, A_{\text{learned}})\)</span> versus concentration-update step. The expected likelihood <span class="math inline">\(E[A] = pA / \sum_o pA\)</span> converges monotonically to the true generative likelihood; the run reaches the convergence tolerance at step 3 with final KL 1.29e-03 nats. Deterministic (no sampling), so the curve is byte-reproducible.</figcaption>
 </figure>
 <figure id="fig:si_belief_entropy_curve">
-<a class="figure-full-size-link" href="../figures/si_belief_entropy_curve.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/si_belief_entropy_curve.png" style="width:90.0%"
-data-fig-alt="Line plot of belief entropy in nats versus timestep for the pymdp T-maze rollout. Entropy ranges from 0.3251 to 0.3251 nats across 2 steps in state_inference mode."
-alt="Belief entropy over time for the T-maze rollout (mean 0.3251 nats)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Belief entropy over time for the T-maze
-rollout (mean 0.3251 nats).</figcaption>
+<a class="figure-full-size-link" href="../figures/si_belief_entropy_curve.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, Belief entropy over time for the T-maze rollout (mean 0.0000 nats)."><img src="../figures/si_belief_entropy_curve.png" style="width:90.0%" data-fig-alt="Line plot of belief entropy in nats versus timestep for the pymdp T-maze rollout. Entropy ranges from 0 to 0 nats across 2 steps in state_inference mode." alt="Line plot of belief entropy in nats versus timestep for the pymdp T-maze rollout. Entropy ranges from 0 to 0 nats across 2 steps in state_inference mode." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 18: Belief entropy over time for the T-maze rollout (mean 0.0000 nats).</figcaption>
 </figure>
 <figure id="fig:si_obs_action_trace">
-<a class="figure-full-size-link" href="../figures/si_obs_action_trace.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/si_obs_action_trace.png" style="width:90.0%"
-data-fig-alt="Dual-panel plot of observation index and action index versus timestep for the pymdp T-maze rollout. The upper panel shows discrete observations; the lower panel shows actions. Goal reached flag is 1."
-alt="Observation and action traces for the T-maze rollout (action diversity 2)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Observation and action traces for the
-T-maze rollout (action diversity 2).</figcaption>
+<a class="figure-full-size-link" href="../figures/si_obs_action_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Observation and action traces for the T-maze rollout (action diversity 2)."><img src="../figures/si_obs_action_trace.png" style="width:90.0%" data-fig-alt="Dual-panel plot of observation index and action index versus timestep for the pymdp T-maze rollout. The upper panel shows discrete observations; the lower panel shows actions. Goal reached flag is 1." alt="Dual-panel plot of observation index and action index versus timestep for the pymdp T-maze rollout. The upper panel shows discrete observations; the lower panel shows actions. Goal reached flag is 1." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 19: Observation and action traces for the T-maze rollout (action diversity 2).</figcaption>
 </figure>
 <figure id="fig:si_tmaze_actions">
-<a class="figure-full-size-link" href="../figures/si_tmaze_actions.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="../figures/si_tmaze_actions.png" style="width:90.0%"
-data-fig-alt="Step plot of discrete action index versus timestep for the pymdp T-maze rollout in state_inference mode. Actions change at each timestep with light fill under the step trace; policy depth is 2 steps."
-alt="Discrete action index over time for the pymdp T-maze rollout (policy length 2)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Discrete action index over time for the
-pymdp T-maze rollout (policy length 2).</figcaption>
+<a class="figure-full-size-link" href="../figures/si_tmaze_actions.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, Discrete action index over time for the pymdp T-maze rollout (policy length 2)."><img src="../figures/si_tmaze_actions.png" style="width:90.0%" data-fig-alt="Step plot of discrete action index versus timestep for the pymdp T-maze rollout in state_inference mode. Actions change at each timestep with light fill under the step trace; policy depth is 2 steps." alt="Step plot of discrete action index versus timestep for the pymdp T-maze rollout in state_inference mode. Actions change at each timestep with light fill under the step trace; policy depth is 2 steps." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 20: Discrete action index over time for the pymdp T-maze rollout (policy length 2).</figcaption>
 </figure>
 </main>
 </body>

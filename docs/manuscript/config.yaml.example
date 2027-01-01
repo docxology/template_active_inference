@@ -15,10 +15,23 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "0.1.0"
+  platform_version: "5.3.0"
+  last_published_version: ""
   doi: ""  # Concept DOI — stable citation; PDF cover and CITATION.cff
   version_doi: ""  # Latest Zenodo version DOI
   version_record: ""  # https://zenodo.org/records/{id}
   github_repository: ""  # e.g. docxology/template_active_inference
+  repository_url: ""  # e.g. https://github.com/docxology/template_active_inference
+  published_artifacts:
+    ipfs_pinata: ""
+    huggingface_hub: ""
+    osf: ""
+    pypi: ""
+    netlify: ""
+    github_pages: ""
+    software_heritage: ""
   transmission_bookends:
     enabled: false
     max_prior_releases: 5
@@ -70,3 +83,7 @@ sheaf:
   coverage_config: "docs/manuscript/sheaf/coverage.yaml"
   composer: "scripts/compose_manuscript.py"
   figures_config: "figures.yaml"
+
+files:
+  - "standard_overview.md"
+  - "99_references.md"
